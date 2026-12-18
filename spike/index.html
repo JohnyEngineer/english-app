@@ -433,8 +433,8 @@ function recordVariant(key, withMime, btns) {
       releaseStream();
       btns.forEach(function (b) { b.disabled = false; });
       var a = $('rec-audio');
-      a.src = URL.createObjectURL(blob);
-      a.hidden = false;
+      a.onerror = null;
+      a.onloadedmetadata = null;
       var detail = 'mimeType=' + actual +
         '; dataavailable=' + info.events.length + ' [' + info.events.join(',') + ']' +
         '; blob=' + blob.size + ' байт' +
@@ -445,9 +445,15 @@ function recordVariant(key, withMime, btns) {
       recVariants[key] = { ok: ok, detail: detail };
       out.textContent = 'Вариант ' + key + ' готов: ' + (ok ? 'размер ' + blob.size + ' байт. Нажмите play и проверьте, что слышен голос.' : 'ПУСТО (0 байт).') + '\n' + detail;
       if (ok) {
-        // ok только если аудио реально воспроизводится
+        // ok только если аудио реально воспроизводится; обработчики привязаны к текущему варианту
         a.onerror = function () { recVariants[key].ok = false; recVariants[key].detail += '; воспроизведение: ошибка'; updateRecResult(); };
         a.onloadedmetadata = function () { recVariants[key].detail += '; duration=' + a.duration; updateRecResult(); };
+        a.src = URL.createObjectURL(blob);
+        a.hidden = false;
+      } else {
+        a.removeAttribute('src');
+        try { a.load(); } catch (e) {}
+        a.hidden = true;
       }
       updateRecResult();
     };
