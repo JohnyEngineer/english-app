@@ -106,8 +106,11 @@ export async function applyQuickSort(
   now: Date,
 ): Promise<void> {
   const rating: Rating = r.correct && r.elapsedMs <= SLOW_MS ? 4 : 1
-  const cards = await ensureCards(db, item, itemType, ['recall', 'speak'], now)
-  for (const card of cards) await reviewCard(db, card, rating, now)
+  const kinds: CardKind[] = ['recall', 'speak']
+  const existing = new Set((await db.cards.where('itemId').equals(item.id).toArray()).map((c) => c.id))
+  const cards = await ensureCards(db, item, itemType, kinds, now)
+  // Карточки с историей не трогаем: оценка применяется только к созданным сейчас.
+  for (const card of cards) if (!existing.has(card.id)) await reviewCard(db, card, rating, now)
 }
 
 export async function setKnown(db: AppDb, itemId: string, known: boolean): Promise<void> {

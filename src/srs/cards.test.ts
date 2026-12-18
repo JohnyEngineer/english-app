@@ -175,3 +175,58 @@ describe('dueCards', () => {
     expect(await dueCards(db, new Date(now.getTime() + DAY), 4)).toHaveLength(4)
   })
 })
+
+describe('раунд правок', () => {
+  it('quick sort не трогает уже существующие карточки', async () => {
+    await introduceItem(db, word(), 'word', 'B2', now)
+    await applyCardReview(db, 'w1:recall', 3, now)
+    const before = await db.cards.get('w1:recall')
+    const logsBefore = await db.reviewLogs.where('cardId').equals('w1:recall').count()
+    await applyQuickSort(db, word(), 'word', { correct: true, elapsedMs: 1000 }, now)
+    const after = await db.cards.get('w1:recall')
+    expect(after!.fsrs).toEqual(before!.fsrs)
+    expect(after!.due).toBe(before!.due)
+    expect(await db.reviewLogs.where('cardId').equals('w1:recall').count()).toBe(logsBefore)
+    expect((await db.cards.get('w1:speak'))!.fsrs.reps).toBe(0)
+  })
+
+  it('повторный introduceItem сохраняет FSRS-состояние', async () => {
+    await introduceItem(db, word(), 'word', 'B2', now)
+    await applyCardReview(db, 'w1:recall', 3, now)
+    const before = await db.cards.get('w1:recall')
+    await introduceItem(db, word(), 'word', 'B2', new Date(now.getTime() + DAY))
+    const after = await db.cards.get('w1:recall')
+    expect(after!.fsrs).toEqual(before!.fsrs)
+    expect(after!.due).toBe(before!.due)
+  })
+
+  it('recognize 3 не открывает виды, если другой вид уже есть', async () => {
+    await introduceItem(db, word({ level: 'C1' }), 'word', 'B1', now)
+    await db.cards.add({ ...(await db.cards.get('w1:recognize'))!, id: 'w1:recall', kind: 'recall' })
+    await applyCardReview(db, 'w1:recognize', 3, now)
+    expect((await db.cards.toArray()).map((c) => c.kind).sort()).toEqual(['recall', 'recognize'])
+  })
+
+  it('граница SLOW_MS: 8000 быстро, 8001 медленно', async () => {
+    await applyQuickSort(db, word({ id: 'a' }), 'word', { correct: true, elapsedMs: 8000 }, now)
+    await applyQuickSort(db, word({ id: 'b' }), 'word', { correct: true, elapsedMs: 8001 }, now)
+    expect((await db.cards.get('a:recall'))!.due).toBeGreaterThan(now.getTime() + 3 * DAY)
+    expect((await db.cards.get('b:recall'))!.due).toBeLessThan(now.getTime() + DAY)
+  })
+
+  it('limit применяется после фильтра suspended', async () => {
+    for (let i = 0; i < 3; i++) await introduceItem(db, word({ id: `w${i}` }), 'word', 'B2', now)
+    await db.cards.toCollection().modify((c) => {
+      c.due = now.getTime() - 1000 + (c.itemId === 'w2' ? 100 : 0)
+    })
+    await setKnown(db, 'w0', true)
+    await setKnown(db, 'w1', true)
+    const out = await dueCards(db, now, 2)
+    expect(out.map((c) => c.itemId)).toEqual(['w2', 'w2'])
+  })
+
+  it('слово уровня пользователя — продуктивные карточки', async () => {
+    const cards = await introduceItem(db, word({ level: 'B1', collocations: ['run fast'] }), 'word', 'B1', now)
+    expect(cards.map((c) => c.kind).sort()).toEqual(['collocation', 'recall', 'speak'])
+  })
+})
