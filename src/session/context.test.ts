@@ -67,6 +67,8 @@ describe('currentUnit', () => {
   })
 })
 
+const range12 = () => Array.from({ length: 12 }, (_, i) => ex(`x${i}`))
+
 describe('loadSessionContext', () => {
   let db: AppDb
   let n = 0
@@ -87,7 +89,7 @@ describe('loadSessionContext', () => {
       id: 't1', level: 'A2', sentences: [{ en: 'one two three', para: 0 }, { en: 'four five', para: 0 }],
     } as never)
     vi.mocked(loader.loadGrammar).mockImplementation(async (id: string) => ({
-      id, exercises: [ex(`${id}-1`), ex(`${id}-self`, 'selfCheck')],
+      id, exercises: [ex(`${id}-1`, 'gapFill', id), ex(`${id}-self`, 'selfCheck', id)],
     }) as never)
     await saveProfile(db, profile())
   })
@@ -118,13 +120,94 @@ describe('loadSessionContext', () => {
     })
     await db.cards.bulkAdd([card('w1:recall', 'w1', 1), card('x:recall', 'x', now.getTime() + 1e9)])
     await db.progress.put({ key: 'text:t1', value: true, at: 777 })
-    await db.mistakes.put({ id: 'm1', ruleKey: 'r', addedAt: 1, lastWrongAt: 1, successDays: [] })
+    await db.mistakes.put({ id: 'm1', ruleKey: 'g-weak', addedAt: 1, lastWrongAt: 1, successDays: [] })
     const c = await loadSessionContext(db, now)
     expect(c.newCandidates.map((x) => x.itemId)).toEqual(['w2', 'p1'])
     expect(c.dueCardIds).toEqual(['w1:recall'])
     expect(c.texts[0]).toMatchObject({ read: true, readAt: 777 })
     expect(c.grammarPool.map((e) => e.id)).toEqual(['g-weak-1'])
-    expect(c.mistakes.map((m) => m.id)).toEqual(['m1'])
+    expect(c.mistakeExercises).toEqual([{ mistakeId: 'm1', exerciseId: 'g-weak-1' }])
+  })
+
+  const mk = (id: string, ruleKey: string, lastWrongAt: number) =>
+    ({ id, ruleKey, addedAt: 1, lastWrongAt, successDays: [] })
+  const grammarWith = (extra: Record<string, unknown[]> = {}) =>
+    vi.mocked(loader.loadGrammar).mockImplementation(async (id: string) => ({
+      id, exercises: extra[id] ?? [ex(`${id}-1`, 'gapFill', id), ex(`${id}-2`, 'gapFill', id)],
+    }) as never)
+
+  it('a mistake whose ruleKey is a phrase id resolves via the unit writing', async () => {
+    vi.mocked(loader.loadUnit).mockResolvedValue({
+      id: 'cafe-A2', topicId: 'cafe', level: 'A2', wordIds: [], phraseIds: [], conversationPhraseIds: [], textIds: [],
+      writing: [ex('wr1', 'selfCheck', 'p-order')], speaking: { phrases: [], fourThreeTwo: {} }, discussion: [], status: 'reviewed',
+    } as never)
+    await db.mistakes.put(mk('m1', 'p-order', 1))
+    const c = await loadSessionContext(db, new Date(2026, 11, 12))
+    expect(c.mistakeExercises).toEqual([{ mistakeId: 'm1', exerciseId: 'wr1' }])
+    const g = buildDailySession(c, 15).find((b) => b.kind === 'grammar') as { mistakeIds: string[]; exerciseIds: string[] }
+    expect(g.mistakeIds).toEqual(['m1'])
+    expect(g.exerciseIds[0]).toBe('wr1')
+  })
+
+  it('a mistake from another grammar topic resolves by id === ruleKey', async () => {
+    await db.mistakes.put(mk('m1', 'g-b', 1))
+    const c = await loadSessionContext(db, new Date(2026, 11, 12))
+    expect(c.mistakeExercises).toEqual([{ mistakeId: 'm1', exerciseId: 'g-b-1' }])
+  })
+
+  it('a mistake can resolve via a text question', async () => {
+    vi.mocked(loader.loadText).mockResolvedValue({
+      id: 't1', level: 'A2', sentences: [{ en: 'a', para: 0 }], questions: [ex('q1', 'gapFill', 'q-rule')],
+    } as never)
+    await db.mistakes.put(mk('m1', 'q-rule', 1))
+    expect((await loadSessionContext(db, new Date(2026, 11, 12))).mistakeExercises).toEqual([
+      { mistakeId: 'm1', exerciseId: 'q1' },
+    ])
+  })
+
+  it('25 old unmatchable mistakes do not block one matchable new one', async () => {
+    for (let i = 0; i < 25; i++) await db.mistakes.put(mk(`old${i}`, `nothing${i}`, i))
+    await db.mistakes.put(mk('fresh', 'g-b', 1000))
+    const c = await loadSessionContext(db, new Date(2026, 11, 12))
+    expect(c.mistakeExercises).toEqual([{ mistakeId: 'fresh', exerciseId: 'g-b-1' }])
+  })
+
+  it('answering the first 6 exercises correctly changes the next grammar pool', async () => {
+    grammarWith({ 'g-a': range12() })
+    const day1 = await loadSessionContext(db, new Date(2026, 11, 12))
+    expect(day1.grammarPool.slice(0, 6).map((e) => e.id)).toEqual(range12().slice(0, 6).map((e) => e.id))
+    for (const [i, e] of range12().slice(0, 6).entries()) {
+      await db.answers.add({ exerciseId: e.id, skill: 'grammar', level: 'A2', ruleKey: 'g-a', correct: true, at: i })
+    }
+    const day2 = await loadSessionContext(db, new Date(2026, 11, 13))
+    expect(day2.grammarPool.slice(0, 6).map((e) => e.id)).toEqual(range12().slice(6).map((e) => e.id))
+  })
+
+  it('previously wrong exercises come before correct ones', async () => {
+    grammarWith({ 'g-a': range12().slice(0, 3) })
+    await db.answers.bulkAdd([
+      { exerciseId: 'x0', skill: 'grammar', level: 'A2', ruleKey: 'g-a', correct: true, at: 1 },
+      { exerciseId: 'x1', skill: 'grammar', level: 'A2', ruleKey: 'g-a', correct: false, at: 2 },
+    ])
+    const c = await loadSessionContext(db, new Date(2026, 11, 12))
+    expect(c.grammarPool.map((e) => e.id)).toEqual(['x2', 'x1', 'x0'])
+  })
+
+  it('a done topic is skipped in favor of the next by order', async () => {
+    for (let i = 0; i < 20; i++) {
+      await db.answers.add({ exerciseId: `a${i}`, skill: 'grammar', level: 'A2', ruleKey: 'g-a', correct: true, at: i })
+    }
+    const c = await loadSessionContext(db, new Date(2026, 11, 12))
+    expect(c.grammarPool.map((e) => e.id)).toEqual(['g-b-1'])
+  })
+
+  it('a weak topic below the grammar level is chosen first', async () => {
+    vi.mocked(loader.loadIndex).mockResolvedValue({
+      ...index, grammar: [...index.grammar, { id: 'g-low', title: 'L', level: 'A1', order: 50 }],
+    })
+    await saveProfile(db, profile({ weakGrammar: ['g-low'] }))
+    const c = await loadSessionContext(db, new Date(2026, 11, 12))
+    expect(c.grammarPool.map((e) => e.id)).toEqual(['g-low-1'])
   })
 
   it('a completed unit advances to the next one via progress keys', async () => {

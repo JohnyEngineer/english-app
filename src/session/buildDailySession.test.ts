@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Exercise } from '../content/schema'
 import type { Level } from '../content/levels'
-import type { MistakeRow } from '../db/db'
 import type { Profile } from '../db/kv'
 import { buildDailySession, type Block, type SessionContext } from './buildDailySession'
 
@@ -17,7 +16,7 @@ const profile = (lv: Level = 'A2'): Profile => ({
 })
 const ex = (id: string, ruleKey = 'r', type = 'gapFill') =>
   ({ id, level: 'A2', skill: 'grammar', ruleKey, type }) as unknown as Exercise
-const mistake = (id: string, ruleKey: string): MistakeRow => ({ id, ruleKey, addedAt: 1, lastWrongAt: 1, successDays: [] })
+const pair = (mistakeId: string, exerciseId: string) => ({ mistakeId, exerciseId })
 const range = (n: number, p: string) => Array.from({ length: n }, (_, i) => `${p}${i}`)
 
 function ctx(over: Partial<SessionContext> = {}): SessionContext {
@@ -25,7 +24,7 @@ function ctx(over: Partial<SessionContext> = {}): SessionContext {
     profile: profile(),
     dueCardIds: [],
     newCandidates: [],
-    mistakes: [],
+    mistakeExercises: [],
     grammarPool: [],
     texts: [],
     speakPool: [],
@@ -64,7 +63,7 @@ describe('buildDailySession', () => {
 
   it('3 mistakes at 15 min -> 3 mistakeIds and 3 exerciseIds (pool holds only those)', () => {
     const c = ctx({
-      mistakes: [mistake('m1', 'a'), mistake('m2', 'b'), mistake('m3', 'c')],
+      mistakeExercises: [pair('m1', 'e1'), pair('m2', 'e2'), pair('m3', 'e3')],
       grammarPool: [ex('e1', 'a'), ex('e2', 'b'), ex('e3', 'c')],
     })
     const g = kind(buildDailySession(c, 15), 'grammar')!
@@ -74,7 +73,7 @@ describe('buildDailySession', () => {
 
   it('mistakes take at most half the norm, their exercises first, rest fresh without duplicates', () => {
     const c = ctx({
-      mistakes: range(5, 'm').map((id, i) => mistake(id, `k${i}`)),
+      mistakeExercises: range(5, 'm').map((id, i) => pair(id, `e${i}`)),
       grammarPool: [...range(5, 'e').map((id, i) => ex(id, `k${i}`)), ...range(5, 'f').map((id) => ex(id, 'other'))],
     })
     const g = kind(buildDailySession(c, 15), 'grammar')!
@@ -84,14 +83,14 @@ describe('buildDailySession', () => {
     expect(new Set(g.exerciseIds).size).toBe(6)
   })
 
-  it('skips mistakes without a matching exercise and selfCheck exercises', () => {
+  it('excludes selfCheck from fresh exercises; mistake exercises stay paired by index', () => {
     const c = ctx({
-      mistakes: [mistake('m1', 'none')],
+      mistakeExercises: [pair('m1', 'wr1')],
       grammarPool: [ex('s1', 'r', 'selfCheck'), ex('e1', 'r')],
     })
     const g = kind(buildDailySession(c, 10), 'grammar')!
-    expect(g.mistakeIds).toEqual([])
-    expect(g.exerciseIds).toEqual(['e1'])
+    expect(g.mistakeIds).toEqual(['m1'])
+    expect(g.exerciseIds).toEqual(['wr1', 'e1'])
   })
 
   it('grammar norm per duration', () => {
@@ -114,6 +113,21 @@ describe('buildDailySession', () => {
     expect(items.find((i) => i.itemId === 'hi0')).toMatchObject({ itemType: 'phrase', mode: 'introduce' })
     expect(items.find((i) => i.itemId === 'lo0')!.mode).toBe('quickSort')
     expect(items.find((i) => i.itemId === 'eq')!.mode).toBe('quickSort')
+  })
+
+  it('phrases split by the collocations level, words by the vocabProduction level', () => {
+    const p = profile('A2')
+    p.levels.collocations = 'B1'
+    const c = ctx({
+      profile: p,
+      newCandidates: [
+        { itemId: 'w', itemType: 'word', level: 'B1' },
+        { itemId: 'p', itemType: 'phrase', level: 'B1' },
+      ],
+    })
+    const items = kind(buildDailySession(c, 15), 'new')!.items
+    expect(items.find((i) => i.itemId === 'w')!.mode).toBe('introduce')
+    expect(items.find((i) => i.itemId === 'p')!.mode).toBe('quickSort')
   })
 
   it('10 min fluency is speakPhrases with 5 refIds', () => {

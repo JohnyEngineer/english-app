@@ -1,13 +1,12 @@
 import { levelIndex, type Level } from '../content/levels'
 import type { Exercise } from '../content/schema'
-import type { MistakeRow } from '../db/db'
 import type { Profile } from '../db/kv'
 import { levelFor } from '../level/material'
-import { pickExerciseForMistake } from '../practice/mistakes'
 
 export type Block =
   | { kind: 'review'; cardIds: string[] }
   | { kind: 'new'; items: { itemId: string; itemType: 'word' | 'phrase'; mode: 'introduce' | 'quickSort' }[] }
+  /** `exerciseIds[i]` is the exercise that re-asks `mistakeIds[i]` for i < mistakeIds.length; fresh exercises follow. */
   | { kind: 'grammar'; exerciseIds: string[]; mistakeIds: string[] }
   | { kind: 'input'; textId: string; mode: 'read' | 'listen' }
   | { kind: 'fluency'; activity: 'speakPhrases' | 'fourThreeTwo' | 'retell'; refIds: string[] }
@@ -19,7 +18,8 @@ export type SessionContext = {
   dueCardIds: string[]
   /** Элементы текущего юнита без карточек. */
   newCandidates: { itemId: string; itemType: 'word' | 'phrase'; level: Level }[]
-  mistakes: MistakeRow[]
+  /** Ошибки, для которых найдено упражнение (старые первыми); без пары ошибка в контекст не попадает. */
+  mistakeExercises: { mistakeId: string; exerciseId: string }[]
   /** Упражнения темы на уровне grammar (слабая тема первой), без selfCheck. */
   grammarPool: Exercise[]
   texts: SessionText[]
@@ -41,11 +41,12 @@ const NORMS: Record<Minutes, { review: number; new: number; grammar: number; spe
 const SHORT_TEXT_WORDS = 150
 
 function newBlock(ctx: SessionContext, norm: number): Block | null {
-  const limit = levelIndex(levelFor('newWords', ctx.profile))
+  const wordLimit = levelIndex(levelFor('newWords', ctx.profile))
+  const phraseLimit = levelIndex(levelFor('phrases', ctx.profile))
   const introduce: Extract<Block, { kind: 'new' }>['items'] = []
   const quick: Extract<Block, { kind: 'new' }>['items'] = []
   for (const c of ctx.newCandidates) {
-    if (levelIndex(c.level) <= limit) {
+    if (levelIndex(c.level) <= (c.itemType === 'word' ? wordLimit : phraseLimit)) {
       if (quick.length < norm * 2) quick.push({ itemId: c.itemId, itemType: c.itemType, mode: 'quickSort' })
     } else if (introduce.length < norm) {
       introduce.push({ itemId: c.itemId, itemType: c.itemType, mode: 'introduce' })
@@ -59,13 +60,12 @@ function grammarBlock(ctx: SessionContext, norm: number): Block | null {
   const pool = ctx.grammarPool.filter((e) => e.type !== 'selfCheck')
   const exerciseIds: string[] = []
   const mistakeIds: string[] = []
-  // Ошибки идут первыми, но не больше половины нормы; без подходящего упражнения ошибка пропускается.
-  for (const m of ctx.mistakes) {
+  // Ошибки идут первыми, но не больше половины нормы.
+  for (const m of ctx.mistakeExercises) {
     if (mistakeIds.length >= Math.floor(norm / 2)) break
-    const e = pickExerciseForMistake(m, pool)
-    if (!e || exerciseIds.includes(e.id)) continue
-    mistakeIds.push(m.id)
-    exerciseIds.push(e.id)
+    if (exerciseIds.includes(m.exerciseId)) continue
+    mistakeIds.push(m.mistakeId)
+    exerciseIds.push(m.exerciseId)
   }
   for (const e of pool) {
     if (exerciseIds.length >= norm) break

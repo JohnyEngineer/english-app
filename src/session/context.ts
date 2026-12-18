@@ -1,6 +1,6 @@
 import { levelIndex, type Level } from '../content/levels'
 import type { ContentIndex, Exercise } from '../content/schema'
-import type { AppDb } from '../db/db'
+import type { AnswerRow, AppDb, MistakeRow } from '../db/db'
 import { dayKey, daysBetween } from '../db/dayKey'
 import { getProfile, type Profile } from '../db/kv'
 import {
@@ -11,8 +11,9 @@ import {
   loadText,
   loadUnit,
 } from '../content/loader'
+import { grammarStatus } from '../level/grammarStatus'
 import { levelFor } from '../level/material'
-import { pendingMistakes } from '../practice/mistakes'
+import { pendingMistakes, pickExerciseForMistake } from '../practice/mistakes'
 import { dueCards } from '../srs/cards'
 import type { SessionContext, SessionText } from './buildDailySession'
 
@@ -41,17 +42,95 @@ export function currentUnit(index: ContentIndex, profile: Profile, done: Set<str
   return null
 }
 
-/** Тема грамматики на уровне grammar: слабая первой, иначе с наименьшим `order`; при отсутствии — ближайший уровень. */
-function pickGrammarTopic(index: ContentIndex, profile: Profile): string | null {
+/**
+ * Тема грамматики (R9): слабые темы не выше уровня grammar, не «done»; иначе первая по `order`
+ * не «done» на уровне grammar; иначе — на уровень выше; иначе ближайшая по уровню.
+ */
+function pickGrammarTopic(index: ContentIndex, profile: Profile, answers: AnswerRow[], mistakes: MistakeRow[]): string | null {
   const target = levelIndex(levelFor('grammar', profile))
-  const dist = (l: Level) => {
-    const d = levelIndex(l) - target
-    return d === 0 ? 0 : d < 0 ? -d : 100 + d
+  const open = index.grammar
+    .filter((g) => grammarStatus(g.id, answers, mistakes, profile.weakGrammar) !== 'done')
+    .sort((a, b) => a.order - b.order)
+  const weak = open.find((g) => profile.weakGrammar.includes(g.id) && levelIndex(g.level) <= target)
+  const pick =
+    weak ??
+    open.find((g) => levelIndex(g.level) === target) ??
+    open.find((g) => levelIndex(g.level) === target + 1)
+  if (pick) return pick.id
+  const dist = (l: Level) => Math.abs(levelIndex(l) - target)
+  return [...index.grammar].sort((a, b) => dist(a.level) - dist(b.level) || a.order - b.order)[0]?.id ?? null
+}
+
+/** Свежесть: ещё не отвеченные, затем последний раз неверно, затем верно (давние первыми). */
+function orderPool(pool: Exercise[], answers: AnswerRow[]): Exercise[] {
+  const last = new Map<string, AnswerRow>()
+  for (const a of [...answers].sort((x, y) => x.at - y.at)) last.set(a.exerciseId, a)
+  const rank = (e: Exercise) => {
+    const a = last.get(e.id)
+    return a ? (a.correct ? 2 : 1) : 0
   }
-  const sorted = [...index.grammar].sort((a, b) => dist(a.level) - dist(b.level) || a.order - b.order)
-  const best = sorted.length ? dist(sorted[0].level) : 0
-  const atLevel = sorted.filter((g) => dist(g.level) === best)
-  return (atLevel.find((g) => profile.weakGrammar.includes(g.id)) ?? atLevel[0])?.id ?? null
+  return pool
+    .map((e, i) => ({ e, i }))
+    .sort((x, y) => rank(x.e) - rank(y.e) || (last.get(x.e.id)?.at ?? 0) - (last.get(y.e.id)?.at ?? 0) || x.i - y.i)
+    .map((x) => x.e)
+}
+
+/** Подбирает упражнение для каждой ошибки: тема грамматики → юниты → вопросы текстов. Без пары — пропуск. */
+async function resolveMistakes(
+  mistakes: MistakeRow[],
+  index: ContentIndex,
+  profile: Profile,
+  unitId: string | null,
+): Promise<{ mistakeId: string; exerciseId: string }[]> {
+  const speakingCap = levelIndex(levelFor('speaking', profile))
+  const readingCap = levelIndex(levelFor('reading', profile))
+  let unitPool: Exercise[] | null = null
+  let textPool: Exercise[] | null = null
+  const getUnitPool = async () => {
+    if (unitPool) return unitPool
+    const ids = [
+      ...(unitId ? [unitId] : []),
+      ...index.units.filter((u) => u.id !== unitId && levelIndex(u.level) <= speakingCap).map((u) => u.id),
+    ]
+    unitPool = []
+    for (const id of ids) {
+      try {
+        const u = await loadUnit(id)
+        unitPool.push(...u.writing, ...u.speaking.phrases)
+      } catch {
+        // недоступный юнит пропускаем
+      }
+    }
+    return unitPool
+  }
+  const getTextPool = async () => {
+    if (textPool) return textPool
+    textPool = []
+    for (const t of index.texts.filter((t) => levelIndex(t.level) <= readingCap)) {
+      try {
+        textPool.push(...(await loadText(t.id)).questions)
+      } catch {
+        // недоступный текст пропускаем
+      }
+    }
+    return textPool
+  }
+
+  const out: { mistakeId: string; exerciseId: string }[] = []
+  for (const m of mistakes) {
+    let e: Exercise | null = null
+    if (index.grammar.some((g) => g.id === m.ruleKey)) {
+      try {
+        e = pickExerciseForMistake(m, (await loadGrammar(m.ruleKey)).exercises)
+      } catch {
+        e = null
+      }
+    }
+    e ??= pickExerciseForMistake(m, await getUnitPool())
+    e ??= pickExerciseForMistake(m, await getTextPool())
+    if (e) out.push({ mistakeId: m.id, exerciseId: e.id })
+  }
+  return out
 }
 
 async function loadTexts(index: ContentIndex, progress: Map<string, number>): Promise<SessionText[]> {
@@ -102,22 +181,27 @@ export async function loadSessionContext(db: AppDb, now: Date): Promise<SessionC
     }
   }
 
-  const grammarId = pickGrammarTopic(index, profile)
+  const [answers, allMistakes] = await Promise.all([db.answers.toArray(), db.mistakes.toArray()])
+  const grammarId = pickGrammarTopic(index, profile, answers, allMistakes)
   const grammarPool: Exercise[] = grammarId
-    ? (await loadGrammar(grammarId)).exercises.filter((e) => e.type !== 'selfCheck')
+    ? orderPool(
+        (await loadGrammar(grammarId)).exercises.filter((e) => e.type !== 'selfCheck'),
+        answers,
+      )
     : []
 
-  const [due, mistakes, texts] = await Promise.all([
+  const [due, pending, texts] = await Promise.all([
     dueCards(db, now, 75),
-    pendingMistakes(db, 20),
+    pendingMistakes(db, 100),
     loadTexts(index, progress),
   ])
+  const mistakeExercises = await resolveMistakes(pending, index, profile, unitId)
 
   return {
     profile,
     dueCardIds: due.map((c) => c.id),
     newCandidates,
-    mistakes,
+    mistakeExercises,
     grammarPool,
     texts,
     speakPool: unit?.speaking.phrases ?? [],
