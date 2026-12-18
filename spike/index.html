@@ -50,6 +50,7 @@
     </select>
   </div>
   <div class="hint">Фраза: «I was about to leave when it started raining.» Нажмите «Сказать», затем оцените.</div>
+  <div class="out" id="speak-voices"></div>
   <div id="speak-list"></div>
   <div class="out" id="out-speak"></div>
 </section>
@@ -188,8 +189,11 @@ function pickVoice(lang) {
   var all = [];
   try { all = window.speechSynthesis.getVoices() || []; } catch (e) {}
   var norm = function (l) { return l.replace('_', '-').toLowerCase(); };
-  for (var i = 0; i < all.length; i++) if (norm(all[i].lang) === lang.toLowerCase()) return all[i];
-  return null;
+  var match = all.filter(function (v) { return norm(v.lang) === lang.toLowerCase(); });
+  if (!match.length) return null;
+  // предпочесть голос без пометки "Compact" / novelty, если есть
+  var good = match.filter(function (v) { return !/compact|novelty|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox/i.test(v.name); });
+  return (good.length ? good : match)[0];
 }
 
 function updateSpeakResult() {
@@ -205,6 +209,11 @@ function updateSpeakResult() {
 
 function buildSpeakUI() {
   var box = $('speak-list');
+  box.textContent = '';
+  var sv = $('speak-voices');
+  var evs = [];
+  try { evs = (window.speechSynthesis.getVoices() || []).filter(function (v) { return /^en([-_]|$)/i.test(v.lang); }); } catch (e) {}
+  sv.textContent = evs.length ? 'Доступные английские голоса: ' + evs.map(function (v) { return v.name + ' (' + v.lang + ')'; }).join(', ') : 'Доступных английских голосов нет.';
   ACCENTS.forEach(function (lang) {
     var row = document.createElement('div');
     row.className = 'row';
@@ -217,25 +226,34 @@ function buildSpeakUI() {
     var bad = document.createElement('button');
     bad.textContent = 'Плохо';
     var rate = function () { return $('rate').value; };
+    var vinfo = document.createElement('span');
+    vinfo.className = 'hint';
+    var v0 = ('speechSynthesis' in window) ? pickVoice(lang) : null;
+    vinfo.textContent = v0 ? ' голос: ' + v0.name + ' (' + v0.lang + ')' : ' голоса для ' + lang + ' нет — будет голос по умолчанию';
+    var chosen = null;
     say.onclick = function () {
       if (!('speechSynthesis' in window)) { $('out-speak').textContent = 'Озвучка не поддерживается.'; setResult('tts.speak', 'fail', 'speechSynthesis не поддерживается'); return; }
       try {
-        window.speechSynthesis.cancel();
+        var ss = window.speechSynthesis;
+        var wasBusy = ss.speaking || ss.pending;
+        if (wasBusy) ss.cancel();
         var u = new SpeechSynthesisUtterance(PHRASE);
         u.lang = lang;
         u.rate = Number(rate());
         var v = pickVoice(lang);
         if (v) u.voice = v;
+        chosen = v ? v.name + ' ' + v.lang : 'голос по умолчанию — ' + lang + ' голоса нет';
+        vinfo.textContent = v ? ' голос: ' + v.name + ' (' + v.lang + ')' : ' голоса для ' + lang + ' нет — использован голос по умолчанию';
         u.onerror = function (ev) { $('out-speak').textContent = 'Ошибка озвучки (' + lang + '): ' + (ev.error || 'неизвестно'); };
-        window.speechSynthesis.speak(u);
-        if (!v) $('out-speak').textContent = 'Для ' + lang + ' нет отдельного голоса — используется голос по умолчанию.';
+        if (wasBusy) setTimeout(function () { ss.speak(u); }, 150); else ss.speak(u);
       } catch (e) {
         $('out-speak').textContent = 'Ошибка озвучки: ' + e;
       }
     };
-    good.onclick = function () { speakRatings[lang] = 'нормально (скорость ' + rate() + ')'; updateSpeakResult(); };
-    bad.onclick = function () { speakRatings[lang] = 'плохо (скорость ' + rate() + ')'; updateSpeakResult(); };
-    row.appendChild(label); row.appendChild(say); row.appendChild(good); row.appendChild(bad);
+    var voiceLabel = function () { return chosen || (v0 ? v0.name + ' ' + v0.lang : 'голос по умолчанию — ' + lang + ' голоса нет'); };
+    good.onclick = function () { speakRatings[lang] = 'нормально (голос: ' + voiceLabel() + ', скорость ' + rate() + ')'; updateSpeakResult(); };
+    bad.onclick = function () { speakRatings[lang] = 'плохо (голос: ' + voiceLabel() + ', скорость ' + rate() + ')'; updateSpeakResult(); };
+    row.appendChild(label); row.appendChild(say); row.appendChild(good); row.appendChild(bad); row.appendChild(vinfo);
     box.appendChild(row);
   });
 }
@@ -422,6 +440,7 @@ function openDb() {
     req.onupgradeneeded = function () { req.result.createObjectStore('kv'); };
     req.onsuccess = function () { resolve(req.result); };
     req.onerror = function () { reject(req.error); };
+    req.onblocked = function () { reject(new Error('IndexedDB заблокирован')); };
   });
 }
 
@@ -437,6 +456,7 @@ function idbGetSet(db) {
       tx.oncomplete = function () { resolve({ value: now, fresh: true }); };
     };
     tx.onerror = function () { reject(tx.error); };
+    tx.onabort = function () { reject(tx.error || new Error('транзакция прервана')); };
   });
 }
 
@@ -487,6 +507,7 @@ function initReport() {
       ta.hidden = false;
       ta.focus();
       ta.select();
+      try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
       $('out-copy').textContent = 'Не удалось скопировать автоматически' + (why ? ' (' + why + ')' : '') + '. Выделите текст ниже и скопируйте вручную.';
     }
     try {
@@ -509,6 +530,10 @@ function safe(fn) { try { fn(); } catch (e) { console.error(e); } }
 safe(checkEnv);
 safe(checkVoices);
 safe(buildSpeakUI);
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.addEventListener('voiceschanged', function () { safe(buildSpeakUI); });
+  setTimeout(function () { safe(buildSpeakUI); }, 3200);
+}
 safe(buildAsrUI);
 safe(initRec);
 safe(checkStorage);
