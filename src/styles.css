@@ -11,3 +11,74 @@ button {
   min-height: 44px;
   min-width: 44px;
 }
+
+/* Каркас (минимальные функциональные стили; визуальная система — Task 16b) */
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.layout-main {
+  flex: 1;
+  padding: 1rem;
+  padding-bottom: 5rem;
+}
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-around;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: Canvas;
+  border-top: 1px solid GrayText;
+}
+.bottom-nav a,
+.bottom-nav button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  text-decoration: none;
+}
+.bottom-nav a.active {
+  font-weight: 700;
+}
+.more-menu {
+  position: fixed;
+  right: 0;
+  bottom: calc(48px + env(safe-area-inset-bottom));
+  margin: 0;
+  padding: 0.5rem 1rem;
+  list-style: none;
+  background: Canvas;
+  border: 1px solid GrayText;
+}
+.more-menu a {
+  display: block;
+  padding: 0.75rem 0;
+  color: inherit;
+}
+.progress {
+  height: 0.5rem;
+  background: color-mix(in srgb, GrayText 30%, transparent);
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: currentColor;
+}
+.level-bars {
+  list-style: none;
+  padding: 0;
+}
+.error-box {
+  padding: 1rem;
+}
