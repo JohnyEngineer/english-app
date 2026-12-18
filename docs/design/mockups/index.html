@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Макеты на согласование: визуальная система</title>
+<style>
+/* ============================================================
+   ТОКЕНЫ — то, что перейдёт в src/ui/theme.css
+   ============================================================ */
+.t-light {
+  --bg: #F1F2EE;          /* бумага: холодный светло-серый, не кремовый */
+  --surface: #FFFFFF;     /* лист */
+  --surface-2: #E7E9E3;   /* утопленные поля, дорожки */
+  --line: #D6D9D1;        /* волосяные линии */
+  --ink: #1B2230;         /* основной текст: чернильный сине-чёрный */
+  --ink-2: #525B69;       /* вторичный текст */
+  --accent: #2F44A6;      /* чернила: действия, выбор, ссылки */
+  --on-accent: #FFFFFF;
+  --accent-soft: #E3E7F8; /* подсветка текущего предложения, выбранное */
+  --hero: #2F44A6;
+  --on-hero: #FFFFFF;
+  --scrim: rgba(27, 34, 48, .38);
+  --shadow-sheet: 0 -10px 34px rgba(27, 34, 48, .16);
+
+  --ok: #1D6A3A;      --ok-soft: #E2F1E5;
+  --typo: #0D5E6E;    --typo-soft: #DDEFF2;
+  --almost: #8A4A00;  --almost-soft: #FAEBD3;
+  --wrong: #A4262C;   --wrong-soft: #F9E2E1;
+  color-scheme: light;
+}
+.t-dark {
+  --bg: #15191F;
+  --surface: #1E232B;
+  --surface-2: #2A303A;
+  --line: #353C48;
+  --ink: #E7E9EE;
+  --ink-2: #A3AAB6;
+  --accent: #A9B5FF;
+  --on-accent: #121A45;
+  --accent-soft: #262D4E;
+  --hero: #283377;
+  --on-hero: #EEF0FF;
+  --scrim: rgba(0, 0, 0, .55);
+  --shadow-sheet: 0 -10px 34px rgba(0, 0, 0, .5);
+
+  --ok: #86D9A0;      --ok-soft: #16301F;
+  --typo: #7FD3E0;    --typo-soft: #12303A;
+  --almost: #F2BD6B;  --almost-soft: #372612;
+  --wrong: #FF9E98;   --wrong-soft: #3D1C1D;
+  color-scheme: dark;
+}
+:root {
+  /* Шрифты: интерфейс (русский) — гротеск; английский материал — антиква */
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-en: ui-serif, "New York", "Iowan Old Style", Charter, Georgia, "Times New Roman", serif;
+
+  /* Шкала (база 18, шаг ≈1.25) */
+  --t-cap: 14px;   --lh-cap: 1.35;
+  --t-sm: 16px;    --lh-sm: 1.4;
+  --t-body: 18px;  --lh-body: 1.45;
+  --t-read: 20px;  --lh-read: 1.6;   /* чтение текстов, антиква */
+  --t-h3: 22px;    --lh-h3: 1.25;
+  --t-h2: 28px;    --lh-h2: 1.18;
+  --t-h1: 35px;    --lh-h1: 1.1;
+  --t-word: 44px;  --lh-word: 1.0;   /* слово на карточке */
+
+  /* Отступы, шаг 4 */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px;
+  --pad-screen: 20px;
+
+  /* Радиусы по иерархии */
+  --r-xs: 6px;    /* бейджи, пометки в тексте */
+  --r-sm: 10px;   /* поля ввода, сегменты */
+  --r-md: 14px;   /* кнопки */
+  --r-lg: 18px;   /* карточки, группы */
+  --r-sheet: 24px;/* верх нижней панели */
+  --r-pill: 999px;
+
+  --tap: 44px;    /* минимальная зона нажатия */
+  --tap-lg: 54px; /* главные кнопки */
+
+  /* Движение */
+  --d-fast: 120ms;   /* нажатие */
+  --d-base: 200ms;   /* смена состояния */
+  --d-sheet: 280ms;  /* панель снизу */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* ============================================================
+   СТРАНИЦА С МАКЕТАМИ (не часть приложения)
+   ============================================================ */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.45;
+  background: #D9DCD5;
+  color: #1B2230;
+}
+.page-dark body, body.page-dark { background: #0C0E12; color: #E7E9EE; }
+.page { max-width: 1760px; margin: 0 auto; padding: 32px 28px 64px; }
+.page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.page-head h1 { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; }
+.page-head p { margin: 4px 0 0; color: inherit; opacity: .75; max-width: 60ch; }
+.switch { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(127,127,127,.22); }
+.switch button {
+  font: inherit; font-size: 15px; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px;
+  background: transparent; color: inherit; cursor: pointer;
+}
+.switch button[aria-pressed="true"] { background: #FFFFFF; color: #1B2230; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+.switch button:focus-visible { outline: 2px solid #2F44A6; outline-offset: 2px; }
+
+.frames { display: flex; gap: 36px; overflow-x: auto; padding: 8px 4px 28px; scroll-snap-type: x proximity; }
+.frame-col { flex: none; scroll-snap-align: start; }
+.frame-col h2 { margin: 0 0 12px 6px; font-size: 16px; font-weight: 600; }
+.frame-col h2 span { font-weight: 400; opacity: .7; }
+
+.bezel { padding: 11px; border-radius: 60px; background: #2A2D33; box-shadow: 0 18px 50px rgba(0,0,0,.22), inset 0 0 0 1px #3A3E45; }
+
+/* ============================================================
+   ТЕЛЕФОН 375×812
+   ============================================================ */
+.phone {
+  position: relative; width: 375px; height: 812px; overflow: hidden; border-radius: 49px;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-ui); font-size: var(--t-body); line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+}
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.statusbar {
+  flex: none; height: 47px; padding: 14px 26px 0 32px;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: var(--ink);
+}
+.statusbar svg { display: block; }
+.notch { position: absolute; top: 0; left: 50%; width: 160px; height: 31px; margin-left: -80px; background: #000; border-radius: 0 0 20px 20px; z-index: 30; }
+.home-ind { position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: var(--ink); opacity: .9; z-index: 40; }
+.scroll { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 0 var(--pad-screen); scrollbar-width: none; }
+.scroll::-webkit-scrollbar { display: none; }
+
+/* типографика */
+.en { font-family: var(--font-en); }
+.muted { color: var(--ink-2); }
+.cap { font-size: var(--t-cap); line-height: var(--lh-cap); }
+.sm { font-size: var(--t-sm); line-height: var(--lh-sm); }
+.h3 { font-size: var(--t-h3); line-height: var(--lh-h3); font-weight: 650; letter-spacing: -.01em; margin: 0; }
+.h2 { font-size: var(--t-h2); line-height: var(--lh-h2); font-weight: 700; letter-spacing: -.015em; margin: 0; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+a { color: inherit; }
+
+/* ---------- кнопки ---------- */
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: var(--s-2);
+  width: 100%; min-height: var(--tap-lg); padding: 0 var(--s-5);
+  border: 0; border-radius: var(--r-md);
+  font: inherit; font-size: var(--t-body); font-weight: 600; letter-spacing: -.005em;
+  text-decoration: none; cursor: pointer;
+  transition: transform var(--d-fast) var(--ease), background-color var(--d-base) var(--ease);
+}
+.btn:active { transform: scale(.98); }
+.btn:focus-visible, .icon-btn:focus-visible, .rate:focus-visible, .seg button:focus-visible, .nav a:focus-visible, .today:focus-visible, .row:focus-visible, .tile:focus-visible, .w-tapped:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 2px;
+}
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-secondary { background: var(--surface); color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--line); }
+.btn-ghost { background: transparent; color: var(--accent); min-height: var(--tap); }
+.btn + .btn { margin-top: var(--s-3); }
+.link-quiet {
+  display: flex; align-items: center; justify-content: center; min-height: var(--tap);
+  font-size: var(--t-sm); color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
+}
+.icon-btn {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: var(--tap); height: var(--tap); border-radius: var(--r-pill); border: 0;
+  background: transparent; color: var(--ink); cursor: pointer;
+}
+.icon-btn.filled { background: var(--accent-soft); color: var(--accent); }
+.icon-btn.solid { width: 48px; height: 48px; background: var(--accent); color: var(--on-accent); }
+
+/* ---------- бейджи ---------- */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 9px;
+  border-radius: var(--r-xs); font-size: var(--t-cap); font-weight: 600; line-height: 1;
+  background: var(--surface-2); color: var(--ink);
+}
+.badge.level { background: var(--accent-soft); color: var(--accent); }
+.badge.weak { background: var(--almost-soft); color: var(--almost); }
+
+/* ---------- верхняя панель экрана ---------- */
+.topbar { flex: none; display: flex; align-items: center; gap: var(--s-2); padding: 0 var(--s-3); min-height: 52px; }
+.topbar .title { flex: 1; font-size: var(--t-sm); color: var(--ink-2); }
+
+/* ---------- прогресс занятия (по блокам) ---------- */
+.session-progress { flex: 1; display: grid; grid-template-columns: 5fr 4fr 3fr 3fr; gap: 4px; }
+.session-progress span { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; position: relative; }
+.session-progress span.done { background: var(--accent); }
+.session-progress span.now::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); background: var(--accent); border-radius: 3px; }
+
+/* ---------- нижняя навигация ---------- */
+.nav {
+  flex: none; display: flex; padding: 6px 4px 34px; background: var(--surface);
+  box-shadow: 0 -1px 0 var(--line);
+}
+.nav a {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 49px; font-size: 11.5px; font-weight: 500; color: var(--ink-2); text-decoration: none; border-radius: 10px;
+}
+.nav a[aria-current="page"] { color: var(--accent); }
+.nav a[aria-current="page"] svg { stroke-width: 2.1; }
+
+/* ============================================================
+   1. ГЛАВНАЯ
+   ============================================================ */
+.home-head { display: flex; justify-content: space-between; align-items: flex-start; padding: var(--s-3) 0 var(--s-5); }
+.streak { font-size: var(--t-body); font-weight: 650; letter-spacing: -.01em; }
+.streak .flame { margin-right: 6px; }
+.week { display: flex; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.week li { width: 26px; text-align: center; font-size: 11.5px; color: var(--ink-2); }
+.week li i { display: block; width: 10px; height: 10px; margin: 0 auto 4px; border-radius: 50%; background: var(--surface-2); }
+.week li.d i { background: var(--accent); }
+.week li.is-today i { background: transparent; box-shadow: inset 0 0 0 2px var(--accent); }
+.week li.is-today { color: var(--ink); font-weight: 600; }
+.level-box { text-align: right; }
+.level-box .cap { display: block; color: var(--ink-2); }
+.level-val { display: block; font-size: var(--t-h1); line-height: 1; font-weight: 750; letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+.today {
+  display: block; padding: var(--s-5) var(--s-5) var(--s-4); border-radius: var(--r-lg);
+  background: var(--hero); color: var(--on-hero); text-decoration: none;
+}
+.today-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.today-title { font-size: var(--t-h3); line-height: var(--lh-h3); font-weight: 700; letter-spacing: -.015em; }
+.today-play { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: var(--on-hero); color: var(--hero); }
+.today-meta { display: block; margin-top: 2px; font-size: var(--t-sm); opacity: .82; }
+.today-steps { list-style: none; margin: var(--s-4) 0 0; padding: var(--s-3) 0 0; border-top: 1px solid color-mix(in srgb, var(--on-hero) 22%, transparent); counter-reset: st; }
+.today-steps li { counter-increment: st; display: flex; align-items: baseline; gap: var(--s-3); padding: 5px 0; font-size: var(--t-sm); }
+.today-steps li::before { content: counter(st); flex: none; width: 18px; font-size: var(--t-cap); font-weight: 650; opacity: .7; font-variant-numeric: tabular-nums; }
+.today-steps li b { font-weight: 500; flex: 1; }
+.today-steps li em { font-style: normal; font-size: var(--t-cap); opacity: .75; font-variant-numeric: tabular-nums; }
+
+.group { margin-top: var(--s-4); background: var(--surface); border-radius: var(--r-lg); overflow: hidden; }
+.row { display: flex; align-items: center; gap: var(--s-3); min-height: 56px; padding: 0 var(--s-3) 0 var(--s-4); text-decoration: none; color: var(--ink); }
+.row + .row { box-shadow: inset 0 1px 0 var(--line); }
+.row .label { flex: 1; }
+.row .val { font-weight: 650; font-variant-numeric: tabular-nums; }
+.row .chev { color: var(--ink-2); }
+
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); margin: var(--s-4) 0 var(--s-5); }
+.tile { display: flex; flex-direction: column; justify-content: space-between; min-height: 92px; padding: var(--s-3) var(--s-4); border-radius: var(--r-lg); background: var(--surface); text-decoration: none; color: var(--ink); }
+.tile b { font-weight: 650; }
+.tile .sm { color: var(--ink-2); }
+.tile.wide { grid-column: span 2; min-height: 0; flex-direction: row; align-items: center; gap: var(--s-4); }
+.tile.wide b { flex: none; }
+.mini-bars { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; align-items: end; height: 30px; }
+.mini-bars i { display: block; border-radius: 3px 3px 1px 1px; background: var(--accent); opacity: .85; }
+
+/* ============================================================
+   2. УПРАЖНЕНИЕ translate, результат «Почти»
+   ============================================================ */
+.ex-body { padding-top: var(--s-2); }
+.ex-step { color: var(--ink-2); font-size: var(--t-cap); margin: 0 0 var(--s-6); }
+.ex-prompt { margin: 0; color: var(--ink-2); font-size: var(--t-sm); }
+.ex-ru { margin: var(--s-2) 0 var(--s-6); font-size: var(--t-h2); line-height: var(--lh-h2); font-weight: 650; letter-spacing: -.015em; }
+.answer-box {
+  padding: var(--s-3) var(--s-4) var(--s-4); border-radius: var(--r-sm);
+  background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--almost);
+  font-family: var(--font-en); font-size: var(--t-h3); line-height: 1.5;
+}
+.answer-cap { display: block; margin-bottom: 26px; font-size: var(--t-cap); color: var(--ink-2); }
+/* корректорская вставка: галочка под строкой, слово над ней */
+.ins { position: relative; display: inline-block; width: 14px; height: 1em; vertical-align: baseline; }
+.ins svg { position: absolute; left: 50%; bottom: -5px; margin-left: -7px; color: var(--almost); }
+.ins-word {
+  position: absolute; left: 50%; bottom: 1.05em; transform: translateX(-50%);
+  padding: 0 6px; border-radius: var(--r-xs); background: var(--almost-soft); color: var(--almost);
+  font-weight: 700; font-style: italic; line-height: 1.35; white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ins-word { animation: drop 420ms var(--ease) 300ms both; }
+  .ins svg { animation: fade 240ms var(--ease) 200ms both; }
+  @keyframes drop { from { opacity: 0; transform: translate(-50%, -6px); } to { opacity: 1; transform: translate(-50%, 0); } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+}
+
+.result {
+  flex: none; padding: var(--s-5) var(--pad-screen) 38px; background: var(--almost-soft);
+  border-radius: var(--r-sheet) var(--r-sheet) 0 0;
+}
+.result-head { display: flex; align-items: center; gap: var(--s-2); color: var(--almost); }
+.state-ico { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: currentColor; }
+.state-ico svg { color: var(--surface); }
+.result-head .h3 { color: var(--almost); }
+.result-note { margin: var(--s-1) 0 var(--s-4); color: var(--ink); }
+.result-correct { margin: 0 0 var(--s-5); padding: var(--s-3) var(--s-4); border-radius: var(--r-sm); background: var(--surface); }
+.result-correct .en { display: block; font-size: var(--t-h3); line-height: 1.4; margin-top: 2px; }
+mark.hl-almost { background: transparent; color: var(--almost); font-weight: 700; box-shadow: inset 0 -2px 0 var(--almost); padding: 0 1px; }
+.result .btn-secondary { background: transparent; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 55%, transparent); }
+
+/* ============================================================
+   3. КАРТОЧКА СЛОВА (WordDetails)
+   ============================================================ */
+.word-head { padding: var(--s-4) 0 var(--s-5); }
+.word-line { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.word { margin: 0; font-family: var(--font-en); font-size: var(--t-word); line-height: var(--lh-word); font-weight: 600; letter-spacing: -.01em; }
+.word-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); margin-top: var(--s-3); }
+.ipa { font-family: var(--font-en); font-size: var(--t-body); color: var(--ink-2); }
+.tr { margin: 0 0 var(--s-5); font-size: var(--t-h3); line-height: 1.35; font-weight: 600; }
+.tr span { color: var(--ink-2); font-weight: 400; }
+.sec { padding: var(--s-4) 0; box-shadow: inset 0 1px 0 var(--line); }
+.sec-h { margin: 0 0 var(--s-2); font-size: var(--t-cap); font-weight: 600; color: var(--ink-2); }
+.coll { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.coll li { font-family: var(--font-en); font-size: 17px; padding: 6px 11px; border-radius: var(--r-xs); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.ex { margin: 0 0 var(--s-3); }
+.ex:last-child { margin-bottom: 0; }
+.ex .en { display: block; font-size: var(--t-body); line-height: 1.45; }
+.ex .en b { font-weight: 700; }
+.ex .ru { display: block; font-size: var(--t-sm); color: var(--ink-2); }
+.family { display: flex; align-items: flex-start; gap: var(--s-2); }
+.family div { display: flex; flex-direction: column; }
+.family .en { font-size: var(--t-body); font-weight: 600; }
+.family .cap { color: var(--ink-2); }
+.family svg { flex: none; margin-top: 6px; color: var(--ink-2); }
+.pitfall { padding: var(--s-3) var(--s-4); border-radius: var(--r-sm); background: var(--surface); }
+.pitfall s { color: var(--wrong); text-decoration-thickness: 2px; }
+.pitfall .ok { color: var(--ok); font-weight: 700; }
+
+.rate-bar { flex: none; padding: var(--s-2) var(--s-4) 38px; background: var(--surface); box-shadow: 0 -1px 0 var(--line); }
+.rates { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-2); }
+.rate {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 58px;
+  border: 0; border-radius: var(--r-md); background: var(--surface-2); color: var(--ink);
+  font: inherit; font-size: var(--t-sm); font-weight: 650; cursor: pointer;
+}
+.rate small { font-size: 13px; font-weight: 400; color: var(--ink-2); margin-top: 1px; }
+.rate.again { color: var(--wrong); }
+
+/* ============================================================
+   4. ЧТЕНИЕ + GlossPopup
+   ============================================================ */
+.read-title { flex: 1; margin: 0; font-family: var(--font-en); font-size: var(--t-h3); line-height: var(--lh-h3); font-weight: 600; }
+.read-tools { flex: none; padding: 0 var(--pad-screen); box-shadow: 0 1px 0 var(--line); }
+.read-scroll { padding-top: var(--s-4); }
+/* в макете текст уже прокручен: видна только последняя строка первого абзаца */
+.read-scroll .text { margin-top: -164px; }
+.read-scroll { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 28px); mask-image: linear-gradient(to bottom, transparent 0, #000 28px); }
+.player { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-2) var(--s-2) var(--s-2) var(--s-2); border-radius: var(--r-lg); background: var(--surface); }
+.seg { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border-radius: var(--r-sm); background: var(--surface-2); }
+.seg button { min-height: 38px; border: 0; border-radius: 8px; background: transparent; color: var(--ink-2); font: inherit; font-size: var(--t-sm); font-weight: 600; font-variant-numeric: tabular-nums; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12), inset 0 0 0 1px var(--line); }
+.player .count { flex: none; width: 46px; text-align: right; padding-right: 6px; font-size: var(--t-cap); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.hint { display: flex; gap: var(--s-2); align-items: flex-start; margin: var(--s-2) 2px var(--s-3); font-size: var(--t-cap); line-height: var(--lh-cap); color: var(--ink-2); }
+.hint svg { flex: none; margin-top: 1px; }
+.text { font-family: var(--font-en); font-size: var(--t-read); line-height: var(--lh-read); }
+.text p { margin: 0 0 var(--s-4); hyphens: manual; }
+.s-now { background: var(--accent-soft); border-radius: 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 1px 2px; margin: 0 -2px; }
+.w-tapped { border-radius: 3px; box-shadow: inset 0 -2px 0 var(--accent); color: var(--accent); font-weight: 600; }
+.scrim { position: absolute; inset: 0; background: var(--scrim); z-index: 10; }
+.sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 20;
+  padding: 8px var(--pad-screen) 40px; border-radius: var(--r-sheet) var(--r-sheet) 0 0;
+  background: var(--surface); box-shadow: var(--shadow-sheet);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sheet { animation: sheet-up var(--d-sheet) var(--ease) both; }
+  .scrim { animation: fade var(--d-sheet) var(--ease) both; }
+  @keyframes sheet-up { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
+}
+.grab { width: 38px; height: 5px; margin: 0 auto var(--s-4); border-radius: 3px; background: var(--line); }
+.sheet .word { font-size: 34px; }
+.ctx { margin: var(--s-3) 0; padding: var(--s-3) var(--s-4); border-radius: var(--r-sm); background: var(--bg); }
+.ctx .en { display: block; font-size: var(--t-body); }
+.ctx .en b { font-weight: 700; color: var(--accent); }
+.ctx .ru { display: block; font-size: var(--t-sm); color: var(--ink-2); margin-top: 2px; }
+.sheet .coll { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--pad-screen)); padding: 0 var(--pad-screen); scrollbar-width: none; }
+.sheet .coll::-webkit-scrollbar { display: none; }
+.sheet .coll li { flex: none; background: var(--bg); box-shadow: none; }
+.sheet-actions { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s-3); margin-top: var(--s-4); }
+.sheet-actions .btn + .btn { margin-top: 0; }
+
+/* ============================================================
+   ЛЕГЕНДА
+   ============================================================ */
+.legend {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 20px;
+  margin-bottom: 36px;
+}
+.legend section { padding: 22px 24px; border-radius: 18px; background: var(--surface); color: var(--ink); }
+.legend h2 { margin: 0 0 12px; font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+.legend p { margin: 0 0 10px; max-width: 62ch; }
+.legend table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.legend td, .legend th { padding: 6px 6px 6px 0; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); }
+.legend th { font-weight: 600; color: var(--ink-2); font-size: 13px; }
+.legend code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; }
+.sw { display: inline-block; width: 18px; height: 18px; border-radius: 5px; vertical-align: -4px; margin-right: 6px; box-shadow: inset 0 0 0 1px rgba(127,127,127,.4); }
+.scale-row { display: flex; align-items: baseline; gap: 14px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.scale-row code { flex: none; width: 96px; color: var(--ink-2); }
+.states { display: grid; gap: 10px; }
+.state-demo { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; }
+.state-demo > div { flex: 1; min-width: 0; }
+.state-demo .state-ico { width: 24px; height: 24px; margin-top: 2px; }
+.state-demo b { display: block; }
+.state-demo .en { font-size: 17px; }
+.state-demo .ratio { flex-basis: 100%; padding-left: 36px; font-size: 12.5px; color: var(--ink-2); }
+.st-ok { background: var(--ok-soft); } .st-ok b, .st-ok .state-ico { color: var(--ok); }
+.st-typo { background: var(--typo-soft); } .st-typo b, .st-typo .state-ico { color: var(--typo); }
+.st-almost { background: var(--almost-soft); } .st-almost b, .st-almost .state-ico { color: var(--almost); }
+.st-wrong { background: var(--wrong-soft); } .st-wrong b, .st-wrong .state-ico { color: var(--wrong); }
+.typo-mark { text-decoration: underline wavy var(--typo); text-underline-offset: 4px; }
+.extra-mark { text-decoration: line-through; text-decoration-color: var(--wrong); text-decoration-thickness: 2px; color: var(--ink-2); }
+.legend ul { margin: 0; padding-left: 18px; }
+.legend li { margin: 3px 0; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="page-head">
+    <div>
+      <h1>Макеты на согласование</h1>
+      <p>Четыре ключевых экрана на настоящем материале приложения, iPhone 375×812. Переключатель меняет тему у всех макетов и у легенды.</p>
+    </div>
+    <div class="switch" role="group" aria-label="Тема макетов">
+      <button type="button" data-theme="t-light" aria-pressed="true">Светлая</button>
+      <button type="button" data-theme="t-dark" aria-pressed="false">Тёмная</button>
+    </div>
+  </header>
+
+  <div id="themed" class="t-light">
+
+  <!-- ===================== ЛЕГЕНДА ===================== -->
+  <div class="legend">
+    <section>
+      <h2>Направление: «тетрадь и чернила»</h2>
+      <p>Английский набран антиквой (New York), как в хорошей книге, а русский интерфейс — системным гротеском SF Pro: по шрифту сразу видно, где учебный материал, а где кнопки. Основа — спокойная серо-бумажная, действия — один цвет чернил (ультрамарин); цвета состояний появляются, только когда есть что сказать об ответе.</p>
+      <p>Единственный выразительный приём — правка ответа корректорскими знаками: пропущенное слово вставляется «галочкой», лишнее зачёркивается, опечатка подчёркивается волной. Без конфетти, очков и маскотов: серия дней и уровень — просто честные цифры.</p>
+      <h2 style="margin-top:18px">Отступы, радиусы, движение</h2>
+      <ul>
+        <li>Шаг отступов 4: 4 / 8 / 12 / 16 / 20 / 24 / 32 / 40; поля экрана 20.</li>
+        <li>Радиусы по иерархии: пометки 6, поля 10, кнопки 14, карточки 18, нижняя панель 24.</li>
+        <li>Зоны нажатия ≥44, главные кнопки 54; низ учитывает safe area 34.</li>
+        <li>Движение: нажатие 120 мс, смена состояния 200 мс, панель снизу 280 мс, кривая <code>cubic-bezier(.2,.8,.2,1)</code>. При «Уменьшить движение» анимации выключены.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Шрифты и шкала (база 18, шаг ≈1,25)</h2>
+      <p class="sm muted">Интерфейс: <code>-apple-system</code> (SF Pro). Английский: <code>ui-serif</code> (New York). Только системные шрифты, ничего не скачивается.</p>
+      <div class="scale-row"><code>44 / 1.0</code><span class="en" style="font-size:44px;line-height:1;font-weight:600">decide</span></div>
+      <div class="scale-row"><code>35 / 1.1</code><span style="font-size:35px;line-height:1.1;font-weight:750;letter-spacing:-.03em">B1+</span></div>
+      <div class="scale-row"><code>28 / 1.18</code><span style="font-size:28px;line-height:1.18;font-weight:650">Я живу в маленьком городе.</span></div>
+      <div class="scale-row"><code>22 / 1.25</code><span style="font-size:22px;font-weight:650">Занятие на сегодня</span></div>
+      <div class="scale-row"><code>20 / 1.6</code><span class="en" style="font-size:20px;line-height:1.6">It turned out that I had taken the wrong train.</span></div>
+      <div class="scale-row"><code>18 / 1.45</code><span style="font-size:18px">Основной текст интерфейса</span></div>
+      <div class="scale-row"><code>16 / 1.4</code><span style="font-size:16px">Вторичный текст, пояснения</span></div>
+      <div class="scale-row"><code>14 / 1.35</code><span style="font-size:14px">Подписи, заголовки разделов</span></div>
+    </section>
+
+    <section>
+      <h2>Цветовые токены</h2>
+      <table>
+        <thead><tr><th>Токен</th><th>Светлая</th><th>Тёмная</th><th>Роль</th></tr></thead>
+        <tbody>
+          <tr><td><code>--bg</code></td><td><span class="sw" style="background:#F1F2EE"></span><code>#F1F2EE</code></td><td><span class="sw" style="background:#15191F"></span><code>#15191F</code></td><td>фон</td></tr>
+          <tr><td><code>--surface</code></td><td><span class="sw" style="background:#FFFFFF"></span><code>#FFFFFF</code></td><td><span class="sw" style="background:#1E232B"></span><code>#1E232B</code></td><td>карточки, панели</td></tr>
+          <tr><td><code>--surface-2</code></td><td><span class="sw" style="background:#E7E9E3"></span><code>#E7E9E3</code></td><td><span class="sw" style="background:#2A303A"></span><code>#2A303A</code></td><td>дорожки, сегменты</td></tr>
+          <tr><td><code>--line</code></td><td><span class="sw" style="background:#D6D9D1"></span><code>#D6D9D1</code></td><td><span class="sw" style="background:#353C48"></span><code>#353C48</code></td><td>линии</td></tr>
+          <tr><td><code>--ink</code></td><td><span class="sw" style="background:#1B2230"></span><code>#1B2230</code></td><td><span class="sw" style="background:#E7E9EE"></span><code>#E7E9EE</code></td><td>текст, 14,2 : 1</td></tr>
+          <tr><td><code>--ink-2</code></td><td><span class="sw" style="background:#525B69"></span><code>#525B69</code></td><td><span class="sw" style="background:#A3AAB6"></span><code>#A3AAB6</code></td><td>вторичный, ≥5,6 : 1</td></tr>
+          <tr><td><code>--accent</code></td><td><span class="sw" style="background:#2F44A6"></span><code>#2F44A6</code></td><td><span class="sw" style="background:#A9B5FF"></span><code>#A9B5FF</code></td><td>действия, ≥6,8 : 1</td></tr>
+          <tr><td><code>--on-accent</code></td><td><span class="sw" style="background:#FFFFFF"></span><code>#FFFFFF</code></td><td><span class="sw" style="background:#121A45"></span><code>#121A45</code></td><td>текст на кнопке</td></tr>
+          <tr><td><code>--accent-soft</code></td><td><span class="sw" style="background:#E3E7F8"></span><code>#E3E7F8</code></td><td><span class="sw" style="background:#262D4E"></span><code>#262D4E</code></td><td>подсветка, выбор</td></tr>
+          <tr><td><code>--hero</code></td><td><span class="sw" style="background:#2F44A6"></span><code>#2F44A6</code></td><td><span class="sw" style="background:#283377"></span><code>#283377</code></td><td>блок занятия</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Состояния ответа</h2>
+      <p class="sm muted">Цвет никогда не единственный признак: у каждого состояния свой значок, слово и знак правки. Контраст текста к фону состояния: светлая / тёмная тема.</p>
+      <div class="states">
+        <div class="state-demo st-ok">
+          <span class="state-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <div><b>Верно</b><span class="en">I live in a small town.</span></div>
+          <span class="ratio"><code>--ok</code> #1D6A3A / #86D9A0; контраст 5,7 / 8,4 : 1</span>
+        </div>
+        <div class="state-demo st-typo">
+          <span class="state-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <div><b>Верно, но с опечаткой</b><span class="en">I live in a <span class="typo-mark">smal</span> → small town.</span></div>
+          <span class="ratio"><code>--typo</code> #0D5E6E / #7FD3E0; контраст 6,2 / 8,2 : 1</span>
+        </div>
+        <div class="state-demo st-almost">
+          <span class="state-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M5 9.5c2.3-2 4.7-2 7 0s4.7 2 7 0M5 15.5c2.3-2 4.7-2 7 0s4.7 2 7 0"/></svg></span>
+          <div><b>Почти</b><span class="en">I live in ‸<i style="color:var(--almost)">a</i> small town.</span></div>
+          <span class="ratio"><code>--almost</code> #8A4A00 / #F2BD6B; контраст 5,9 / 8,5 : 1</span>
+        </div>
+        <div class="state-demo st-wrong">
+          <span class="state-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg></span>
+          <div><b>Неверно</b><span class="en"><span class="extra-mark">I am live</span> I live in a small town.</span></div>
+          <span class="ratio"><code>--wrong</code> #A4262C / #FF9E98; контраст 5,9 / 7,7 : 1</span>
+        </div>
+      </div>
+      <p class="cap muted" style="margin-top:10px">Мягкие фоны: <code>--ok-soft</code> #E2F1E5 / #16301F, <code>--typo-soft</code> #DDEFF2 / #12303A, <code>--almost-soft</code> #FAEBD3 / #372612, <code>--wrong-soft</code> #F9E2E1 / #3D1C1D.</p>
+    </section>
+  </div>
+
+  <!-- ===================== МАКЕТЫ ===================== -->
+  <div class="frames">
+
+    <!-- 1. ГЛАВНАЯ -->
+    <div class="frame-col">
+      <h2>1. Главная</h2>
+      <div class="bezel"><div class="phone"><div class="notch"></div><div class="screen">
+        <div class="statusbar"><span>9:41</span><svg width="68" height="12" viewBox="0 0 68 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M31 3.2a9 9 0 0 1 12 0l-1.4 1.5a7 7 0 0 0-9.2 0zM33.6 6a5 5 0 0 1 6.8 0L37 9.6z"/><rect x="45.5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="47.5" y="2.5" width="15" height="7" rx="1.6"/></svg></div>
+        <div class="scroll">
+          <div class="home-head">
+            <div>
+              <div class="streak"><span class="flame" aria-hidden="true">🔥</span>12 дней подряд</div>
+              <ol class="week" aria-label="Эта неделя">
+                <li class="d"><i></i>Пн</li><li class="d"><i></i>Вт</li><li class="d"><i></i>Ср</li><li class="d"><i></i>Чт</li><li class="is-today" aria-current="date"><i></i>Пт</li><li><i></i>Сб</li><li><i></i>Вс</li>
+              </ol>
+            </div>
+            <div class="level-box"><span class="cap">Общий уровень</span><span class="level-val">B1+</span></div>
+          </div>
+
+          <a class="today" href="#">
+            <span class="today-top">
+              <span class="today-title">Занятие на сегодня</span>
+              <span class="today-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>
+            </span>
+            <span class="today-meta">~15 мин · 4 блока</span>
+            <ol class="today-steps">
+              <li><b>Повторение карточек</b><em>5 мин</em></li>
+              <li><b>Новые слова: истории из жизни</b><em>4 мин</em></li>
+              <li><b>Грамматика: Past Perfect</b><em>3 мин</em></li>
+              <li><b>Чтение: <span class="en">The Wrong Train</span></b><em>3 мин</em></li>
+            </ol>
+          </a>
+
+          <div class="group">
+            <a class="row" href="#"><span class="label">Повторить</span><span class="val">23 карточки</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+            <a class="row" href="#"><span class="label">Ошибки на отработку</span><span class="val">7</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+          </div>
+
+          <div class="tiles">
+            <a class="tile" href="#"><b>Темы</b><span class="sm">Истории из жизни, шаг&nbsp;3&nbsp;из&nbsp;7</span></a>
+            <a class="tile" href="#"><b>Грамматика</b><span><span class="badge weak">Слабо: 2 темы</span></span></a>
+            <a class="tile" href="#"><b>Слова</b><span class="sm">412 в карточках</span></a>
+            <a class="tile" href="#"><b>Чтение</b><span class="sm">3 текста твоего уровня</span></a>
+            <a class="tile wide" href="#"><b>Прогресс</b>
+              <span class="mini-bars" aria-label="Уровни по шести навыкам"><i style="height:55%"></i><i style="height:70%"></i><i style="height:45%"></i><i style="height:40%"></i><i style="height:72%"></i><i style="height:52%"></i></span>
+            </a>
+          </div>
+        </div>
+        <nav class="nav" aria-label="Основная навигация">
+          <a href="#" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>Главная</a>
+          <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5 3.5 8 12 12.5 20.5 8z"/><path d="m3.5 12 8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5"/></svg>Темы</a>
+          <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 23H19v-5"/></svg>Грамматика</a>
+          <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="7" width="13" height="14" rx="2.5"/><path d="M8 3.5h10a2.5 2.5 0 0 1 2.5 2.5v11"/></svg>Слова</a>
+          <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></svg>Ещё</a>
+        </nav>
+        <div class="home-ind"></div>
+      </div></div></div>
+    </div>
+
+    <!-- 2. УПРАЖНЕНИЕ translate — «Почти» -->
+    <div class="frame-col">
+      <h2>2. Упражнение <span>translate, результат «Почти»</span></h2>
+      <div class="bezel"><div class="phone"><div class="notch"></div><div class="screen">
+        <div class="statusbar"><span>9:41</span><svg width="68" height="12" viewBox="0 0 68 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M31 3.2a9 9 0 0 1 12 0l-1.4 1.5a7 7 0 0 0-9.2 0zM33.6 6a5 5 0 0 1 6.8 0L37 9.6z"/><rect x="45.5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="47.5" y="2.5" width="15" height="7" rx="1.6"/></svg></div>
+        <div class="topbar">
+          <button class="icon-btn" type="button" aria-label="Прервать занятие"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          <div class="session-progress" role="progressbar" aria-label="Занятие" aria-valuenow="58" aria-valuemin="0" aria-valuemax="100"><span class="done"></span><span class="done"></span><span class="now" style="--p:38%"></span><span></span></div>
+          <span style="width:12px"></span>
+        </div>
+        <div class="scroll ex-body">
+          <p class="ex-step">Грамматика: артикли, задание 3 из 8</p>
+          <p class="ex-prompt">Переведи на английский.</p>
+          <p class="ex-ru">Я живу в маленьком городе.</p>
+          <div class="answer-box">
+            <span class="answer-cap" style="font-family:var(--font-ui)">Твой ответ</span>
+            I live in <span class="ins"><span class="ins-word" aria-hidden="true">a</span><svg width="14" height="9" viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 8 7 1.5 12.5 8"/></svg><span class="vh">здесь пропущено слово a</span></span> small town.
+          </div>
+        </div>
+        <div class="result" role="status">
+          <div class="result-head">
+            <span class="state-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M5 9.5c2.3-2 4.7-2 7 0s4.7 2 7 0M5 15.5c2.3-2 4.7-2 7 0s4.7 2 7 0"/></svg></span>
+            <p class="h3">Почти</p>
+          </div>
+          <p class="result-note">Пропущен артикль «a»</p>
+          <div class="result-correct">
+            <span class="cap muted">Правильный ответ</span>
+            <span class="en">I live in <mark class="hl-almost">a</mark> small town.</span>
+          </div>
+          <a class="btn btn-primary" href="#">Дальше</a>
+          <a class="btn btn-secondary" href="#">Мой ответ тоже верный</a>
+          <a class="link-quiet" href="#">Сообщить об ошибке в задании</a>
+        </div>
+        <div class="home-ind"></div>
+      </div></div></div>
+    </div>
+
+    <!-- 3. КАРТОЧКА СЛОВА -->
+    <div class="frame-col">
+      <h2>3. Карточка слова <span>WordDetails</span></h2>
+      <div class="bezel"><div class="phone"><div class="notch"></div><div class="screen">
+        <div class="statusbar"><span>9:41</span><svg width="68" height="12" viewBox="0 0 68 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M31 3.2a9 9 0 0 1 12 0l-1.4 1.5a7 7 0 0 0-9.2 0zM33.6 6a5 5 0 0 1 6.8 0L37 9.6z"/><rect x="45.5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="47.5" y="2.5" width="15" height="7" rx="1.6"/></svg></div>
+        <div class="topbar">
+          <button class="icon-btn" type="button" aria-label="Закрыть"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          <span class="title">Повторение, 5 из 23</span>
+        </div>
+        <div class="scroll">
+          <div class="word-head">
+            <div class="word-line">
+              <h3 class="word">decide</h3>
+              <button class="icon-btn filled" type="button" aria-label="Послушать decide" style="width:52px;height:52px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+            </div>
+            <div class="word-meta">
+              <span class="ipa">/dɪˈsaɪd/</span>
+              <span class="sm muted">глагол</span>
+              <span class="badge level">A2</span>
+              <span class="badge">нейтральное</span>
+            </div>
+          </div>
+          <p class="tr">решать<span>,</span> принимать решение</p>
+          <div class="sec">
+            <p class="sec-h">Частые сочетания</p>
+            <ul class="coll"><li>decide to do</li><li>decide on</li><li>make a decision</li></ul>
+          </div>
+          <div class="sec">
+            <p class="sec-h">Примеры</p>
+            <p class="ex"><span class="en">I <b>decided</b> to stay home.</span><span class="ru">Я решил остаться дома.</span></p>
+            <p class="ex"><span class="en">Last summer I <b>decided</b> to visit my cousin in a small town.</span><span class="ru">Прошлым летом я решил навестить двоюродного брата в маленьком городке.</span></p>
+          </div>
+          <div class="sec">
+            <p class="sec-h">Семья слова</p>
+            <div class="family">
+              <div><span class="en">decide</span><span class="cap">глагол</span></div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="→"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <div><span class="en">decision</span><span class="cap">сущ.</span></div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="→"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <div><span class="en">decisive</span><span class="cap">прил.</span></div>
+            </div>
+            <p class="cap muted" style="margin:10px 0 0">Формы: <span class="en" style="font-size:15px">decides, decided, deciding</span></p>
+          </div>
+          <div class="sec">
+            <p class="sec-h">Частая ошибка</p>
+            <p class="pitfall en" style="margin:0"><s>do a decision</s> &nbsp;<span class="ok">make a decision</span></p>
+          </div>
+          <div style="height:12px"></div>
+        </div>
+        <div class="rate-bar">
+          <a class="btn btn-ghost" href="#" style="min-height:44px;font-size:16px">Знаю отлично</a>
+          <div class="rates" role="group" aria-label="Насколько легко вспомнилось">
+            <button class="rate again" type="button">Снова<small>10 мин</small></button>
+            <button class="rate" type="button">Трудно<small>2 дня</small></button>
+            <button class="rate" type="button">Хорошо<small>4 дня</small></button>
+            <button class="rate" type="button">Легко<small>9 дней</small></button>
+          </div>
+        </div>
+        <div class="home-ind"></div>
+      </div></div></div>
+    </div>
+
+    <!-- 4. ЧТЕНИЕ + GlossPopup -->
+    <div class="frame-col">
+      <h2>4. Чтение <span>с открытой GlossPopup</span></h2>
+      <div class="bezel"><div class="phone"><div class="notch"></div><div class="screen">
+        <div class="statusbar"><span>9:41</span><svg width="68" height="12" viewBox="0 0 68 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M31 3.2a9 9 0 0 1 12 0l-1.4 1.5a7 7 0 0 0-9.2 0zM33.6 6a5 5 0 0 1 6.8 0L37 9.6z"/><rect x="45.5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="47.5" y="2.5" width="15" height="7" rx="1.6"/></svg></div>
+        <div class="topbar">
+          <button class="icon-btn" type="button" aria-label="Назад к списку текстов"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+          <h3 class="read-title">The Wrong Train</h3>
+          <span class="badge level">B1</span>
+        </div>
+        <div class="read-tools">
+          <div class="player">
+            <button class="icon-btn solid" type="button" aria-label="Пауза"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg></button>
+            <div class="seg" role="group" aria-label="Скорость озвучки"><button type="button" aria-pressed="false">0.75×</button><button type="button" aria-pressed="true">1×</button><button type="button" aria-pressed="false">1.25×</button></div>
+            <span class="count" aria-label="Предложение 4 из 12">4 / 12</span>
+          </div>
+          <p class="hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>Не слышно? Выключи беззвучный режим (переключатель сбоку)</p>
+        </div>
+        <div class="scroll read-scroll">
+          <div class="text" lang="en">
+            <p>Last summer I decided to visit my cousin in a small town. I got to the station early, so I bought a coffee and sat down to wait. When the train arrived, I got on and found a seat by the window.</p>
+            <p><span class="s-now">After an hour, something felt strange: I didn’t <span class="w-tapped" tabindex="0">recognize</span> any of the stations.</span> I asked the woman next to me where the train was going. She looked at me for a moment and said, “This train goes to the coast.”</p>
+            <p>It turned out that I had taken the wrong train.</p>
+          </div>
+        </div>
+        <div class="scrim"></div>
+        <div class="sheet" role="dialog" aria-label="Слово recognize">
+          <div class="grab"></div>
+          <div class="word-line">
+            <div>
+              <h3 class="word">recognize</h3>
+              <div class="word-meta" style="margin-top:8px"><span class="ipa">/ˈrɛkəɡnaɪz/</span><span class="sm muted">глагол</span><span class="badge level">B1</span></div>
+            </div>
+            <button class="icon-btn filled" type="button" aria-label="Послушать recognize" style="width:52px;height:52px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+          </div>
+          <p class="tr" style="margin:12px 0 0">узнавать</p>
+          <div class="ctx">
+            <span class="en">I didn’t <b>recognize</b> any of the stations.</span>
+            <span class="ru">Я не узнавал ни одной станции.</span>
+          </div>
+          <ul class="coll"><li>recognize a face</li><li>hardly recognize</li><li>recognize a problem</li></ul>
+          <div class="sheet-actions">
+            <a class="btn btn-primary" href="#">В карточки</a>
+            <a class="btn btn-secondary" href="#">Подробнее</a>
+          </div>
+        </div>
+        <div class="home-ind"></div>
+      </div></div></div>
+    </div>
+
+  </div><!-- /frames -->
+  </div><!-- /themed -->
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('themed');
+    var buttons = document.querySelectorAll('.switch button');
+    function apply(theme) {
+      root.className = theme;
+      document.body.classList.toggle('page-dark', theme === 't-dark');
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.theme === theme)); });
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.theme); }); });
+    if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) apply('t-dark');
+  })();
+</script>
+</body>
+</html>
