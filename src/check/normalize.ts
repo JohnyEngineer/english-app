@@ -1,32 +1,32 @@
-const SPECIAL: Record<string, string> = {
-  "won't": 'will not',
-  "can't": 'cannot',
-  "let's": 'let us',
-  "ain't": 'is not',
-}
+const SPECIAL: [string, string[]][] = [
+  ["won't", ['will not']],
+  ["can't", ['cannot']],
+  ["let's", ['let us']],
+  ["ain't", ['is not']],
+]
 
 const NEGATIONS = [
   'do', 'does', 'did', 'is', 'are', 'was', 'were', 'have', 'has', 'had',
   'could', 'should', 'would', 'must', 'need',
 ]
 
-const PRONOUN_SUFFIXES: Record<string, string[]> = {
-  "'m": ['i'],
-  "'re": ['you', 'we', 'they'],
-  "'ve": ['i', 'you', 'we', 'they'],
-  "'d": ['i', 'you', 'we', 'they', 'he', 'she', 'it'],
-  "'ll": ['i', 'you', 'we', 'they', 'he', 'she', 'it'],
-  "'s": ['it', 'he', 'she', 'that', 'there', 'what', 'where', 'who', 'here'],
-}
-const SUFFIX_WORDS: Record<string, string> = {
-  "'m": 'am', "'re": 'are', "'ve": 'have', "'d": 'would', "'ll": 'will', "'s": 'is',
+// 's and 'd are ambiguous (is/has, would/had): every reading is produced, the first is the default.
+const PRONOUN_SUFFIXES: [string, string[], string[]][] = [
+  ["'m", ['i'], ['am']],
+  ["'re", ['you', 'we', 'they'], ['are']],
+  ["'ve", ['i', 'you', 'we', 'they'], ['have']],
+  ["'d", ['i', 'you', 'we', 'they', 'he', 'she', 'it'], ['would', 'had']],
+  ["'ll", ['i', 'you', 'we', 'they', 'he', 'she', 'it'], ['will']],
+  ["'s", ['it', 'he', 'she', 'that', 'there', 'what', 'where', 'who', 'here'], ['is', 'has']],
+]
+
+const CONTRACTIONS = new Map<string, string[]>(SPECIAL)
+for (const w of NEGATIONS) CONTRACTIONS.set(`${w}n't`, [`${w} not`])
+for (const [suffix, pronouns, readings] of PRONOUN_SUFFIXES) {
+  for (const p of pronouns) CONTRACTIONS.set(`${p}${suffix}`, readings.map((r) => `${p} ${r}`))
 }
 
-const CONTRACTIONS: Record<string, string> = { ...SPECIAL }
-for (const w of NEGATIONS) CONTRACTIONS[`${w}n't`] = `${w} not`
-for (const [suffix, pronouns] of Object.entries(PRONOUN_SUFFIXES)) {
-  for (const p of pronouns) CONTRACTIONS[`${p}${suffix}`] = `${p} ${SUFFIX_WORDS[suffix]}`
-}
+const MAX_VARIANTS = 8
 
 const NUMBER_WORDS = [
   'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
@@ -34,8 +34,8 @@ const NUMBER_WORDS = [
   'eighteen', 'nineteen', 'twenty',
 ]
 
-export function normalize(s: string): string {
-  let t = s
+function clean(s: string): string[] {
+  const t = s
     .toLowerCase()
     .replace(/[’‘ʼ`´]/g, "'")
     .replace(/[“”«»]/g, '"')
@@ -45,21 +45,45 @@ export function normalize(s: string): string {
     .replace(/(?<![a-z])'|'(?![a-z])/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
+  return t === '' ? [] : t.split(' ')
+}
 
-  t = t
-    .split(' ')
-    .map((w) => CONTRACTIONS[w] ?? w)
-    .join(' ')
-    .replace(/\bcan not\b/g, 'cannot')
+/** All readings of the text after contraction expansion (at most 8); the first is the default. */
+export function normalizeVariants(s: string): string[] {
+  let acc: string[][] = [[]]
+  for (const w of clean(s)) {
+    const options = CONTRACTIONS.get(w) ?? [w]
+    const next: string[][] = []
+    for (const prefix of acc) {
+      for (const o of options) {
+        if (next.length < MAX_VARIANTS) next.push([...prefix, o])
+      }
+    }
+    acc = next
+  }
+  const out = new Set<string>()
+  for (const parts of acc) {
+    const joined = parts.join(' ').replace(/\bcan not\b/g, 'cannot')
+    out.add(
+      joined
+        .split(' ')
+        .map((w) => (/^\d{1,2}$/.test(w) && Number(w) <= 20 ? NUMBER_WORDS[Number(w)] : w))
+        .join(' ')
+        .trim(),
+    )
+  }
+  return [...out]
+}
 
-  return t
-    .split(' ')
-    .map((w) => (/^\d{1,2}$/.test(w) && Number(w) <= 20 ? NUMBER_WORDS[Number(w)] : w))
-    .join(' ')
-    .trim()
+export function normalize(s: string): string {
+  return normalizeVariants(s)[0]
 }
 
 export function words(s: string): string[] {
   const n = normalize(s)
   return n === '' ? [] : n.split(' ')
+}
+
+export function wordsVariants(s: string): string[][] {
+  return normalizeVariants(s).map((n) => (n === '' ? [] : n.split(' ')))
 }

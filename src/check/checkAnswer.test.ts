@@ -16,6 +16,12 @@ describe('normalize', () => {
   })
 })
 
+describe('normalize edge cases', () => {
+  it('does not trip over Object.prototype keys', () => {
+    expect(normalize('a constructor valueOf toString')).toBe('a constructor valueof tostring')
+  })
+})
+
 describe('osaDistance', () => {
   it('counts adjacent transposition as 1', () => {
     expect(osaDistance('ab', 'ba')).toBe(1)
@@ -66,5 +72,19 @@ describe('checkAnswer', () => {
     const r = checkAnswer('I did decision', ['I made a decision'])
     expect(r.outcome).toBe('wrong')
     expect(r.diff.map((t) => t.kind)).toEqual(['same', 'wrong', 'missing', 'same'])
+  })
+  it('treats \'s and \'d as ambiguous', () => {
+    expect(checkAnswer("It's been fun", ['It has been fun']).outcome).toBe('correct')
+    expect(checkAnswer('It has been fun', ["It's been fun"]).outcome).toBe('correct')
+    expect(checkAnswer("I'd been there", ['I had been there']).outcome).toBe('correct')
+    expect(checkAnswer("I'd like tea", ['I would like tea']).outcome).toBe('correct')
+    expect(checkAnswer('It is been fun', ['It has been fun']).outcome).toBe('wrong')
+  })
+  it('does not count grammar-ending errors as typos', () => {
+    expect(checkAnswer('He work every day', ['He works every day']).outcome).toBe('wrong')
+    expect(checkAnswer('She walk home', ['She walked home']).outcome).toBe('wrong')
+    expect(checkAnswer('I am goin home', ['I am going home']).outcome).toBe('wrong')
+    expect(checkAnswer('I am hapy', ['I am happy']).outcome).toBe('typo')
+    expect(checkAnswer('I made a decisoin', ['I made a decision']).outcome).toBe('typo')
   })
 })

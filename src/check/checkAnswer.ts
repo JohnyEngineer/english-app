@@ -1,6 +1,6 @@
-import { wordDiff, type DiffToken } from './diff'
+import { diffWords, wordDiff, type DiffToken } from './diff'
 import { osaDistance } from './distance'
-import { words } from './normalize'
+import { wordsVariants } from './normalize'
 
 export type CheckOutcome = 'correct' | 'typo' | 'almost' | 'wrong'
 export type CheckResult = { outcome: CheckOutcome; matched: string; diff: DiffToken[]; note?: string }
@@ -10,6 +10,15 @@ const RANK: Record<CheckOutcome, number> = { correct: 3, typo: 2, almost: 1, wro
 
 function sameWords(a: string[], b: string[]): boolean {
   return a.length === b.length && a.every((w, i) => w === b[i])
+}
+
+/**
+ * One slip: OSA distance exactly 1, but never an end-only difference (work/works,
+ * walk/walked, goin/going): that is a grammar ending error, not a typo.
+ */
+function isTypo(input: string, expected: string): boolean {
+  if (expected.startsWith(input) || input.startsWith(expected)) return false
+  return osaDistance(input, expected) === 1
 }
 
 function compare(
@@ -23,7 +32,7 @@ function compare(
     const diffIdx = input.flatMap((w, i) => (w === variant[i] ? [] : [i]))
     if (diffIdx.length === 1 && !spelling) {
       const i = diffIdx[0]
-      if (variant[i].length >= 5 && osaDistance(input[i], variant[i]) === 1) return { outcome: 'typo' }
+      if (variant[i].length >= 5 && isTypo(input[i], variant[i])) return { outcome: 'typo' }
     }
     return { outcome: 'wrong' }
   }
@@ -50,22 +59,26 @@ export function checkAnswer(
   accepted: string[],
   opts: { spelling?: boolean } = {},
 ): CheckResult {
-  const inputWords = words(input)
+  const inputReadings = wordsVariants(input)
   const spelling = opts.spelling === true
-  let best: { outcome: CheckOutcome; note?: string; matched: string; diff: DiffToken[]; cost: number } | null = null
+  type Best = { outcome: CheckOutcome; note?: string; matched: string; diff: DiffToken[]; cost: number }
+  let best: Best | null = null
 
   for (const variant of accepted) {
-    const variantWords = words(variant)
-    if (variantWords.length === 0 || inputWords.length === 0) continue
-    const r = compare(inputWords, variantWords, spelling)
-    const diff = wordDiff(variant, input)
-    const cost = diff.filter((t) => t.kind !== 'same').length
-    if (
-      !best ||
-      RANK[r.outcome] > RANK[best.outcome] ||
-      (r.outcome === best.outcome && cost < best.cost)
-    ) {
-      best = { ...r, matched: variant, diff, cost }
+    for (const variantWords of wordsVariants(variant)) {
+      for (const inputWords of inputReadings) {
+        if (variantWords.length === 0 || inputWords.length === 0) continue
+        const r = compare(inputWords, variantWords, spelling)
+        const diff = diffWords(variantWords, inputWords)
+        const cost = diff.filter((t) => t.kind !== 'same').length
+        if (
+          !best ||
+          RANK[r.outcome] > RANK[best.outcome] ||
+          (r.outcome === best.outcome && cost < best.cost)
+        ) {
+          best = { ...r, matched: variant, diff, cost }
+        }
+      }
     }
   }
 

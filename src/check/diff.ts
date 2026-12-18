@@ -8,8 +8,10 @@ import { words } from './normalize'
 export type DiffToken = { text: string; kind: 'same' | 'missing' | 'extra' | 'wrong' }
 
 export function wordDiff(expected: string, actual: string): DiffToken[] {
-  const e = words(expected)
-  const a = words(actual)
+  return diffWords(words(expected), words(actual))
+}
+
+export function diffWords(e: string[], a: string[]): DiffToken[] {
   const n = e.length
   const m = a.length
   const lcs: number[][] = Array.from({ length: n + 1 }, () => new Array<number>(m + 1).fill(0))
