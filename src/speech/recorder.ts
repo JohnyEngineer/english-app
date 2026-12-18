@@ -34,7 +34,12 @@ export async function startRecording(): Promise<{ mimeType: string; stop(): Prom
       denied ? 'Разреши доступ к микрофону в настройках Safari' : 'Не удалось включить микрофон — попробуй ещё раз',
     )
   }
-  const release = () => stream.getTracks().forEach((t) => t.stop())
+  let released = false
+  const release = () => {
+    if (released) return
+    released = true
+    stream.getTracks().forEach((t) => t.stop())
+  }
   try {
     const picked = pickMimeType((t) => MR.isTypeSupported?.(t) ?? false)
     const recorder = picked ? new MR(stream, { mimeType: picked }) : new MR(stream)
@@ -43,17 +48,35 @@ export async function startRecording(): Promise<{ mimeType: string; stop(): Prom
     recorder.ondataavailable = (e) => {
       if (e.data && e.data.size > 0) chunks.push(e.data)
     }
+    const interrupted = () => new RecorderError('Запись прервалась — попробуй ещё раз')
+    let failed = false
+    let pendingReject: ((e: RecorderError) => void) | undefined
+    let stopPromise: Promise<Blob> | undefined
+    recorder.onerror = () => {
+      failed = true
+      release()
+      pendingReject?.(interrupted())
+    }
     recorder.start(1000)
     return {
       mimeType,
-      stop: () =>
-        new Promise<Blob>((resolve) => {
+      stop: () => {
+        stopPromise ??= new Promise<Blob>((resolve, reject) => {
+          if (failed) return reject(interrupted())
+          pendingReject = reject
           recorder.onstop = () => {
             release()
             resolve(new Blob(chunks, { type: mimeType }))
           }
-          recorder.stop()
-        }),
+          try {
+            recorder.stop()
+          } catch {
+            release()
+            reject(interrupted())
+          }
+        })
+        return stopPromise
+      },
     }
   } catch {
     release()

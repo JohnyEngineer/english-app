@@ -21,6 +21,7 @@ export class AsrError extends Error {
 }
 
 const MIN_GAP_MS = 1000
+const ATTEMPT_TIMEOUT_MS = 15000
 
 let active = false
 let lastEndAt = 0
@@ -34,6 +35,7 @@ type Recognition = {
   onerror: ((e: { error: string }) => void) | null
   onend: (() => void) | null
   start(): void
+  abort?(): void
 }
 type RecognitionCtor = new () => Recognition
 
@@ -79,6 +81,25 @@ function attempt(Ctor: RecognitionCtor, lang: string, maxAlternatives: number): 
     rec.maxAlternatives = maxAlternatives
     let transcripts: string[] | null = null
     let error: AsrErrorCode | null = null
+    let settled = false
+    const timer = setTimeout(() => {
+      if (settled) return
+      settled = true
+      lastEndAt = Date.now()
+      try {
+        rec.abort?.()
+      } catch {
+        // ignore
+      }
+      reject(new AsrError('other'))
+    }, ATTEMPT_TIMEOUT_MS)
+    const settle = (fn: () => void) => {
+      lastEndAt = Date.now()
+      if (settled) return
+      settled = true
+      clearTimeout(timer)
+      fn()
+    }
     rec.onresult = (e) => {
       const last = e.results[e.results.length - 1]
       transcripts = Array.from({ length: last.length }, (_, i) => last[i].transcript)
@@ -86,17 +107,16 @@ function attempt(Ctor: RecognitionCtor, lang: string, maxAlternatives: number): 
     rec.onerror = (e) => {
       error = mapError(e.error)
     }
-    rec.onend = () => {
-      lastEndAt = Date.now()
-      if (error) reject(new AsrError(error))
-      else if (transcripts && transcripts.length) resolve(transcripts)
-      else reject(new AsrError('no-speech'))
-    }
+    rec.onend = () =>
+      settle(() => {
+        if (error) reject(new AsrError(error))
+        else if (transcripts && transcripts.length) resolve(transcripts)
+        else reject(new AsrError('no-speech'))
+      })
     try {
       rec.start()
     } catch {
-      lastEndAt = Date.now()
-      reject(new AsrError('other'))
+      settle(() => reject(new AsrError('other')))
     }
   })
 }

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 
 type Script = { error?: string; alts?: string[]; endOnly?: boolean }
 
@@ -161,6 +161,42 @@ describe('recognizeOnce', () => {
       code: 'unsupported',
       userMessage: 'Распознавание речи не поддерживается на этом устройстве',
     })
+  })
+
+  it('times out after 15 s without events, aborts, and clears the active flag', async () => {
+    const { recognizeOnce, isAsrActive } = await load()
+    const abort = vi.spyOn(FakeRecognition.prototype, 'abort')
+    const origStart = FakeRecognition.prototype.start
+    FakeRecognition.prototype.start = function () {
+      starts.push(Date.now())
+    }
+    onTestFinished(() => {
+      FakeRecognition.prototype.start = origStart
+      abort.mockRestore()
+    })
+    const p = recognizeOnce()
+    const assertion = expect(p).rejects.toMatchObject({ code: 'other' })
+    await vi.advanceTimersByTimeAsync(15000)
+    await assertion
+    expect(abort).toHaveBeenCalled()
+    expect(starts).toHaveLength(1)
+    expect(isAsrActive()).toBe(false)
+  })
+
+  it('clears the active flag after an error and after a failed retry', async () => {
+    const { recognizeOnce, isAsrActive } = await load()
+    scripts.push({ error: 'network' })
+    const p1 = recognizeOnce()
+    const a1 = expect(p1).rejects.toBeDefined()
+    await vi.advanceTimersByTimeAsync(50)
+    await a1
+    expect(isAsrActive()).toBe(false)
+    scripts.push({ error: 'aborted' }, { error: 'aborted' })
+    const p2 = recognizeOnce()
+    const a2 = expect(p2).rejects.toBeDefined()
+    await vi.advanceTimersByTimeAsync(4000)
+    await a2
+    expect(isAsrActive()).toBe(false)
   })
 
   it('marks the session active while running', async () => {

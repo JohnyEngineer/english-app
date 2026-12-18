@@ -16,10 +16,19 @@ class FakeMediaRecorder {
   constructor(_s: unknown, o?: { mimeType?: string }) {
     this.mimeType = o?.mimeType ?? ''
   }
+  state = 'inactive'
+  static failStart = false
+  static last: FakeMediaRecorder | undefined
+  onerror: (() => void) | null = null
   start(ms?: number) {
+    if (FakeMediaRecorder.failStart) throw new Error('start failed')
     startArg = ms
+    this.state = 'recording'
+    FakeMediaRecorder.last = this
   }
   stop() {
+    if (this.state === 'inactive') throw new DOMException('inactive', 'InvalidStateError')
+    this.state = 'inactive'
     this.ondataavailable?.({ data: new Blob(['abc'], { type: this.mimeType }) })
     this.onstop?.()
   }
@@ -83,6 +92,65 @@ describe('startRecording', () => {
     await expect(startRecording()).rejects.toMatchObject({
       userMessage: 'Разреши доступ к микрофону в настройках Safari',
     })
+  })
+})
+
+describe('startRecording failure handling', () => {
+  async function setup() {
+    vi.resetModules()
+    installMedia()
+    FakeMediaRecorder.failStart = false
+    stopTrack.mockClear()
+    return (await import('./recorder')).startRecording
+  }
+
+  it('stop() twice returns the same blob and stops tracks once', async () => {
+    const start = await setup()
+    const rec = await start()
+    const a = rec.stop()
+    const b = rec.stop()
+    expect(a).toBe(b)
+    expect((await a).size).toBe(3)
+    await rec.stop()
+    expect(stopTrack).toHaveBeenCalledTimes(1)
+  })
+
+  it('rejects with RecorderError and releases tracks when the recorder is already inactive', async () => {
+    const start = await setup()
+    const rec = await start()
+    FakeMediaRecorder.last!.state = 'inactive'
+    await expect(rec.stop()).rejects.toMatchObject({
+      name: 'RecorderError',
+      userMessage: 'Запись прервалась — попробуй ещё раз',
+    })
+    expect(stopTrack).toHaveBeenCalledTimes(1)
+  })
+
+  it('releases tracks on recorder error and fails a later stop()', async () => {
+    const start = await setup()
+    const rec = await start()
+    FakeMediaRecorder.last!.onerror!()
+    expect(stopTrack).toHaveBeenCalledTimes(1)
+    await expect(rec.stop()).rejects.toMatchObject({ name: 'RecorderError' })
+    expect(stopTrack).toHaveBeenCalledTimes(1)
+  })
+
+  it('rejects a pending stop() when the recorder errors', async () => {
+    const start = await setup()
+    const rec = await start()
+    FakeMediaRecorder.last!.stop = () => {}
+    const p = rec.stop()
+    FakeMediaRecorder.last!.onerror!()
+    await expect(p).rejects.toMatchObject({ name: 'RecorderError' })
+    expect(stopTrack).toHaveBeenCalledTimes(1)
+  })
+
+  it('releases tracks when MediaRecorder.start throws', async () => {
+    const start = await setup()
+    FakeMediaRecorder.failStart = true
+    await expect(start()).rejects.toMatchObject({ name: 'RecorderError' })
+    expect(stopTrack).toHaveBeenCalledTimes(1)
+    FakeMediaRecorder.failStart = false
   })
 })
 
