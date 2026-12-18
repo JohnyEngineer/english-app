@@ -1,0 +1,629 @@
+[
+  {
+    "id": "strange",
+    "en": "strange",
+    "pos": "adjective",
+    "ipa": "/streɪndʒ/",
+    "ru": [
+      {
+        "tr": "странный"
+      }
+    ],
+    "collocations": [
+      "feel strange",
+      "a strange noise",
+      "strange but true"
+    ],
+    "examples": [
+      {
+        "en": "It's strange that he didn't call.",
+        "ru": "Странно, что он не позвонил."
+      }
+    ],
+    "family": [
+      {
+        "en": "strangely",
+        "pos": "adverb"
+      },
+      {
+        "en": "stranger",
+        "pos": "noun"
+      }
+    ],
+    "forms": [
+      "stranger",
+      "strangest"
+    ],
+    "register": "neutral",
+    "level": "B1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "coast",
+    "en": "coast",
+    "pos": "noun",
+    "ipa": "/koʊst/",
+    "ru": [
+      {
+        "tr": "побережье"
+      }
+    ],
+    "collocations": [
+      "along the coast",
+      "on the east coast",
+      "the coast road"
+    ],
+    "examples": [
+      {
+        "en": "We drove along the coast.",
+        "ru": "Мы ехали вдоль побережья."
+      }
+    ],
+    "family": [
+      {
+        "en": "coastal",
+        "pos": "adjective"
+      }
+    ],
+    "forms": [
+      "coasts"
+    ],
+    "register": "neutral",
+    "level": "B1",
+    "topics": [
+      "travel"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "recognize",
+    "en": "recognize",
+    "pos": "verb",
+    "ipa": "/ˈrɛkəɡnaɪz/",
+    "ru": [
+      {
+        "tr": "узнавать"
+      }
+    ],
+    "collocations": [
+      "recognize a face",
+      "recognize a problem",
+      "hardly recognize"
+    ],
+    "examples": [
+      {
+        "en": "I didn't recognize him with a beard.",
+        "ru": "Я не узнал его с бородой."
+      }
+    ],
+    "family": [
+      {
+        "en": "recognition",
+        "pos": "noun"
+      }
+    ],
+    "forms": [
+      "recognizes",
+      "recognized",
+      "recognizing"
+    ],
+    "register": "neutral",
+    "level": "B1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "panic",
+    "en": "panic",
+    "pos": "verb",
+    "ipa": "/ˈpænɪk/",
+    "ru": [
+      {
+        "tr": "паниковать"
+      }
+    ],
+    "collocations": [
+      "start to panic",
+      "don't panic",
+      "panic buying"
+    ],
+    "examples": [
+      {
+        "en": "Don't panic, we still have time.",
+        "ru": "Не паникуй, у нас ещё есть время."
+      }
+    ],
+    "family": [
+      {
+        "en": "panic",
+        "pos": "noun"
+      },
+      {
+        "en": "panicky",
+        "pos": "adjective"
+      }
+    ],
+    "forms": [
+      "panics",
+      "panicked",
+      "panicking"
+    ],
+    "register": "neutral",
+    "level": "B1",
+    "topics": [
+      "emotions"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "anyway",
+    "en": "anyway",
+    "pos": "adverb",
+    "ipa": "/ˈɛniweɪ/",
+    "ru": [
+      {
+        "tr": "в любом случае"
+      },
+      {
+        "tr": "так или иначе"
+      }
+    ],
+    "collocations": [
+      "thanks anyway",
+      "anyway as I was saying"
+    ],
+    "examples": [
+      {
+        "en": "Anyway, it was a great day.",
+        "ru": "В общем, это был отличный день."
+      }
+    ],
+    "family": [
+      {
+        "en": "any",
+        "pos": "determiner"
+      }
+    ],
+    "forms": [],
+    "register": "informal",
+    "level": "B1",
+    "topics": [
+      "life-stories"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "surprised",
+    "en": "surprised",
+    "pos": "adjective",
+    "ipa": "/sərˈpraɪzd/",
+    "ru": [
+      {
+        "tr": "удивлённый"
+      }
+    ],
+    "collocations": [
+      "surprised to see",
+      "surprised at",
+      "pleasantly surprised"
+    ],
+    "examples": [
+      {
+        "en": "I was surprised to see her.",
+        "ru": "Я удивился, увидев её."
+      }
+    ],
+    "family": [
+      {
+        "en": "surprise",
+        "pos": "noun"
+      },
+      {
+        "en": "surprising",
+        "pos": "adjective"
+      }
+    ],
+    "forms": [],
+    "register": "neutral",
+    "level": "B1",
+    "topics": [
+      "emotions"
+    ],
+    "pitfall": "surprised at/by, а не «surprised of».",
+    "status": "draft"
+  },
+  {
+    "id": "turn-out",
+    "en": "turn out",
+    "pos": "phrasalVerb",
+    "ipa": "/tɜːrn aʊt/",
+    "ru": [
+      {
+        "tr": "оказываться"
+      }
+    ],
+    "collocations": [
+      "turn out well",
+      "turn out to be",
+      "it turns out that"
+    ],
+    "examples": [
+      {
+        "en": "It turned out that he was my neighbor.",
+        "ru": "Оказалось, что он мой сосед."
+      }
+    ],
+    "family": [
+      {
+        "en": "turnout",
+        "pos": "noun"
+      }
+    ],
+    "forms": [
+      "turns out",
+      "turned out",
+      "turning out"
+    ],
+    "register": "neutral",
+    "level": "B1",
+    "topics": [
+      "life-stories"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "opinion",
+    "en": "opinion",
+    "pos": "noun",
+    "ipa": "/əˈpɪnjən/",
+    "ru": [
+      {
+        "tr": "мнение"
+      }
+    ],
+    "collocations": [
+      "in my opinion",
+      "have an opinion",
+      "public opinion",
+      "strong opinion"
+    ],
+    "examples": [
+      {
+        "en": "In my opinion, it's too expensive.",
+        "ru": "По-моему, это слишком дорого."
+      }
+    ],
+    "family": [
+      {
+        "en": "opine",
+        "pos": "verb"
+      }
+    ],
+    "forms": [
+      "opinions"
+    ],
+    "register": "neutral",
+    "level": "B1",
+    "topics": [
+      "politics"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "research",
+    "en": "research",
+    "pos": "noun",
+    "ipa": "/ˈriːsɜːrtʃ/",
+    "ru": [
+      {
+        "tr": "исследование"
+      }
+    ],
+    "collocations": [
+      "do research",
+      "recent research",
+      "research shows",
+      "medical research"
+    ],
+    "examples": [
+      {
+        "en": "Research shows that sleep is important.",
+        "ru": "Исследования показывают, что сон важен."
+      }
+    ],
+    "family": [
+      {
+        "en": "researcher",
+        "pos": "noun"
+      }
+    ],
+    "forms": [],
+    "register": "neutral",
+    "level": "B1",
+    "topics": [
+      "education"
+    ],
+    "pitfall": "research — неисчисляемое: «some research», а не «researches».",
+    "status": "draft"
+  },
+  {
+    "id": "used-to",
+    "en": "used to",
+    "pos": "idiom",
+    "ipa": "/juːst tuː/",
+    "ru": [
+      {
+        "tr": "раньше (делал)"
+      }
+    ],
+    "collocations": [
+      "used to live",
+      "used to be",
+      "didn't use to"
+    ],
+    "examples": [
+      {
+        "en": "I used to play football every weekend.",
+        "ru": "Раньше я каждые выходные играл в футбол."
+      }
+    ],
+    "family": [
+      {
+        "en": "use",
+        "pos": "verb"
+      }
+    ],
+    "forms": [],
+    "register": "neutral",
+    "level": "B1",
+    "topics": [],
+    "pitfall": "used to + глагол (раньше делал) — не путать с «be used to + -ing» (привык).",
+    "status": "draft"
+  },
+  {
+    "id": "rest",
+    "en": "rest",
+    "pos": "noun",
+    "ipa": "/rɛst/",
+    "ru": [
+      {
+        "tr": "отдых"
+      },
+      {
+        "tr": "остаток"
+      }
+    ],
+    "collocations": [
+      "take a rest",
+      "get some rest",
+      "the rest of"
+    ],
+    "examples": [
+      {
+        "en": "You need some rest.",
+        "ru": "Тебе нужно отдохнуть."
+      }
+    ],
+    "family": [
+      {
+        "en": "rest",
+        "pos": "verb"
+      },
+      {
+        "en": "restful",
+        "pos": "adjective"
+      }
+    ],
+    "forms": [],
+    "register": "neutral",
+    "level": "B1",
+    "topics": [
+      "health"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "clear",
+    "en": "clear",
+    "pos": "adjective",
+    "ipa": "/klɪr/",
+    "ru": [
+      {
+        "tr": "ясный"
+      },
+      {
+        "tr": "понятный"
+      }
+    ],
+    "collocations": [
+      "clear idea",
+      "make it clear",
+      "clear sky"
+    ],
+    "examples": [
+      {
+        "en": "The instructions are clear.",
+        "ru": "Инструкции понятны."
+      }
+    ],
+    "family": [
+      {
+        "en": "clearly",
+        "pos": "adverb"
+      },
+      {
+        "en": "clarity",
+        "pos": "noun"
+      }
+    ],
+    "forms": [
+      "clearer",
+      "clearest"
+    ],
+    "register": "neutral",
+    "level": "B1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "mixed",
+    "en": "mixed",
+    "pos": "adjective",
+    "ipa": "/mɪkst/",
+    "ru": [
+      {
+        "tr": "смешанный"
+      },
+      {
+        "tr": "неоднозначный"
+      }
+    ],
+    "collocations": [
+      "mixed feelings",
+      "mixed results",
+      "mixed reviews"
+    ],
+    "examples": [
+      {
+        "en": "I have mixed feelings about it.",
+        "ru": "У меня смешанные чувства по этому поводу."
+      }
+    ],
+    "family": [
+      {
+        "en": "mix",
+        "pos": "verb"
+      },
+      {
+        "en": "mixture",
+        "pos": "noun"
+      }
+    ],
+    "forms": [],
+    "register": "neutral",
+    "level": "B1",
+    "topics": [
+      "emotions"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "balance",
+    "en": "balance",
+    "pos": "noun",
+    "ipa": "/ˈbæləns/",
+    "ru": [
+      {
+        "tr": "баланс"
+      }
+    ],
+    "collocations": [
+      "work-life balance",
+      "keep a balance",
+      "lose your balance"
+    ],
+    "examples": [
+      {
+        "en": "I try to keep a balance between work and life.",
+        "ru": "Я пытаюсь соблюдать баланс между работой и жизнью."
+      }
+    ],
+    "family": [
+      {
+        "en": "balance",
+        "pos": "verb"
+      },
+      {
+        "en": "balanced",
+        "pos": "adjective"
+      }
+    ],
+    "forms": [
+      "balances"
+    ],
+    "register": "neutral",
+    "level": "B1",
+    "topics": [
+      "work"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "notice",
+    "en": "notice",
+    "pos": "verb",
+    "ipa": "/ˈnoʊtɪs/",
+    "ru": [
+      {
+        "tr": "замечать"
+      }
+    ],
+    "collocations": [
+      "notice a change",
+      "hardly notice",
+      "I've noticed that"
+    ],
+    "examples": [
+      {
+        "en": "I noticed a mistake in the report.",
+        "ru": "Я заметил ошибку в отчёте."
+      }
+    ],
+    "family": [
+      {
+        "en": "notice",
+        "pos": "noun"
+      },
+      {
+        "en": "noticeable",
+        "pos": "adjective"
+      }
+    ],
+    "forms": [
+      "notices",
+      "noticed",
+      "noticing"
+    ],
+    "register": "neutral",
+    "level": "B1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "yet",
+    "en": "yet",
+    "pos": "conjunction",
+    "ipa": "/jɛt/",
+    "ru": [
+      {
+        "tr": "однако"
+      },
+      {
+        "tr": "но всё же"
+      }
+    ],
+    "collocations": [
+      "and yet",
+      "yet again",
+      "not yet"
+    ],
+    "examples": [
+      {
+        "en": "It was cold, yet we went for a walk.",
+        "ru": "Было холодно, и всё же мы пошли гулять."
+      }
+    ],
+    "family": [
+      {
+        "en": "yet",
+        "pos": "adverb"
+      }
+    ],
+    "forms": [],
+    "register": "formal",
+    "level": "B1",
+    "topics": [],
+    "status": "draft"
+  }
+]

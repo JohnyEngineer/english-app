@@ -1,0 +1,221 @@
+{
+  "id": "articles-basics",
+  "title": "Артикли a / an / the: основы",
+  "level": "A2",
+  "order": 12,
+  "explanation": "В русском языке артиклей нет, поэтому их легко пропустить. Правило в двух строках.\n\na / an — «один из многих», предмет назван впервые или неважно, какой именно. An — перед гласным звуком: an apple, an hour.\nthe — «тот самый», собеседник понимает, о каком предмете речь: он уже назван, он единственный (the sun) или ясен из ситуации (Close the window).\n\nБез артикля — множественное число и неисчисляемые слова в общем смысле: I like coffee. I like dogs. Перед профессией и названием должности нужен a: She is a teacher.",
+  "table": {
+    "head": [
+      "Артикль",
+      "Когда",
+      "Пример"
+    ],
+    "rows": [
+      [
+        "a / an",
+        "один из многих, первое упоминание",
+        "I have a dog."
+      ],
+      [
+        "the",
+        "известный, единственный",
+        "The dog is small."
+      ],
+      [
+        "—",
+        "общий смысл, мн. число",
+        "I like dogs."
+      ]
+    ]
+  },
+  "examples": [
+    {
+      "en": "I saw an interesting film yesterday.",
+      "ru": "Вчера я посмотрел интересный фильм."
+    },
+    {
+      "en": "The sun is very hot today.",
+      "ru": "Сегодня очень жаркое солнце."
+    },
+    {
+      "en": "She is a teacher.",
+      "ru": "Она учительница."
+    },
+    {
+      "en": "I have a dog. The dog is very small.",
+      "ru": "У меня есть собака. Собака очень маленькая."
+    }
+  ],
+  "pitfalls": [
+    "Перед профессией нужен a / an: «He is a doctor», а не «He is doctor».",
+    "An зависит от звука, а не от буквы: an hour, a university.",
+    "Единственный в своём роде — the: the sun, the moon, the internet."
+  ],
+  "related": [],
+  "russianSpeakerPitfall": true,
+  "exercises": [
+    {
+      "id": "art-01",
+      "level": "A2",
+      "skill": "grammar",
+      "ruleKey": "articles-basics",
+      "prompt": "Вставь артикль a или an.",
+      "status": "draft",
+      "type": "gapFill",
+      "sentence": "I saw ___ interesting film yesterday.",
+      "accepted": [
+        "an"
+      ]
+    },
+    {
+      "id": "art-02",
+      "level": "A2",
+      "skill": "grammar",
+      "ruleKey": "articles-basics",
+      "prompt": "Выбери правильный вариант.",
+      "status": "draft",
+      "type": "choice",
+      "question": "___ sun is very hot today.",
+      "options": [
+        "A",
+        "The",
+        "An",
+        "(no article)"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "art-03",
+      "level": "A2",
+      "skill": "grammar",
+      "ruleKey": "articles-basics",
+      "prompt": "Собери предложение из слов.",
+      "status": "draft",
+      "type": "reorder",
+      "tokens": [
+        "I",
+        "need",
+        "a",
+        "glass",
+        "of",
+        "water."
+      ],
+      "accepted": [
+        "I need a glass of water."
+      ]
+    },
+    {
+      "id": "art-04",
+      "level": "A2",
+      "skill": "grammar",
+      "ruleKey": "articles-basics",
+      "prompt": "Найди слово с ошибкой.",
+      "status": "draft",
+      "type": "findError",
+      "sentence": "She is teacher at my school.",
+      "errorTokenIndex": 2,
+      "accepted": [
+        "She is a teacher at my school."
+      ]
+    },
+    {
+      "id": "art-05",
+      "level": "A2",
+      "skill": "grammar",
+      "ruleKey": "articles-basics",
+      "prompt": "Переведи на английский.",
+      "status": "draft",
+      "type": "translate",
+      "ru": "Я живу в маленьком городе.",
+      "accepted": [
+        "I live in a small town.",
+        "I live in a small city.",
+        "I am living in a small town.",
+        "I'm living in a small town."
+      ]
+    },
+    {
+      "id": "art-06",
+      "level": "A2",
+      "skill": "grammar",
+      "ruleKey": "articles-basics",
+      "prompt": "Исправь предложение.",
+      "status": "draft",
+      "type": "transform",
+      "source": "He bought car and drove home.",
+      "instruction": "Добавь пропущенный артикль.",
+      "accepted": [
+        "He bought a car and drove home."
+      ]
+    },
+    {
+      "id": "art-07",
+      "level": "A2",
+      "skill": "grammar",
+      "ruleKey": "articles-basics",
+      "prompt": "Послушай и напиши.",
+      "status": "draft",
+      "type": "dictation",
+      "en": "Can I have a coffee, please?",
+      "accepted": [
+        "Can I have a coffee, please?",
+        "Can I have a coffee please?"
+      ]
+    },
+    {
+      "id": "art-08",
+      "level": "A2",
+      "skill": "grammar",
+      "ruleKey": "articles-basics",
+      "prompt": "Скажи вслух по-английски.",
+      "status": "draft",
+      "type": "speakPhrase",
+      "ru": "Закрой, пожалуйста, окно.",
+      "accepted": [
+        "Close the window, please.",
+        "Please close the window.",
+        "Could you close the window, please?",
+        "Can you close the window, please?",
+        "Would you close the window, please?",
+        "Could you please close the window?",
+        "Can you please close the window?"
+      ]
+    },
+    {
+      "id": "art-09",
+      "level": "A2",
+      "skill": "grammar",
+      "ruleKey": "articles-basics",
+      "prompt": "Послушай и повтори вслух.",
+      "status": "draft",
+      "type": "shadow",
+      "en": "It's a small café on the corner.",
+      "accepted": [
+        "It's a small café on the corner.",
+        "It is a small café on the corner.",
+        "It's a small cafe on the corner.",
+        "It is a small cafe on the corner."
+      ]
+    },
+    {
+      "id": "art-10",
+      "level": "A2",
+      "skill": "grammar",
+      "ruleKey": "articles-basics",
+      "prompt": "Расставь предложения по порядку.",
+      "status": "draft",
+      "type": "paragraphOrder",
+      "sentences": [
+        "The dog is very small.",
+        "I have a dog.",
+        "It likes to sleep on the sofa."
+      ],
+      "correctOrder": [
+        1,
+        0,
+        2
+      ]
+    }
+  ],
+  "status": "draft"
+}

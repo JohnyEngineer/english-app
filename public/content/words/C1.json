@@ -1,0 +1,443 @@
+[
+  {
+    "id": "reluctant",
+    "en": "reluctant",
+    "pos": "adjective",
+    "ipa": "/rɪˈlʌktənt/",
+    "ru": [
+      {
+        "tr": "неохотный"
+      }
+    ],
+    "collocations": [
+      "reluctant to admit",
+      "reluctant to say",
+      "reluctant participant"
+    ],
+    "examples": [
+      {
+        "en": "She was reluctant to speak in public.",
+        "ru": "Она неохотно выступала на публике."
+      }
+    ],
+    "family": [
+      {
+        "en": "reluctance",
+        "pos": "noun"
+      },
+      {
+        "en": "reluctantly",
+        "pos": "adverb"
+      }
+    ],
+    "forms": [],
+    "register": "neutral",
+    "level": "C1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "cope-with",
+    "en": "cope with",
+    "pos": "phrasalVerb",
+    "ipa": "/koʊp wɪð/",
+    "ru": [
+      {
+        "tr": "справляться с"
+      }
+    ],
+    "collocations": [
+      "cope with stress",
+      "cope with change",
+      "struggle to cope"
+    ],
+    "examples": [
+      {
+        "en": "How do you cope with so much stress?",
+        "ru": "Как ты справляешься с таким стрессом?"
+      }
+    ],
+    "family": [
+      {
+        "en": "cope",
+        "pos": "verb"
+      }
+    ],
+    "forms": [
+      "copes with",
+      "coped with",
+      "coping with"
+    ],
+    "register": "neutral",
+    "level": "C1",
+    "topics": [
+      "emotions"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "subtle",
+    "en": "subtle",
+    "pos": "adjective",
+    "ipa": "/ˈsʌtl/",
+    "ru": [
+      {
+        "tr": "тонкий"
+      },
+      {
+        "tr": "едва заметный"
+      }
+    ],
+    "collocations": [
+      "a subtle hint",
+      "subtle difference",
+      "subtle flavor"
+    ],
+    "examples": [
+      {
+        "en": "There is a subtle difference in meaning.",
+        "ru": "Есть тонкая разница в значении."
+      }
+    ],
+    "family": [
+      {
+        "en": "subtlety",
+        "pos": "noun"
+      },
+      {
+        "en": "subtly",
+        "pos": "adverb"
+      }
+    ],
+    "forms": [
+      "subtler",
+      "subtlest"
+    ],
+    "register": "neutral",
+    "level": "C1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "bargain",
+    "en": "bargain",
+    "pos": "noun",
+    "ipa": "/ˈbɑːrɡɪn/",
+    "ru": [
+      {
+        "tr": "выгодная покупка"
+      }
+    ],
+    "collocations": [
+      "a real bargain",
+      "bargain price",
+      "strike a bargain"
+    ],
+    "examples": [
+      {
+        "en": "At that price, it's a bargain.",
+        "ru": "За такую цену это настоящая находка."
+      }
+    ],
+    "family": [
+      {
+        "en": "bargain",
+        "pos": "verb"
+      }
+    ],
+    "forms": [
+      "bargains"
+    ],
+    "register": "neutral",
+    "level": "C1",
+    "topics": [
+      "shopping"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "thrive",
+    "en": "thrive",
+    "pos": "verb",
+    "ipa": "/θraɪv/",
+    "ru": [
+      {
+        "tr": "процветать"
+      },
+      {
+        "tr": "хорошо себя чувствовать"
+      }
+    ],
+    "collocations": [
+      "thrive on",
+      "thrive under pressure",
+      "thrive in"
+    ],
+    "examples": [
+      {
+        "en": "Children thrive in a stable home.",
+        "ru": "Дети хорошо развиваются в стабильной семье."
+      }
+    ],
+    "family": [
+      {
+        "en": "thriving",
+        "pos": "adjective"
+      }
+    ],
+    "forms": [
+      "thrives",
+      "thrived",
+      "thriving"
+    ],
+    "register": "neutral",
+    "level": "C1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "overwhelmed",
+    "en": "overwhelmed",
+    "pos": "adjective",
+    "ipa": "/ˌoʊvərˈwɛlmd/",
+    "ru": [
+      {
+        "tr": "подавленный"
+      },
+      {
+        "tr": "перегруженный"
+      }
+    ],
+    "collocations": [
+      "feel overwhelmed",
+      "overwhelmed by",
+      "overwhelmed with"
+    ],
+    "examples": [
+      {
+        "en": "I felt overwhelmed by the amount of work.",
+        "ru": "Я чувствовал себя перегруженным объёмом работы."
+      }
+    ],
+    "family": [
+      {
+        "en": "overwhelm",
+        "pos": "verb"
+      },
+      {
+        "en": "overwhelming",
+        "pos": "adjective"
+      }
+    ],
+    "forms": [],
+    "register": "neutral",
+    "level": "C1",
+    "topics": [
+      "emotions"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "steer-clear-of",
+    "en": "steer clear of",
+    "pos": "idiom",
+    "ipa": "/stɪr klɪr əv/",
+    "ru": [
+      {
+        "tr": "держаться подальше от"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I try to steer clear of arguments.",
+        "ru": "Я стараюсь держаться подальше от споров."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "steers clear of",
+      "steered clear of"
+    ],
+    "register": "informal",
+    "level": "C1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "come-across",
+    "en": "come across",
+    "pos": "phrasalVerb",
+    "ipa": "/kʌm əˈkrɔːs/",
+    "ru": [
+      {
+        "tr": "наткнуться"
+      },
+      {
+        "tr": "производить впечатление"
+      }
+    ],
+    "collocations": [
+      "come across as",
+      "come across a problem"
+    ],
+    "examples": [
+      {
+        "en": "I came across an old photo yesterday.",
+        "ru": "Вчера я наткнулся на старую фотографию."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "comes across",
+      "came across",
+      "coming across"
+    ],
+    "register": "neutral",
+    "level": "C1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "drawback",
+    "en": "drawback",
+    "pos": "noun",
+    "ipa": "/ˈdrɔːbæk/",
+    "ru": [
+      {
+        "tr": "недостаток"
+      }
+    ],
+    "collocations": [
+      "a major drawback",
+      "main drawback",
+      "one drawback"
+    ],
+    "examples": [
+      {
+        "en": "The main drawback is the price.",
+        "ru": "Главный недостаток — цена."
+      }
+    ],
+    "family": [
+      {
+        "en": "draw",
+        "pos": "verb"
+      },
+      {
+        "en": "back",
+        "pos": "adverb"
+      }
+    ],
+    "forms": [
+      "drawbacks"
+    ],
+    "register": "neutral",
+    "level": "C1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "reckon",
+    "en": "reckon",
+    "pos": "verb",
+    "ipa": "/ˈrɛkən/",
+    "ru": [
+      {
+        "tr": "полагать"
+      },
+      {
+        "tr": "думать"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I reckon it'll rain later.",
+        "ru": "Думаю, позже пойдёт дождь."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "reckons",
+      "reckoned",
+      "reckoning"
+    ],
+    "register": "informal",
+    "level": "C1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "hectic",
+    "en": "hectic",
+    "pos": "adjective",
+    "ipa": "/ˈhɛktɪk/",
+    "ru": [
+      {
+        "tr": "суматошный"
+      }
+    ],
+    "collocations": [
+      "hectic schedule",
+      "hectic day",
+      "hectic pace"
+    ],
+    "examples": [
+      {
+        "en": "I've had a hectic week.",
+        "ru": "У меня была суматошная неделя."
+      }
+    ],
+    "family": [
+      {
+        "en": "hectically",
+        "pos": "adverb"
+      }
+    ],
+    "forms": [],
+    "register": "neutral",
+    "level": "C1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "fulfilling",
+    "en": "fulfilling",
+    "pos": "adjective",
+    "ipa": "/fʊlˈfɪlɪŋ/",
+    "ru": [
+      {
+        "tr": "приносящий удовлетворение"
+      }
+    ],
+    "collocations": [
+      "fulfilling career",
+      "fulfilling life",
+      "deeply fulfilling"
+    ],
+    "examples": [
+      {
+        "en": "She has a fulfilling career.",
+        "ru": "У неё интересная и приносящая удовлетворение карьера."
+      }
+    ],
+    "family": [
+      {
+        "en": "fulfil",
+        "pos": "verb"
+      },
+      {
+        "en": "fulfilment",
+        "pos": "noun"
+      }
+    ],
+    "forms": [],
+    "register": "neutral",
+    "level": "C1",
+    "topics": [
+      "work"
+    ],
+    "status": "draft"
+  }
+]

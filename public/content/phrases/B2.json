@@ -1,0 +1,66 @@
+[
+  {
+    "id": "long-story-short",
+    "en": "Long story short, …",
+    "ru": "Если коротко, …",
+    "kind": "formula",
+    "group": "story-telling",
+    "example": {
+      "en": "Long story short, we missed the flight and spent the night at the airport.",
+      "ru": "Если коротко, мы опоздали на рейс и ночевали в аэропорту."
+    },
+    "level": "B2",
+    "topics": [
+      "life-stories"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "out-of-nowhere",
+    "en": "out of nowhere",
+    "ru": "откуда ни возьмись",
+    "kind": "formula",
+    "group": "story-telling",
+    "example": {
+      "en": "A dog ran out of nowhere.",
+      "ru": "Откуда ни возьмись выбежала собака."
+    },
+    "level": "B2",
+    "topics": [
+      "life-stories"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "to-make-matters-worse",
+    "en": "To make matters worse, …",
+    "ru": "Что ещё хуже, …",
+    "kind": "formula",
+    "group": "story-telling",
+    "example": {
+      "en": "To make matters worse, it started to rain.",
+      "ru": "Что ещё хуже, пошёл дождь."
+    },
+    "level": "B2",
+    "topics": [
+      "life-stories"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "before-i-knew-it",
+    "en": "Before I knew it, …",
+    "ru": "Не успел я опомниться, как…",
+    "kind": "formula",
+    "group": "story-telling",
+    "example": {
+      "en": "Before I knew it, it was midnight.",
+      "ru": "Не успел я опомниться, как наступила полночь."
+    },
+    "level": "B2",
+    "topics": [
+      "life-stories"
+    ],
+    "status": "draft"
+  }
+]

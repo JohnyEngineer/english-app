@@ -1,0 +1,17 @@
+[
+  {
+    "id": "wait-for",
+    "en": "wait for",
+    "ru": "ждать (кого-то / что-то)",
+    "kind": "verbPreposition",
+    "example": {
+      "en": "I'm waiting for the bus.",
+      "ru": "Я жду автобус."
+    },
+    "level": "A1",
+    "topics": [
+      "transport"
+    ],
+    "status": "draft"
+  }
+]

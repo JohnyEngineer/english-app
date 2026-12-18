@@ -1,0 +1,3883 @@
+[
+  {
+    "id": "be",
+    "en": "be",
+    "pos": "verb",
+    "ipa": "/biː/",
+    "ru": [
+      {
+        "tr": "быть"
+      },
+      {
+        "tr": "являться"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "She is a doctor.",
+        "ru": "Она врач."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "am",
+      "is",
+      "are",
+      "was",
+      "were",
+      "been",
+      "being",
+      "isn't",
+      "aren't",
+      "wasn't",
+      "weren't"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "have",
+    "en": "have",
+    "pos": "verb",
+    "ipa": "/hæv/",
+    "ru": [
+      {
+        "tr": "иметь"
+      },
+      {
+        "tr": "у меня есть"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I have two brothers.",
+        "ru": "У меня два брата."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "has",
+      "had",
+      "having",
+      "haven't",
+      "hasn't",
+      "hadn't"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "do",
+    "en": "do",
+    "pos": "verb",
+    "ipa": "/duː/",
+    "ru": [
+      {
+        "tr": "делать"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "What do you do after work?",
+        "ru": "Что ты делаешь после работы?"
+      }
+    ],
+    "family": [],
+    "forms": [
+      "does",
+      "did",
+      "done",
+      "doing",
+      "don't",
+      "doesn't",
+      "didn't"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "can",
+    "en": "can",
+    "pos": "verb",
+    "ipa": "/kæn/",
+    "ru": [
+      {
+        "tr": "мочь"
+      },
+      {
+        "tr": "уметь"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Can you help me?",
+        "ru": "Ты можешь мне помочь?"
+      }
+    ],
+    "family": [],
+    "forms": [
+      "can't",
+      "cannot",
+      "could",
+      "couldn't"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "will",
+    "en": "will",
+    "pos": "verb",
+    "ipa": "/wɪl/",
+    "ru": [
+      {
+        "tr": "будет (будущее время)"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I will call you tomorrow.",
+        "ru": "Я позвоню тебе завтра."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "won't",
+      "would",
+      "wouldn't"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "a",
+    "en": "a",
+    "pos": "determiner",
+    "ipa": "/ə/",
+    "ru": [
+      {
+        "tr": "какой-то"
+      },
+      {
+        "tr": "один (неопр. артикль)"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I have a dog.",
+        "ru": "У меня есть собака."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "an"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "the",
+    "en": "the",
+    "pos": "determiner",
+    "ipa": "/ðə/",
+    "ru": [
+      {
+        "tr": "определённый артикль"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "The book is on the table.",
+        "ru": "Книга лежит на столе."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "and",
+    "en": "and",
+    "pos": "conjunction",
+    "ipa": "/ænd/",
+    "ru": [
+      {
+        "tr": "и"
+      },
+      {
+        "tr": "а"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I like tea and coffee.",
+        "ru": "Я люблю чай и кофе."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "but",
+    "en": "but",
+    "pos": "conjunction",
+    "ipa": "/bʌt/",
+    "ru": [
+      {
+        "tr": "но"
+      },
+      {
+        "tr": "однако"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I like it, but it is expensive.",
+        "ru": "Мне нравится, но это дорого."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "or",
+    "en": "or",
+    "pos": "conjunction",
+    "ipa": "/ɔːr/",
+    "ru": [
+      {
+        "tr": "или"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Tea or coffee?",
+        "ru": "Чай или кофе?"
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "so",
+    "en": "so",
+    "pos": "conjunction",
+    "ipa": "/soʊ/",
+    "ru": [
+      {
+        "tr": "поэтому"
+      },
+      {
+        "tr": "так"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "It was late, so I went home.",
+        "ru": "Было поздно, поэтому я пошёл домой."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "when",
+    "en": "when",
+    "pos": "conjunction",
+    "ipa": "/wɛn/",
+    "ru": [
+      {
+        "tr": "когда"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "When he came, we ate.",
+        "ru": "Когда он пришёл, мы поели."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "to",
+    "en": "to",
+    "pos": "preposition",
+    "ipa": "/tuː/",
+    "ru": [
+      {
+        "tr": "к"
+      },
+      {
+        "tr": "в"
+      },
+      {
+        "tr": "чтобы"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I go to school.",
+        "ru": "Я хожу в школу."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "of",
+    "en": "of",
+    "pos": "preposition",
+    "ipa": "/əv/",
+    "ru": [
+      {
+        "tr": "из"
+      },
+      {
+        "tr": "(принадлежность)"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "A glass of water, please.",
+        "ru": "Стакан воды, пожалуйста."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "in",
+    "en": "in",
+    "pos": "preposition",
+    "ipa": "/ɪn/",
+    "ru": [
+      {
+        "tr": "в"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "She lives in London.",
+        "ru": "Она живёт в Лондоне."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "on",
+    "en": "on",
+    "pos": "preposition",
+    "ipa": "/ɑːn/",
+    "ru": [
+      {
+        "tr": "на"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "The keys are on the table.",
+        "ru": "Ключи лежат на столе."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "at",
+    "en": "at",
+    "pos": "preposition",
+    "ipa": "/æt/",
+    "ru": [
+      {
+        "tr": "в"
+      },
+      {
+        "tr": "у"
+      },
+      {
+        "tr": "на (о месте, времени)"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I am at home.",
+        "ru": "Я дома."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "with",
+    "en": "with",
+    "pos": "preposition",
+    "ipa": "/wɪð/",
+    "ru": [
+      {
+        "tr": "с"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I live with my parents.",
+        "ru": "Я живу с родителями."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "for",
+    "en": "for",
+    "pos": "preposition",
+    "ipa": "/fɔːr/",
+    "ru": [
+      {
+        "tr": "для"
+      },
+      {
+        "tr": "на (срок)"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "This is for you.",
+        "ru": "Это для тебя."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "by",
+    "en": "by",
+    "pos": "preposition",
+    "ipa": "/baɪ/",
+    "ru": [
+      {
+        "tr": "у"
+      },
+      {
+        "tr": "рядом"
+      },
+      {
+        "tr": "к (сроку)"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I sit by the window.",
+        "ru": "Я сижу у окна."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "from",
+    "en": "from",
+    "pos": "preposition",
+    "ipa": "/frʌm/",
+    "ru": [
+      {
+        "tr": "из"
+      },
+      {
+        "tr": "от"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I am from Russia.",
+        "ru": "Я из России."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "after",
+    "en": "after",
+    "pos": "preposition",
+    "ipa": "/ˈæftər/",
+    "ru": [
+      {
+        "tr": "после"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I call him after work.",
+        "ru": "Я звоню ему после работы."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "i",
+    "en": "I",
+    "pos": "pronoun",
+    "ipa": "/aɪ/",
+    "ru": [
+      {
+        "tr": "я"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I am tired.",
+        "ru": "Я устал."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "I'm",
+      "I'll",
+      "I've",
+      "I'd"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "you",
+    "en": "you",
+    "pos": "pronoun",
+    "ipa": "/juː/",
+    "ru": [
+      {
+        "tr": "ты"
+      },
+      {
+        "tr": "вы"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "You are right.",
+        "ru": "Ты прав."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "you're",
+      "you'll",
+      "you've",
+      "you'd"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "she",
+    "en": "she",
+    "pos": "pronoun",
+    "ipa": "/ʃiː/",
+    "ru": [
+      {
+        "tr": "она"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "She is my sister.",
+        "ru": "Она моя сестра."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "she's",
+      "she'll",
+      "she'd"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "he",
+    "en": "he",
+    "pos": "pronoun",
+    "ipa": "/hiː/",
+    "ru": [
+      {
+        "tr": "он"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "He works here.",
+        "ru": "Он работает здесь."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "he's",
+      "he'll",
+      "he'd"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "it",
+    "en": "it",
+    "pos": "pronoun",
+    "ipa": "/ɪt/",
+    "ru": [
+      {
+        "tr": "он"
+      },
+      {
+        "tr": "она"
+      },
+      {
+        "tr": "оно"
+      },
+      {
+        "tr": "это"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "It is cold today.",
+        "ru": "Сегодня холодно."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "it's",
+      "it'll"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "we",
+    "en": "we",
+    "pos": "pronoun",
+    "ipa": "/wiː/",
+    "ru": [
+      {
+        "tr": "мы"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "We live here.",
+        "ru": "Мы живём здесь."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "we're",
+      "we'll",
+      "we've",
+      "we'd"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "they",
+    "en": "they",
+    "pos": "pronoun",
+    "ipa": "/ðeɪ/",
+    "ru": [
+      {
+        "tr": "они"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "They are friends.",
+        "ru": "Они друзья."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "they're",
+      "they'll",
+      "they've"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "me",
+    "en": "me",
+    "pos": "pronoun",
+    "ipa": "/miː/",
+    "ru": [
+      {
+        "tr": "меня"
+      },
+      {
+        "tr": "мне"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Call me later.",
+        "ru": "Позвони мне позже."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "her",
+    "en": "her",
+    "pos": "pronoun",
+    "ipa": "/hɜːr/",
+    "ru": [
+      {
+        "tr": "её"
+      },
+      {
+        "tr": "ей"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I know her.",
+        "ru": "Я её знаю."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "my",
+    "en": "my",
+    "pos": "determiner",
+    "ipa": "/maɪ/",
+    "ru": [
+      {
+        "tr": "мой"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "This is my phone.",
+        "ru": "Это мой телефон."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "your",
+    "en": "your",
+    "pos": "determiner",
+    "ipa": "/jɔːr/",
+    "ru": [
+      {
+        "tr": "твой"
+      },
+      {
+        "tr": "ваш"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Is this your bag?",
+        "ru": "Это твоя сумка?"
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "his",
+    "en": "his",
+    "pos": "determiner",
+    "ipa": "/hɪz/",
+    "ru": [
+      {
+        "tr": "его"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "His car is new.",
+        "ru": "Его машина новая."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "this",
+    "en": "this",
+    "pos": "determiner",
+    "ipa": "/ðɪs/",
+    "ru": [
+      {
+        "tr": "этот"
+      },
+      {
+        "tr": "это"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I like this song.",
+        "ru": "Мне нравится эта песня."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "that",
+    "en": "that",
+    "pos": "pronoun",
+    "ipa": "/ðæt/",
+    "ru": [
+      {
+        "tr": "то"
+      },
+      {
+        "tr": "тот"
+      },
+      {
+        "tr": "что (союз)"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "That is my brother.",
+        "ru": "Это мой брат."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "that's"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "any",
+    "en": "any",
+    "pos": "determiner",
+    "ipa": "/ˈɛni/",
+    "ru": [
+      {
+        "tr": "какой-нибудь"
+      },
+      {
+        "tr": "никакой"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I don't have any money.",
+        "ru": "У меня нет денег."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "no",
+    "en": "no",
+    "pos": "determiner",
+    "ipa": "/noʊ/",
+    "ru": [
+      {
+        "tr": "нет"
+      },
+      {
+        "tr": "никакой"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "No problem!",
+        "ru": "Не проблема!"
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "not",
+    "en": "not",
+    "pos": "adverb",
+    "ipa": "/nɑːt/",
+    "ru": [
+      {
+        "tr": "не"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I am not hungry.",
+        "ru": "Я не голоден."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "yes",
+    "en": "yes",
+    "pos": "interjection",
+    "ipa": "/jɛs/",
+    "ru": [
+      {
+        "tr": "да"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Yes, please.",
+        "ru": "Да, пожалуйста."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "how",
+    "en": "how",
+    "pos": "adverb",
+    "ipa": "/haʊ/",
+    "ru": [
+      {
+        "tr": "как"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "How are you?",
+        "ru": "Как дела?"
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "where",
+    "en": "where",
+    "pos": "adverb",
+    "ipa": "/wɛr/",
+    "ru": [
+      {
+        "tr": "где"
+      },
+      {
+        "tr": "куда"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Where is the station?",
+        "ru": "Где вокзал?"
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "what",
+    "en": "what",
+    "pos": "pronoun",
+    "ipa": "/wʌt/",
+    "ru": [
+      {
+        "tr": "что"
+      },
+      {
+        "tr": "какой"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "What is this?",
+        "ru": "Что это?"
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "who",
+    "en": "who",
+    "pos": "pronoun",
+    "ipa": "/huː/",
+    "ru": [
+      {
+        "tr": "кто"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Who is that man?",
+        "ru": "Кто этот мужчина?"
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "here",
+    "en": "here",
+    "pos": "adverb",
+    "ipa": "/hɪr/",
+    "ru": [
+      {
+        "tr": "здесь"
+      },
+      {
+        "tr": "сюда"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Come here, please.",
+        "ru": "Иди сюда, пожалуйста."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "today",
+    "en": "today",
+    "pos": "adverb",
+    "ipa": "/təˈdeɪ/",
+    "ru": [
+      {
+        "tr": "сегодня"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I am busy today.",
+        "ru": "Сегодня я занят."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "never",
+    "en": "never",
+    "pos": "adverb",
+    "ipa": "/ˈnɛvər/",
+    "ru": [
+      {
+        "tr": "никогда"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I never drink coffee at night.",
+        "ru": "Я никогда не пью кофе ночью."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "back",
+    "en": "back",
+    "pos": "adverb",
+    "ipa": "/bæk/",
+    "ru": [
+      {
+        "tr": "назад"
+      },
+      {
+        "tr": "обратно"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I will be back soon.",
+        "ru": "Я скоро вернусь."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "down",
+    "en": "down",
+    "pos": "adverb",
+    "ipa": "/daʊn/",
+    "ru": [
+      {
+        "tr": "вниз"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "The price went down.",
+        "ru": "Цена упала."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "early",
+    "en": "early",
+    "pos": "adverb",
+    "ipa": "/ˈɜːrli/",
+    "ru": [
+      {
+        "tr": "рано"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I get up early.",
+        "ru": "Я встаю рано."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "much",
+    "en": "much",
+    "pos": "adverb",
+    "ipa": "/mʌtʃ/",
+    "ru": [
+      {
+        "tr": "много"
+      },
+      {
+        "tr": "очень"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Thank you very much.",
+        "ru": "Большое спасибо."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "very",
+    "en": "very",
+    "pos": "adverb",
+    "ipa": "/ˈvɛri/",
+    "ru": [
+      {
+        "tr": "очень"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "The soup is very hot.",
+        "ru": "Суп очень горячий."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "too",
+    "en": "too",
+    "pos": "adverb",
+    "ipa": "/tuː/",
+    "ru": [
+      {
+        "tr": "тоже"
+      },
+      {
+        "tr": "слишком"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I'm tired too.",
+        "ru": "Я тоже устал."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "hi",
+    "en": "hi",
+    "pos": "interjection",
+    "ipa": "/haɪ/",
+    "ru": [
+      {
+        "tr": "привет"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Hi! How are you?",
+        "ru": "Привет! Как дела?"
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "oh",
+    "en": "oh",
+    "pos": "interjection",
+    "ipa": "/oʊ/",
+    "ru": [
+      {
+        "tr": "ох"
+      },
+      {
+        "tr": "о"
+      },
+      {
+        "tr": "ой"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Oh, that's nice!",
+        "ru": "О, как здорово!"
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "please",
+    "en": "please",
+    "pos": "interjection",
+    "ipa": "/pliːz/",
+    "ru": [
+      {
+        "tr": "пожалуйста"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Sit down, please.",
+        "ru": "Садитесь, пожалуйста."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "thank",
+    "en": "thank",
+    "pos": "verb",
+    "ipa": "/θæŋk/",
+    "ru": [
+      {
+        "tr": "благодарить"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Thank you for your help.",
+        "ru": "Спасибо за помощь."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "thanks",
+      "thanked",
+      "thanking"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "sorry",
+    "en": "sorry",
+    "pos": "adjective",
+    "ipa": "/ˈsɑːri/",
+    "ru": [
+      {
+        "tr": "виноватый"
+      },
+      {
+        "tr": "извините"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I'm sorry I'm late.",
+        "ru": "Извини, что я опоздал."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "great",
+    "en": "great",
+    "pos": "adjective",
+    "ipa": "/ɡreɪt/",
+    "ru": [
+      {
+        "tr": "отличный"
+      },
+      {
+        "tr": "великолепный"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "That's a great idea!",
+        "ru": "Отличная идея!"
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "fine",
+    "en": "fine",
+    "pos": "adjective",
+    "ipa": "/faɪn/",
+    "ru": [
+      {
+        "tr": "хороший"
+      },
+      {
+        "tr": "в порядке"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I'm fine, thanks.",
+        "ru": "У меня всё хорошо, спасибо."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "sure",
+    "en": "sure",
+    "pos": "adjective",
+    "ipa": "/ʃʊr/",
+    "ru": [
+      {
+        "tr": "уверенный"
+      },
+      {
+        "tr": "конечно"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Sure, I can help.",
+        "ru": "Конечно, я помогу."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "ready",
+    "en": "ready",
+    "pos": "adjective",
+    "ipa": "/ˈrɛdi/",
+    "ru": [
+      {
+        "tr": "готовый"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Dinner is ready.",
+        "ru": "Ужин готов."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "large",
+    "en": "large",
+    "pos": "adjective",
+    "ipa": "/lɑːrdʒ/",
+    "ru": [
+      {
+        "tr": "большой"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "A large coffee, please.",
+        "ru": "Большой кофе, пожалуйста."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "small",
+    "en": "small",
+    "pos": "adjective",
+    "ipa": "/smɔːl/",
+    "ru": [
+      {
+        "tr": "маленький"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "We live in a small town.",
+        "ru": "Мы живём в маленьком городе."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "last",
+    "en": "last",
+    "pos": "adjective",
+    "ipa": "/læst/",
+    "ru": [
+      {
+        "tr": "прошлый"
+      },
+      {
+        "tr": "последний"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I saw him last week.",
+        "ru": "Я видел его на прошлой неделе."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "next",
+    "en": "next",
+    "pos": "adjective",
+    "ipa": "/nɛkst/",
+    "ru": [
+      {
+        "tr": "следующий"
+      },
+      {
+        "tr": "соседний"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "The next train is at six.",
+        "ru": "Следующий поезд в шесть."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "two",
+    "en": "two",
+    "pos": "number",
+    "ipa": "/tuː/",
+    "ru": [
+      {
+        "tr": "два"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I have two sisters.",
+        "ru": "У меня две сестры."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "eight",
+    "en": "eight",
+    "pos": "number",
+    "ipa": "/eɪt/",
+    "ru": [
+      {
+        "tr": "восемь"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "It is eight o'clock.",
+        "ru": "Сейчас восемь часов."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "go",
+    "en": "go",
+    "pos": "verb",
+    "ipa": "/ɡoʊ/",
+    "ru": [
+      {
+        "tr": "идти"
+      },
+      {
+        "tr": "ехать"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I go to work by bus.",
+        "ru": "Я езжу на работу на автобусе."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "goes",
+      "went",
+      "gone",
+      "going"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "come",
+    "en": "come",
+    "pos": "verb",
+    "ipa": "/kʌm/",
+    "ru": [
+      {
+        "tr": "приходить"
+      },
+      {
+        "tr": "приезжать"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Come in, please.",
+        "ru": "Входите, пожалуйста."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "comes",
+      "came",
+      "coming"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "wait",
+    "en": "wait",
+    "pos": "verb",
+    "ipa": "/weɪt/",
+    "ru": [
+      {
+        "tr": "ждать"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Wait for me here.",
+        "ru": "Подожди меня здесь."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "waits",
+      "waited",
+      "waiting"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "pay",
+    "en": "pay",
+    "pos": "verb",
+    "ipa": "/peɪ/",
+    "ru": [
+      {
+        "tr": "платить"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Can I pay by card?",
+        "ru": "Можно оплатить картой?"
+      }
+    ],
+    "family": [],
+    "forms": [
+      "pays",
+      "paid",
+      "paying"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "buy",
+    "en": "buy",
+    "pos": "verb",
+    "ipa": "/baɪ/",
+    "ru": [
+      {
+        "tr": "покупать"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I want to buy a ticket.",
+        "ru": "Я хочу купить билет."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "buys",
+      "bought",
+      "buying"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "say",
+    "en": "say",
+    "pos": "verb",
+    "ipa": "/seɪ/",
+    "ru": [
+      {
+        "tr": "говорить"
+      },
+      {
+        "tr": "сказать"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "What did he say?",
+        "ru": "Что он сказал?"
+      }
+    ],
+    "family": [],
+    "forms": [
+      "says",
+      "said",
+      "saying"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "tell",
+    "en": "tell",
+    "pos": "verb",
+    "ipa": "/tɛl/",
+    "ru": [
+      {
+        "tr": "рассказывать"
+      },
+      {
+        "tr": "говорить"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Tell me about your day.",
+        "ru": "Расскажи мне о своём дне."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "tells",
+      "told",
+      "telling"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "ask",
+    "en": "ask",
+    "pos": "verb",
+    "ipa": "/æsk/",
+    "ru": [
+      {
+        "tr": "спрашивать"
+      },
+      {
+        "tr": "просить"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Can I ask a question?",
+        "ru": "Можно задать вопрос?"
+      }
+    ],
+    "family": [],
+    "forms": [
+      "asks",
+      "asked",
+      "asking"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "look",
+    "en": "look",
+    "pos": "verb",
+    "ipa": "/lʊk/",
+    "ru": [
+      {
+        "tr": "смотреть"
+      },
+      {
+        "tr": "выглядеть"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Look at this picture.",
+        "ru": "Посмотри на эту картинку."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "looks",
+      "looked",
+      "looking"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "hear",
+    "en": "hear",
+    "pos": "verb",
+    "ipa": "/hɪr/",
+    "ru": [
+      {
+        "tr": "слышать"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I can't hear you.",
+        "ru": "Я тебя не слышу."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "hears",
+      "heard",
+      "hearing"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "find",
+    "en": "find",
+    "pos": "verb",
+    "ipa": "/faɪnd/",
+    "ru": [
+      {
+        "tr": "находить"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I can't find my keys.",
+        "ru": "Я не могу найти ключи."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "finds",
+      "found",
+      "finding"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "sit",
+    "en": "sit",
+    "pos": "verb",
+    "ipa": "/sɪt/",
+    "ru": [
+      {
+        "tr": "сидеть"
+      },
+      {
+        "tr": "садиться"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Please sit here.",
+        "ru": "Садитесь, пожалуйста, сюда."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "sits",
+      "sat",
+      "sitting"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "get",
+    "en": "get",
+    "pos": "verb",
+    "ipa": "/ɡɛt/",
+    "ru": [
+      {
+        "tr": "получать"
+      },
+      {
+        "tr": "добираться"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I got a letter today.",
+        "ru": "Сегодня я получил письмо."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "gets",
+      "got",
+      "getting"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "take",
+    "en": "take",
+    "pos": "verb",
+    "ipa": "/teɪk/",
+    "ru": [
+      {
+        "tr": "брать"
+      },
+      {
+        "tr": "принимать"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Take an umbrella.",
+        "ru": "Возьми зонтик."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "takes",
+      "took",
+      "taken",
+      "taking"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "feel",
+    "en": "feel",
+    "pos": "verb",
+    "ipa": "/fiːl/",
+    "ru": [
+      {
+        "tr": "чувствовать"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I feel great today.",
+        "ru": "Сегодня я чувствую себя прекрасно."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "feels",
+      "felt",
+      "feeling"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "start",
+    "en": "start",
+    "pos": "verb",
+    "ipa": "/stɑːrt/",
+    "ru": [
+      {
+        "tr": "начинать"
+      },
+      {
+        "tr": "начинаться"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "The film starts at eight.",
+        "ru": "Фильм начинается в восемь."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "starts",
+      "started",
+      "starting"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "turn",
+    "en": "turn",
+    "pos": "verb",
+    "ipa": "/tɜːrn/",
+    "ru": [
+      {
+        "tr": "поворачивать"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Turn left at the corner.",
+        "ru": "На углу поверни налево."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "turns",
+      "turned",
+      "turning"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "cook",
+    "en": "cook",
+    "pos": "verb",
+    "ipa": "/kʊk/",
+    "ru": [
+      {
+        "tr": "готовить"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I cook dinner every day.",
+        "ru": "Я каждый день готовлю ужин."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "cooks",
+      "cooked",
+      "cooking"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [
+      "food"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "coffee",
+    "en": "coffee",
+    "pos": "noun",
+    "ipa": "/ˈkɔːfi/",
+    "ru": [
+      {
+        "tr": "кофе"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I drink coffee in the morning.",
+        "ru": "Утром я пью кофе."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "coffees"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [
+      "cafe"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "milk",
+    "en": "milk",
+    "pos": "noun",
+    "ipa": "/mɪlk/",
+    "ru": [
+      {
+        "tr": "молоко"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Coffee with milk, please.",
+        "ru": "Кофе с молоком, пожалуйста."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [
+      "cafe"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "water",
+    "en": "water",
+    "pos": "noun",
+    "ipa": "/ˈwɔːtər/",
+    "ru": [
+      {
+        "tr": "вода"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Can I have some water?",
+        "ru": "Можно мне воды?"
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [
+      "cafe"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cake",
+    "en": "cake",
+    "pos": "noun",
+    "ipa": "/keɪk/",
+    "ru": [
+      {
+        "tr": "торт"
+      },
+      {
+        "tr": "пирожное"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "She made a chocolate cake.",
+        "ru": "Она испекла шоколадный торт."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "cakes"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [
+      "cafe"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "apple",
+    "en": "apple",
+    "pos": "noun",
+    "ipa": "/ˈæpl/",
+    "ru": [
+      {
+        "tr": "яблоко"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I eat an apple every day.",
+        "ru": "Я ем яблоко каждый день."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "apples"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [
+      "food"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "chocolate",
+    "en": "chocolate",
+    "pos": "noun",
+    "ipa": "/ˈtʃɑːklət/",
+    "ru": [
+      {
+        "tr": "шоколад"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I love dark chocolate.",
+        "ru": "Я люблю тёмный шоколад."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [
+      "cafe"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "glass",
+    "en": "glass",
+    "pos": "noun",
+    "ipa": "/ɡlæs/",
+    "ru": [
+      {
+        "tr": "стакан"
+      },
+      {
+        "tr": "стекло"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "A glass of juice, please.",
+        "ru": "Стакан сока, пожалуйста."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "glasses"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [
+      "cafe"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "piece",
+    "en": "piece",
+    "pos": "noun",
+    "ipa": "/piːs/",
+    "ru": [
+      {
+        "tr": "кусок"
+      },
+      {
+        "tr": "штука"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I'd like a piece of cake.",
+        "ru": "Я бы хотел кусочек торта."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "pieces"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [
+      "cafe"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "friend",
+    "en": "friend",
+    "pos": "noun",
+    "ipa": "/frɛnd/",
+    "ru": [
+      {
+        "tr": "друг"
+      },
+      {
+        "tr": "подруга"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "She is my best friend.",
+        "ru": "Она моя лучшая подруга."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "friends"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [
+      "family"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "house",
+    "en": "house",
+    "pos": "noun",
+    "ipa": "/haʊs/",
+    "ru": [
+      {
+        "tr": "дом"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "We have a big house.",
+        "ru": "У нас большой дом."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "houses"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [
+      "home"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "evening",
+    "en": "evening",
+    "pos": "noun",
+    "ipa": "/ˈiːvnɪŋ/",
+    "ru": [
+      {
+        "tr": "вечер"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "We watch TV in the evening.",
+        "ru": "Вечером мы смотрим телевизор."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "evenings"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "dinner",
+    "en": "dinner",
+    "pos": "noun",
+    "ipa": "/ˈdɪnər/",
+    "ru": [
+      {
+        "tr": "ужин"
+      },
+      {
+        "tr": "обед"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "What's for dinner?",
+        "ru": "Что на ужин?"
+      }
+    ],
+    "family": [],
+    "forms": [
+      "dinners"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [
+      "food"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "woman",
+    "en": "woman",
+    "pos": "noun",
+    "ipa": "/ˈwʊmən/",
+    "ru": [
+      {
+        "tr": "женщина"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "The woman is a teacher.",
+        "ru": "Эта женщина — учитель."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "women"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "time",
+    "en": "time",
+    "pos": "noun",
+    "ipa": "/taɪm/",
+    "ru": [
+      {
+        "tr": "время"
+      },
+      {
+        "tr": "раз"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "What time is it?",
+        "ru": "Который час?"
+      }
+    ],
+    "family": [],
+    "forms": [
+      "times"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "hour",
+    "en": "hour",
+    "pos": "noun",
+    "ipa": "/ˈaʊər/",
+    "ru": [
+      {
+        "tr": "час"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "The film is two hours long.",
+        "ru": "Фильм идёт два часа."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "hours"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "station",
+    "en": "station",
+    "pos": "noun",
+    "ipa": "/ˈsteɪʃn/",
+    "ru": [
+      {
+        "tr": "станция"
+      },
+      {
+        "tr": "вокзал"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "The station is near my house.",
+        "ru": "Вокзал рядом с моим домом."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "stations"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [
+      "transport"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "train",
+    "en": "train",
+    "pos": "noun",
+    "ipa": "/treɪn/",
+    "ru": [
+      {
+        "tr": "поезд"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "The train is late.",
+        "ru": "Поезд опаздывает."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "trains"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [
+      "transport"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ticket",
+    "en": "ticket",
+    "pos": "noun",
+    "ipa": "/ˈtɪkɪt/",
+    "ru": [
+      {
+        "tr": "билет"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I have a ticket for the concert.",
+        "ru": "У меня есть билет на концерт."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "tickets"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [
+      "transport"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "town",
+    "en": "town",
+    "pos": "noun",
+    "ipa": "/taʊn/",
+    "ru": [
+      {
+        "tr": "городок"
+      },
+      {
+        "tr": "город"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "My town is very quiet.",
+        "ru": "Мой город очень тихий."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "towns"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [
+      "transport"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "window",
+    "en": "window",
+    "pos": "noun",
+    "ipa": "/ˈwɪndoʊ/",
+    "ru": [
+      {
+        "tr": "окно"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Open the window, please.",
+        "ru": "Открой окно, пожалуйста."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "windows"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [
+      "home"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "seat",
+    "en": "seat",
+    "pos": "noun",
+    "ipa": "/siːt/",
+    "ru": [
+      {
+        "tr": "место"
+      },
+      {
+        "tr": "сиденье"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Is this seat free?",
+        "ru": "Это место свободно?"
+      }
+    ],
+    "family": [],
+    "forms": [
+      "seats"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [
+      "transport"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "story",
+    "en": "story",
+    "pos": "noun",
+    "ipa": "/ˈstɔːri/",
+    "ru": [
+      {
+        "tr": "история"
+      },
+      {
+        "tr": "рассказ"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Tell me a story.",
+        "ru": "Расскажи мне историю."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "stories"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [
+      "life-stories"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lot",
+    "en": "lot",
+    "pos": "noun",
+    "ipa": "/lɑːt/",
+    "ru": [
+      {
+        "tr": "множество (a lot — много)"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I have a lot of work.",
+        "ru": "У меня много работы."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "lots"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "dollar",
+    "en": "dollar",
+    "pos": "noun",
+    "ipa": "/ˈdɑːlər/",
+    "ru": [
+      {
+        "tr": "доллар"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "The coffee is three dollars.",
+        "ru": "Кофе стоит три доллара."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "dollars"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [
+      "money"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "end",
+    "en": "end",
+    "pos": "noun",
+    "ipa": "/ɛnd/",
+    "ru": [
+      {
+        "tr": "конец"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Pay at the end.",
+        "ru": "Заплатите в конце."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "ends"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "problem",
+    "en": "problem",
+    "pos": "noun",
+    "ipa": "/ˈprɑːbləm/",
+    "ru": [
+      {
+        "tr": "проблема"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I have a small problem.",
+        "ru": "У меня небольшая проблема."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "problems"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "day",
+    "en": "day",
+    "pos": "noun",
+    "ipa": "/deɪ/",
+    "ru": [
+      {
+        "tr": "день"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "It was a long day.",
+        "ru": "Это был длинный день."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "days"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "summer",
+    "en": "summer",
+    "pos": "noun",
+    "ipa": "/ˈsʌmər/",
+    "ru": [
+      {
+        "tr": "лето"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I love summer.",
+        "ru": "Я люблю лето."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "summers"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [
+      "weather"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "anything",
+    "en": "anything",
+    "pos": "pronoun",
+    "ipa": "/ˈɛniθɪŋ/",
+    "ru": [
+      {
+        "tr": "что-нибудь"
+      },
+      {
+        "tr": "что-либо"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Do you want anything else?",
+        "ru": "Хочешь ещё что-нибудь?"
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "about",
+    "en": "about",
+    "pos": "preposition",
+    "ipa": "/əˈbaʊt/",
+    "ru": [
+      {
+        "tr": "о"
+      },
+      {
+        "tr": "около"
+      },
+      {
+        "tr": "примерно"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "We talked about music.",
+        "ru": "Мы говорили о музыке."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "think",
+    "en": "think",
+    "pos": "verb",
+    "ipa": "/θɪŋk/",
+    "ru": [
+      {
+        "tr": "думать"
+      },
+      {
+        "tr": "считать"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I think it's a good idea.",
+        "ru": "Я думаю, это хорошая идея."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "thinks",
+      "thought",
+      "thinking"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "people",
+    "en": "people",
+    "pos": "noun",
+    "ipa": "/ˈpiːpl/",
+    "ru": [
+      {
+        "tr": "люди"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Many people like football.",
+        "ru": "Многие люди любят футбол."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "person"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "work",
+    "en": "work",
+    "pos": "verb",
+    "ipa": "/wɜːrk/",
+    "ru": [
+      {
+        "tr": "работать"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I work in an office.",
+        "ru": "Я работаю в офисе."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "works",
+      "worked",
+      "working"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [
+      "work"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "home",
+    "en": "home",
+    "pos": "noun",
+    "ipa": "/hoʊm/",
+    "ru": [
+      {
+        "tr": "дом"
+      },
+      {
+        "tr": "дома"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I stay at home on Sundays.",
+        "ru": "По воскресеньям я сижу дома."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "homes"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [
+      "home"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "many",
+    "en": "many",
+    "pos": "determiner",
+    "ipa": "/ˈmɛni/",
+    "ru": [
+      {
+        "tr": "много (с исчисл.)"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I don't have many friends here.",
+        "ru": "У меня здесь мало друзей."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "more",
+    "en": "more",
+    "pos": "determiner",
+    "ipa": "/mɔːr/",
+    "ru": [
+      {
+        "tr": "больше"
+      },
+      {
+        "tr": "ещё"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I need more time.",
+        "ru": "Мне нужно больше времени."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "some",
+    "en": "some",
+    "pos": "determiner",
+    "ipa": "/sʌm/",
+    "ru": [
+      {
+        "tr": "несколько"
+      },
+      {
+        "tr": "немного"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I want some water.",
+        "ru": "Я хочу немного воды."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "if",
+    "en": "if",
+    "pos": "conjunction",
+    "ipa": "/ɪf/",
+    "ru": [
+      {
+        "tr": "если"
+      },
+      {
+        "tr": "ли"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Call me if you need help.",
+        "ru": "Позвони мне, если нужна помощь."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "want",
+    "en": "want",
+    "pos": "verb",
+    "ipa": "/wɑːnt/",
+    "ru": [
+      {
+        "tr": "хотеть"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I want to learn English.",
+        "ru": "Я хочу выучить английский."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "wants",
+      "wanted",
+      "wanting"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "need",
+    "en": "need",
+    "pos": "verb",
+    "ipa": "/niːd/",
+    "ru": [
+      {
+        "tr": "нуждаться"
+      },
+      {
+        "tr": "нужно"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "You need a visa.",
+        "ru": "Тебе нужна виза."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "needs",
+      "needed",
+      "needing"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "morning",
+    "en": "morning",
+    "pos": "noun",
+    "ipa": "/ˈmɔːrnɪŋ/",
+    "ru": [
+      {
+        "tr": "утро"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I run every morning.",
+        "ru": "Я бегаю каждое утро."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "mornings"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "every",
+    "en": "every",
+    "pos": "determiner",
+    "ipa": "/ˈɛvri/",
+    "ru": [
+      {
+        "tr": "каждый"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I call my mom every day.",
+        "ru": "Я звоню маме каждый день."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "three",
+    "en": "three",
+    "pos": "number",
+    "ipa": "/θriː/",
+    "ru": [
+      {
+        "tr": "три"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I have three cats.",
+        "ru": "У меня три кота."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [
+      "animals"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "way",
+    "en": "way",
+    "pos": "noun",
+    "ipa": "/weɪ/",
+    "ru": [
+      {
+        "tr": "путь"
+      },
+      {
+        "tr": "способ"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Which way is the station?",
+        "ru": "Как пройти к вокзалу?"
+      }
+    ],
+    "family": [],
+    "forms": [
+      "ways"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "long",
+    "en": "long",
+    "pos": "adjective",
+    "ipa": "/lɔːŋ/",
+    "ru": [
+      {
+        "tr": "длинный"
+      },
+      {
+        "tr": "долгий"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "It was a long day.",
+        "ru": "Это был долгий день."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "longer",
+      "longest"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "good",
+    "en": "good",
+    "pos": "adjective",
+    "ipa": "/ɡʊd/",
+    "ru": [
+      {
+        "tr": "хороший"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "This is a good book.",
+        "ru": "Это хорошая книга."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "better",
+      "best"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "office",
+    "en": "office",
+    "pos": "noun",
+    "ipa": "/ˈɔːfɪs/",
+    "ru": [
+      {
+        "tr": "офис"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "My office is in the center.",
+        "ru": "Мой офис в центре."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "offices"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [
+      "work"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "listen",
+    "en": "listen",
+    "pos": "verb",
+    "ipa": "/ˈlɪsn/",
+    "ru": [
+      {
+        "tr": "слушать"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Listen to this song.",
+        "ru": "Послушай эту песню."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "listens",
+      "listened",
+      "listening"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "use",
+    "en": "use",
+    "pos": "verb",
+    "ipa": "/juːz/",
+    "ru": [
+      {
+        "tr": "использовать"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Can I use your phone?",
+        "ru": "Можно воспользоваться твоим телефоном?"
+      }
+    ],
+    "family": [],
+    "forms": [
+      "uses",
+      "used",
+      "using"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "order",
+    "en": "order",
+    "pos": "verb",
+    "ipa": "/ˈɔːrdər/",
+    "ru": [
+      {
+        "tr": "заказывать"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I'd like to order a salad.",
+        "ru": "Я бы хотел заказать салат."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "orders",
+      "ordered",
+      "ordering"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [
+      "cafe"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "wrong",
+    "en": "wrong",
+    "pos": "adjective",
+    "ipa": "/rɔːŋ/",
+    "ru": [
+      {
+        "tr": "неправильный"
+      },
+      {
+        "tr": "не тот"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "You have the wrong number.",
+        "ru": "Вы ошиблись номером."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "new",
+    "en": "new",
+    "pos": "adjective",
+    "ipa": "/nuː/",
+    "ru": [
+      {
+        "tr": "новый"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I bought a new phone.",
+        "ru": "Я купил новый телефон."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "newer",
+      "newest"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "their",
+    "en": "their",
+    "pos": "determiner",
+    "ipa": "/ðɛr/",
+    "ru": [
+      {
+        "tr": "их"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Their house is near the park.",
+        "ru": "Их дом рядом с парком."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "them"
+    ],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "between",
+    "en": "between",
+    "pos": "preposition",
+    "ipa": "/bɪˈtwiːn/",
+    "ru": [
+      {
+        "tr": "между"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "The bank is between the shop and the park.",
+        "ru": "Банк находится между магазином и парком."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "draft"
+  }
+]

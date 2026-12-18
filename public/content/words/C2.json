@@ -1,0 +1,435 @@
+[
+  {
+    "id": "ephemeral",
+    "en": "ephemeral",
+    "pos": "adjective",
+    "ipa": "/ɪˈfɛmərəl/",
+    "ru": [
+      {
+        "tr": "недолговечный"
+      },
+      {
+        "tr": "мимолётный"
+      }
+    ],
+    "collocations": [
+      "ephemeral nature",
+      "ephemeral pleasure"
+    ],
+    "examples": [
+      {
+        "en": "Fame can be ephemeral.",
+        "ru": "Слава бывает недолговечной."
+      }
+    ],
+    "family": [
+      {
+        "en": "ephemerality",
+        "pos": "noun"
+      }
+    ],
+    "forms": [],
+    "register": "formal",
+    "level": "C2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "ubiquitous",
+    "en": "ubiquitous",
+    "pos": "adjective",
+    "ipa": "/juːˈbɪkwɪtəs/",
+    "ru": [
+      {
+        "tr": "вездесущий"
+      },
+      {
+        "tr": "повсеместный"
+      }
+    ],
+    "collocations": [
+      "ubiquitous presence",
+      "become ubiquitous"
+    ],
+    "examples": [
+      {
+        "en": "Smartphones are now ubiquitous.",
+        "ru": "Смартфоны теперь повсюду."
+      }
+    ],
+    "family": [
+      {
+        "en": "ubiquity",
+        "pos": "noun"
+      }
+    ],
+    "forms": [],
+    "register": "formal",
+    "level": "C2",
+    "topics": [
+      "technology"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "nuance",
+    "en": "nuance",
+    "pos": "noun",
+    "ipa": "/ˈnuːɑːns/",
+    "ru": [
+      {
+        "tr": "нюанс"
+      },
+      {
+        "tr": "оттенок"
+      }
+    ],
+    "collocations": [
+      "subtle nuance",
+      "nuance of meaning",
+      "miss the nuance"
+    ],
+    "examples": [
+      {
+        "en": "The translation misses some nuances.",
+        "ru": "В переводе теряются некоторые нюансы."
+      }
+    ],
+    "family": [
+      {
+        "en": "nuanced",
+        "pos": "adjective"
+      }
+    ],
+    "forms": [
+      "nuances"
+    ],
+    "register": "neutral",
+    "level": "C2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "scrutinize",
+    "en": "scrutinize",
+    "pos": "verb",
+    "ipa": "/ˈskruːtənaɪz/",
+    "ru": [
+      {
+        "tr": "тщательно изучать"
+      }
+    ],
+    "collocations": [
+      "scrutinize a contract",
+      "closely scrutinize"
+    ],
+    "examples": [
+      {
+        "en": "The lawyers scrutinized every clause.",
+        "ru": "Юристы тщательно изучили каждый пункт."
+      }
+    ],
+    "family": [
+      {
+        "en": "scrutiny",
+        "pos": "noun"
+      }
+    ],
+    "forms": [
+      "scrutinizes",
+      "scrutinized",
+      "scrutinizing"
+    ],
+    "register": "formal",
+    "level": "C2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "tenacious",
+    "en": "tenacious",
+    "pos": "adjective",
+    "ipa": "/təˈneɪʃəs/",
+    "ru": [
+      {
+        "tr": "упорный"
+      },
+      {
+        "tr": "цепкий"
+      }
+    ],
+    "collocations": [
+      "tenacious defender",
+      "tenacious grip"
+    ],
+    "examples": [
+      {
+        "en": "She is a tenacious negotiator.",
+        "ru": "Она упорный переговорщик."
+      }
+    ],
+    "family": [
+      {
+        "en": "tenacity",
+        "pos": "noun"
+      },
+      {
+        "en": "tenaciously",
+        "pos": "adverb"
+      }
+    ],
+    "forms": [],
+    "register": "neutral",
+    "level": "C2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "mitigate",
+    "en": "mitigate",
+    "pos": "verb",
+    "ipa": "/ˈmɪtɪɡeɪt/",
+    "ru": [
+      {
+        "tr": "смягчать"
+      },
+      {
+        "tr": "уменьшать"
+      }
+    ],
+    "collocations": [
+      "mitigate the effects",
+      "mitigate risk"
+    ],
+    "examples": [
+      {
+        "en": "We must mitigate the risks.",
+        "ru": "Нам нужно снизить риски."
+      }
+    ],
+    "family": [
+      {
+        "en": "mitigation",
+        "pos": "noun"
+      }
+    ],
+    "forms": [
+      "mitigates",
+      "mitigated",
+      "mitigating"
+    ],
+    "register": "formal",
+    "level": "C2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "candid",
+    "en": "candid",
+    "pos": "adjective",
+    "ipa": "/ˈkændɪd/",
+    "ru": [
+      {
+        "tr": "откровенный"
+      }
+    ],
+    "collocations": [
+      "candid opinion",
+      "candid photo",
+      "be candid"
+    ],
+    "examples": [
+      {
+        "en": "I appreciate your candid feedback.",
+        "ru": "Я ценю твою откровенную обратную связь."
+      }
+    ],
+    "family": [
+      {
+        "en": "candour",
+        "pos": "noun"
+      },
+      {
+        "en": "candidly",
+        "pos": "adverb"
+      }
+    ],
+    "forms": [],
+    "register": "neutral",
+    "level": "C2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "pragmatic",
+    "en": "pragmatic",
+    "pos": "adjective",
+    "ipa": "/præɡˈmætɪk/",
+    "ru": [
+      {
+        "tr": "прагматичный"
+      }
+    ],
+    "collocations": [
+      "pragmatic approach",
+      "pragmatic solution"
+    ],
+    "examples": [
+      {
+        "en": "Let's take a pragmatic approach.",
+        "ru": "Давайте подойдём к этому прагматично."
+      }
+    ],
+    "family": [
+      {
+        "en": "pragmatism",
+        "pos": "noun"
+      },
+      {
+        "en": "pragmatically",
+        "pos": "adverb"
+      }
+    ],
+    "forms": [],
+    "register": "neutral",
+    "level": "C2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "trivial",
+    "en": "trivial",
+    "pos": "adjective",
+    "ipa": "/ˈtrɪviəl/",
+    "ru": [
+      {
+        "tr": "незначительный"
+      },
+      {
+        "tr": "пустяковый"
+      }
+    ],
+    "collocations": [
+      "trivial matter",
+      "trivial detail"
+    ],
+    "examples": [
+      {
+        "en": "It's a trivial matter.",
+        "ru": "Это пустяковый вопрос."
+      }
+    ],
+    "family": [
+      {
+        "en": "triviality",
+        "pos": "noun"
+      }
+    ],
+    "forms": [],
+    "register": "neutral",
+    "level": "C2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "by-the-same-token",
+    "en": "by the same token",
+    "pos": "idiom",
+    "ipa": "/baɪ ðə seɪm ˈtoʊkən/",
+    "ru": [
+      {
+        "tr": "в то же время"
+      },
+      {
+        "tr": "по той же причине"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "By the same token, we can't ignore the costs.",
+        "ru": "По той же причине мы не можем игнорировать расходы."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "formal",
+    "level": "C2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "meticulous",
+    "en": "meticulous",
+    "pos": "adjective",
+    "ipa": "/məˈtɪkjələs/",
+    "ru": [
+      {
+        "tr": "дотошный"
+      },
+      {
+        "tr": "скрупулёзный"
+      }
+    ],
+    "collocations": [
+      "meticulous attention",
+      "meticulous planning"
+    ],
+    "examples": [
+      {
+        "en": "He keeps meticulous records.",
+        "ru": "Он ведёт очень тщательные записи."
+      }
+    ],
+    "family": [
+      {
+        "en": "meticulously",
+        "pos": "adverb"
+      }
+    ],
+    "forms": [],
+    "register": "neutral",
+    "level": "C2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "elusive",
+    "en": "elusive",
+    "pos": "adjective",
+    "ipa": "/ɪˈluːsɪv/",
+    "ru": [
+      {
+        "tr": "неуловимый"
+      },
+      {
+        "tr": "трудно достижимый"
+      }
+    ],
+    "collocations": [
+      "elusive goal",
+      "elusive concept"
+    ],
+    "examples": [
+      {
+        "en": "Success remained elusive.",
+        "ru": "Успех оставался недостижимым."
+      }
+    ],
+    "family": [
+      {
+        "en": "elude",
+        "pos": "verb"
+      },
+      {
+        "en": "elusively",
+        "pos": "adverb"
+      }
+    ],
+    "forms": [],
+    "register": "neutral",
+    "level": "C2",
+    "topics": [],
+    "status": "draft"
+  }
+]

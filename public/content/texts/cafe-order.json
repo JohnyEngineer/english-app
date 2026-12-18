@@ -1,0 +1,305 @@
+{
+  "id": "cafe-order",
+  "title": "At the Café",
+  "level": "A2",
+  "topics": [
+    "cafe"
+  ],
+  "genre": "dialogue",
+  "sentences": [
+    {
+      "en": "Hi! Are you ready to order?",
+      "ru": "Здравствуйте! Вы готовы сделать заказ?",
+      "para": 0,
+      "speaker": "Waiter"
+    },
+    {
+      "en": "Yes, please. Can I have a coffee with milk?",
+      "ru": "Да. Можно мне кофе с молоком?",
+      "para": 0,
+      "speaker": "Maria"
+    },
+    {
+      "en": "Of course. Large or small?",
+      "ru": "Конечно. Большой или маленький?",
+      "para": 1,
+      "speaker": "Waiter"
+    },
+    {
+      "en": "Large, please. And a piece of apple cake.",
+      "ru": "Большой, пожалуйста. И кусочек яблочного пирога.",
+      "para": 1,
+      "speaker": "Maria"
+    },
+    {
+      "en": "Sorry, we don't have apple cake today. We have chocolate cake.",
+      "ru": "Извините, сегодня яблочного пирога нет. Есть шоколадный торт.",
+      "para": 2,
+      "speaker": "Waiter"
+    },
+    {
+      "en": "Oh, that's fine. I'll have the chocolate cake.",
+      "ru": "О, ничего страшного. Я возьму шоколадный торт.",
+      "para": 2,
+      "speaker": "Maria"
+    },
+    {
+      "en": "Anything else?",
+      "ru": "Что-нибудь ещё?",
+      "para": 3,
+      "speaker": "Waiter"
+    },
+    {
+      "en": "Yes, a glass of water, please.",
+      "ru": "Да, стакан воды, пожалуйста.",
+      "para": 3,
+      "speaker": "Maria"
+    },
+    {
+      "en": "Sure. Is that for here or to go?",
+      "ru": "Хорошо. Здесь или с собой?",
+      "para": 4,
+      "speaker": "Waiter"
+    },
+    {
+      "en": "For here. I'm going to wait for my friend.",
+      "ru": "Здесь. Я буду ждать подругу.",
+      "para": 4,
+      "speaker": "Maria"
+    },
+    {
+      "en": "No problem. Your friend can order when she comes.",
+      "ru": "Без проблем. Ваша подруга сможет заказать, когда придёт.",
+      "para": 5,
+      "speaker": "Waiter"
+    },
+    {
+      "en": "Thank you. How much is it?",
+      "ru": "Спасибо. Сколько с меня?",
+      "para": 5,
+      "speaker": "Maria"
+    },
+    {
+      "en": "It's eight dollars. You can pay at the end.",
+      "ru": "Восемь долларов. Заплатить можно в конце.",
+      "para": 6,
+      "speaker": "Waiter"
+    },
+    {
+      "en": "Great. Oh, here she is! Hi, Kate!",
+      "ru": "Отлично. О, а вот и она! Привет, Кейт!",
+      "para": 6,
+      "speaker": "Maria"
+    }
+  ],
+  "glossary": [
+    {
+      "surface": "coffee",
+      "wordId": "coffee"
+    },
+    {
+      "surface": "milk",
+      "wordId": "milk"
+    },
+    {
+      "surface": "large",
+      "wordId": "large"
+    },
+    {
+      "surface": "small",
+      "wordId": "small"
+    },
+    {
+      "surface": "piece",
+      "wordId": "piece"
+    },
+    {
+      "surface": "cake",
+      "wordId": "cake"
+    },
+    {
+      "surface": "chocolate",
+      "wordId": "chocolate"
+    },
+    {
+      "surface": "glass",
+      "wordId": "glass"
+    },
+    {
+      "surface": "water",
+      "wordId": "water"
+    },
+    {
+      "surface": "order",
+      "wordId": "order"
+    },
+    {
+      "surface": "wait",
+      "wordId": "wait"
+    },
+    {
+      "surface": "friend",
+      "wordId": "friend"
+    },
+    {
+      "surface": "pay",
+      "wordId": "pay"
+    },
+    {
+      "surface": "dollars",
+      "wordId": "dollar"
+    },
+    {
+      "surface": "else",
+      "wordId": "else"
+    },
+    {
+      "surface": "Can I have",
+      "phraseId": "can-i-have"
+    },
+    {
+      "surface": "I'll have",
+      "phraseId": "ill-have"
+    },
+    {
+      "surface": "for here or to go",
+      "phraseId": "for-here-or-to-go"
+    }
+  ],
+  "allowList": [
+    "Kate"
+  ],
+  "analysis": {
+    "expressions": [
+      {
+        "en": "Can I have …?",
+        "ru": "Можно мне …?",
+        "note": "Самая обычная вежливая просьба в кафе. Добавь please — и звучит естественно.",
+        "phraseId": "can-i-have"
+      },
+      {
+        "en": "I'll have …",
+        "ru": "Я возьму …",
+        "note": "Так делают заказ, когда уже выбрал. Не «I want» — это звучит резко.",
+        "phraseId": "ill-have"
+      },
+      {
+        "en": "Is that for here or to go?",
+        "ru": "Здесь или с собой?",
+        "note": "Американский вариант. Отвечай коротко: «For here» или «To go, please».",
+        "phraseId": "for-here-or-to-go"
+      },
+      {
+        "en": "Anything else?",
+        "ru": "Что-нибудь ещё?",
+        "note": "Слово else всегда стоит после anything / something / nothing."
+      },
+      {
+        "en": "a piece of cake",
+        "ru": "кусок торта",
+        "note": "Через piece of считают то, что нельзя посчитать «штуками»: a piece of cake, a piece of advice."
+      },
+      {
+        "en": "a glass of water",
+        "ru": "стакан воды",
+        "note": "Ёмкость + of + напиток: a glass of water, a cup of tea."
+      },
+      {
+        "en": "That's fine.",
+        "ru": "Ничего страшного. / Хорошо.",
+        "note": "Спокойный ответ, когда что-то пошло не по плану."
+      }
+    ],
+    "grammar": [
+      {
+        "topicId": "articles-basics",
+        "explanation": "Первый раз называем предмет — a / an («a coffee», «a piece of cake»). Когда ясно, о каком именно предмете речь, — the («the chocolate cake»).",
+        "examples": [
+          "Can I have a coffee with milk?",
+          "I'll have the chocolate cake.",
+          "a glass of water"
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "cafe-order-q1",
+      "level": "A2",
+      "skill": "reading",
+      "ruleKey": "cafe-order",
+      "prompt": "Ответь на вопрос по тексту.",
+      "status": "draft",
+      "type": "choice",
+      "question": "What does Maria order first?",
+      "options": [
+        "A coffee with milk",
+        "A tea with lemon",
+        "Apple cake",
+        "A glass of water"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "cafe-order-q2",
+      "level": "A2",
+      "skill": "reading",
+      "ruleKey": "cafe-order",
+      "prompt": "Ответь на вопрос по тексту.",
+      "status": "draft",
+      "type": "choice",
+      "question": "Why does Maria not get apple cake?",
+      "options": [
+        "The café doesn't have it today",
+        "It is too expensive",
+        "She does not like it",
+        "The waiter forgot it"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "cafe-order-q3",
+      "level": "A2",
+      "skill": "reading",
+      "ruleKey": "cafe-order",
+      "prompt": "Ответь на вопрос по тексту.",
+      "status": "draft",
+      "type": "gapFill",
+      "sentence": "Maria is going to wait for her ___.",
+      "accepted": [
+        "friend",
+        "friend Kate",
+        "friend, Kate"
+      ]
+    },
+    {
+      "id": "cafe-order-q4",
+      "level": "A2",
+      "skill": "reading",
+      "ruleKey": "cafe-order",
+      "prompt": "Ответь на вопрос по тексту.",
+      "status": "draft",
+      "type": "choice",
+      "question": "How much does the order cost?",
+      "options": [
+        "Three dollars",
+        "Eight dollars",
+        "Eighty dollars",
+        "Two dollars"
+      ],
+      "answerIndex": 1
+    }
+  ],
+  "retell": {
+    "keywords": [
+      "coffee with milk",
+      "chocolate cake",
+      "glass of water",
+      "for here",
+      "friend",
+      "eight dollars"
+    ],
+    "model": "Maria came to a café and ordered a large coffee with milk. The café didn't have apple cake, so she took chocolate cake and a glass of water. She decided to sit in the café and wait for her friend Kate. The waiter said she could pay at the end. It was eight dollars."
+  },
+  "status": "draft"
+}

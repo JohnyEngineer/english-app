@@ -1,0 +1,221 @@
+[
+  {
+    "id": "it-turned-out-that",
+    "en": "It turned out that…",
+    "ru": "Оказалось, что…",
+    "kind": "formula",
+    "group": "story-telling",
+    "example": {
+      "en": "It turned out that the shop was closed on Mondays.",
+      "ru": "Оказалось, что магазин по понедельникам закрыт."
+    },
+    "level": "B1",
+    "topics": [
+      "life-stories"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "anyway",
+    "en": "Anyway, …",
+    "ru": "В общем… / Ладно, как бы то ни было…",
+    "kind": "formula",
+    "group": "story-telling",
+    "example": {
+      "en": "Anyway, let me tell you what happened next.",
+      "ru": "В общем, расскажу, что было дальше."
+    },
+    "level": "B1",
+    "topics": [
+      "life-stories"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "i-was-about-to",
+    "en": "I was about to…",
+    "ru": "Я как раз собирался…",
+    "kind": "formula",
+    "group": "story-telling",
+    "example": {
+      "en": "I was about to leave when my phone rang.",
+      "ru": "Я уже собирался уходить, когда зазвонил телефон."
+    },
+    "level": "B1",
+    "topics": [
+      "life-stories"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "the-funny-thing-is",
+    "en": "The funny thing is, …",
+    "ru": "Самое смешное, что…",
+    "kind": "formula",
+    "group": "story-telling",
+    "example": {
+      "en": "The funny thing is, I didn't even like him at first.",
+      "ru": "Самое смешное, что сначала он мне даже не нравился."
+    },
+    "level": "B1",
+    "topics": [
+      "life-stories"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "all-of-a-sudden",
+    "en": "All of a sudden, …",
+    "ru": "Вдруг…",
+    "kind": "formula",
+    "group": "story-telling",
+    "example": {
+      "en": "All of a sudden, the lights went out.",
+      "ru": "Вдруг свет погас."
+    },
+    "level": "B1",
+    "topics": [
+      "life-stories"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "make-a-decision",
+    "en": "make a decision",
+    "ru": "принять решение",
+    "kind": "pitfall",
+    "group": "work",
+    "wrong": "do a decision",
+    "example": {
+      "en": "I need to make a decision by Friday.",
+      "ru": "Мне нужно принять решение до пятницы."
+    },
+    "level": "B1",
+    "topics": [
+      "work"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "discuss-something",
+    "en": "discuss something",
+    "ru": "обсуждать что-то",
+    "kind": "pitfall",
+    "group": "grammar-traps",
+    "wrong": "discuss about something",
+    "example": {
+      "en": "We discussed the plan for two hours.",
+      "ru": "Мы обсуждали план два часа."
+    },
+    "level": "B1",
+    "topics": [
+      "work"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "look-forward-to",
+    "en": "look forward to + -ing",
+    "ru": "с нетерпением ждать",
+    "kind": "verbPreposition",
+    "example": {
+      "en": "I'm looking forward to seeing you.",
+      "ru": "Жду не дождусь встречи с тобой."
+    },
+    "level": "B1",
+    "topics": [
+      "plans"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "depend-on",
+    "en": "depend on",
+    "ru": "зависеть от",
+    "kind": "verbPreposition",
+    "example": {
+      "en": "It depends on the weather.",
+      "ru": "Это зависит от погоды."
+    },
+    "level": "B1",
+    "topics": [
+      "weather"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "apologize-for",
+    "en": "apologize for",
+    "ru": "извиняться за",
+    "kind": "verbPreposition",
+    "example": {
+      "en": "He apologized for being late.",
+      "ru": "Он извинился за опоздание."
+    },
+    "level": "B1",
+    "topics": [
+      "emotions"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "tired-of",
+    "en": "be tired of",
+    "ru": "устать от",
+    "kind": "adjPreposition",
+    "example": {
+      "en": "I'm tired of waiting.",
+      "ru": "Я устал ждать."
+    },
+    "level": "B1",
+    "topics": [
+      "emotions"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "pay-attention",
+    "en": "pay attention",
+    "ru": "обращать внимание",
+    "kind": "collocation",
+    "example": {
+      "en": "Please pay attention to the instructions.",
+      "ru": "Пожалуйста, обращайте внимание на инструкции."
+    },
+    "level": "B1",
+    "topics": [
+      "education"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "speak-up",
+    "en": "speak up",
+    "ru": "говорить громче; высказаться",
+    "kind": "verbAdverb",
+    "example": {
+      "en": "Please speak up, I can't hear you.",
+      "ru": "Говори, пожалуйста, громче, я тебя не слышу."
+    },
+    "level": "B1",
+    "topics": [
+      "about-me"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "sleep-in",
+    "en": "sleep in",
+    "ru": "поспать подольше",
+    "kind": "verbAdverb",
+    "example": {
+      "en": "I slept in on Sunday.",
+      "ru": "В воскресенье я поспал подольше."
+    },
+    "level": "B1",
+    "topics": [
+      "home"
+    ],
+    "status": "draft"
+  }
+]

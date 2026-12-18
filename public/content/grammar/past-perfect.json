@@ -1,0 +1,230 @@
+{
+  "id": "past-perfect",
+  "title": "Past Perfect",
+  "level": "B1",
+  "order": 35,
+  "explanation": "Past Perfect (had + V3) показывает, что одно прошлое действие случилось раньше другого прошлого действия или момента. Он нужен в историях, когда ты возвращаешься назад: «Когда я пришёл, фильм уже начался» — When I arrived, the film had already started.\n\nЕсли порядок действий и так ясен (первое — потом второе), можно обойтись Past Simple. Past Perfect нужен, когда важно подчеркнуть «раньше»: after, before, by the time, already, never … before.",
+  "table": {
+    "head": [
+      "",
+      "Форма",
+      "Пример"
+    ],
+    "rows": [
+      [
+        "Утверждение",
+        "had + V3",
+        "She had left."
+      ],
+      [
+        "Отрицание",
+        "had not (hadn't) + V3",
+        "She hadn't left."
+      ],
+      [
+        "Вопрос",
+        "Had + подлежащее + V3?",
+        "Had she left?"
+      ]
+    ]
+  },
+  "examples": [
+    {
+      "en": "When we arrived, the film had already started.",
+      "ru": "Когда мы пришли, фильм уже начался."
+    },
+    {
+      "en": "I was late because I had left my phone at home.",
+      "ru": "Я опоздал, потому что оставил телефон дома."
+    },
+    {
+      "en": "It turned out that I had taken the wrong train.",
+      "ru": "Оказалось, что я сел не на тот поезд."
+    }
+  ],
+  "pitfalls": [
+    "Had остаётся одинаковым для всех лиц: I had, she had, they had.",
+    "Не нужен, если действия идут в том порядке, как произошли: «I got home and cooked dinner».",
+    "После by the time обычно Past Simple в придаточной: By the time we got there, the shop had closed."
+  ],
+  "related": [
+    "past-simple-vs-present-perfect"
+  ],
+  "russianSpeakerPitfall": false,
+  "exercises": [
+    {
+      "id": "pp-01",
+      "level": "B1",
+      "skill": "grammar",
+      "ruleKey": "past-perfect",
+      "prompt": "Вставь пропущенное слово.",
+      "status": "draft",
+      "type": "gapFill",
+      "sentence": "When we arrived, the film ___ already started.",
+      "accepted": [
+        "had"
+      ]
+    },
+    {
+      "id": "pp-02",
+      "level": "B1",
+      "skill": "grammar",
+      "ruleKey": "past-perfect",
+      "prompt": "Выбери правильный вариант.",
+      "status": "draft",
+      "type": "choice",
+      "question": "I was late because I ___ my phone at home.",
+      "options": [
+        "left",
+        "had left",
+        "have left",
+        "was leaving"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "pp-03",
+      "level": "B1",
+      "skill": "grammar",
+      "ruleKey": "past-perfect",
+      "prompt": "Собери предложение из слов.",
+      "status": "draft",
+      "type": "reorder",
+      "tokens": [
+        "She",
+        "had",
+        "already",
+        "left",
+        "when",
+        "I",
+        "called."
+      ],
+      "accepted": [
+        "She had already left when I called.",
+        "She had left already when I called."
+      ]
+    },
+    {
+      "id": "pp-04",
+      "level": "B1",
+      "skill": "grammar",
+      "ruleKey": "past-perfect",
+      "prompt": "Найди слово с ошибкой.",
+      "status": "draft",
+      "type": "findError",
+      "sentence": "By the time we got there, the shop already closed.",
+      "errorTokenIndex": 9,
+      "accepted": [
+        "By the time we got there, the shop had already closed.",
+        "By the time we got there, the shop had closed already."
+      ]
+    },
+    {
+      "id": "pp-05",
+      "level": "B1",
+      "skill": "grammar",
+      "ruleKey": "past-perfect",
+      "prompt": "Переведи на английский.",
+      "status": "draft",
+      "type": "translate",
+      "ru": "Когда я пришёл, она уже ушла.",
+      "accepted": [
+        "When I came, she had already left.",
+        "When I arrived, she had already left.",
+        "When I got there, she had already left.",
+        "She had already left when I came.",
+        "She had already left when I arrived.",
+        "She had already left when I got there.",
+        "When I came, she'd already left.",
+        "When I arrived, she'd already left.",
+        "When I got there, she'd already left.",
+        "She'd already left when I came.",
+        "She'd already left when I arrived.",
+        "She'd already left when I got there."
+      ]
+    },
+    {
+      "id": "pp-06",
+      "level": "B1",
+      "skill": "grammar",
+      "ruleKey": "past-perfect",
+      "prompt": "Перепиши предложение.",
+      "status": "draft",
+      "type": "transform",
+      "source": "I finished my homework. Then I watched TV.",
+      "instruction": "Объедини в одно предложение со словом after (Past Perfect).",
+      "accepted": [
+        "After I had finished my homework, I watched TV.",
+        "I watched TV after I had finished my homework.",
+        "After I'd finished my homework, I watched TV.",
+        "I watched TV after I'd finished my homework."
+      ]
+    },
+    {
+      "id": "pp-07",
+      "level": "B1",
+      "skill": "grammar",
+      "ruleKey": "past-perfect",
+      "prompt": "Послушай и напиши.",
+      "status": "draft",
+      "type": "dictation",
+      "en": "I had never seen snow before.",
+      "accepted": [
+        "I had never seen snow before.",
+        "I'd never seen snow before."
+      ]
+    },
+    {
+      "id": "pp-08",
+      "level": "B1",
+      "skill": "grammar",
+      "ruleKey": "past-perfect",
+      "prompt": "Скажи вслух по-английски.",
+      "status": "draft",
+      "type": "speakPhrase",
+      "ru": "Я понял, что забыл ключи.",
+      "accepted": [
+        "I realized I had forgotten my keys.",
+        "I realized that I had forgotten my keys.",
+        "I realized I'd forgotten my keys.",
+        "I realized that I'd forgotten my keys.",
+        "I realized I had left my keys at home.",
+        "I realized I'd left my keys at home."
+      ]
+    },
+    {
+      "id": "pp-09",
+      "level": "B1",
+      "skill": "grammar",
+      "ruleKey": "past-perfect",
+      "prompt": "Послушай и повтори вслух.",
+      "status": "draft",
+      "type": "shadow",
+      "en": "It turned out that I had taken the wrong train.",
+      "accepted": [
+        "It turned out that I had taken the wrong train.",
+        "It turned out that I'd taken the wrong train."
+      ]
+    },
+    {
+      "id": "pp-10",
+      "level": "B1",
+      "skill": "grammar",
+      "ruleKey": "past-perfect",
+      "prompt": "Расставь предложения по порядку.",
+      "status": "draft",
+      "type": "paragraphOrder",
+      "sentences": [
+        "By the time I reached the station, my train had already left.",
+        "I woke up very late that morning.",
+        "My alarm clock had not rung."
+      ],
+      "correctOrder": [
+        1,
+        2,
+        0
+      ]
+    }
+  ],
+  "status": "draft"
+}

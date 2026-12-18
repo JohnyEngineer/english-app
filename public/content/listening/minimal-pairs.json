@@ -1,0 +1,142 @@
+[
+  {
+    "id": "mp-01",
+    "level": "A2",
+    "skill": "listening",
+    "ruleKey": "ship-sheep",
+    "prompt": "Послушай и выбери слово, которое прозвучало.",
+    "status": "draft",
+    "type": "minimalPair",
+    "options": [
+      "ship",
+      "sheep"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "mp-02",
+    "level": "A2",
+    "skill": "listening",
+    "ruleKey": "think-sink",
+    "prompt": "Послушай и выбери слово, которое прозвучало.",
+    "status": "draft",
+    "type": "minimalPair",
+    "options": [
+      "think",
+      "sink"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "mp-03",
+    "level": "A2",
+    "skill": "listening",
+    "ruleKey": "live-leave",
+    "prompt": "Послушай и выбери слово, которое прозвучало.",
+    "status": "draft",
+    "type": "minimalPair",
+    "options": [
+      "live",
+      "leave"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "mp-04",
+    "level": "A2",
+    "skill": "listening",
+    "ruleKey": "bad-bed",
+    "prompt": "Послушай и выбери слово, которое прозвучало.",
+    "status": "draft",
+    "type": "minimalPair",
+    "options": [
+      "bad",
+      "bed"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "mp-05",
+    "level": "A2",
+    "skill": "listening",
+    "ruleKey": "work-walk",
+    "prompt": "Послушай и выбери слово, которое прозвучало.",
+    "status": "draft",
+    "type": "minimalPair",
+    "options": [
+      "work",
+      "walk"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "mp-06",
+    "level": "B1",
+    "skill": "listening",
+    "ruleKey": "full-fool",
+    "prompt": "Послушай и выбери слово, которое прозвучало.",
+    "status": "draft",
+    "type": "minimalPair",
+    "options": [
+      "full",
+      "fool"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "mp-07",
+    "level": "B1",
+    "skill": "listening",
+    "ruleKey": "three-free",
+    "prompt": "Послушай и выбери слово, которое прозвучало.",
+    "status": "draft",
+    "type": "minimalPair",
+    "options": [
+      "three",
+      "free"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "mp-08",
+    "level": "B1",
+    "skill": "listening",
+    "ruleKey": "very-berry",
+    "prompt": "Послушай и выбери слово, которое прозвучало.",
+    "status": "draft",
+    "type": "minimalPair",
+    "options": [
+      "very",
+      "berry"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "mp-09",
+    "level": "A2",
+    "skill": "listening",
+    "ruleKey": "light-right",
+    "prompt": "Послушай и выбери слово, которое прозвучало.",
+    "status": "draft",
+    "type": "minimalPair",
+    "options": [
+      "light",
+      "right"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "mp-10",
+    "level": "B1",
+    "skill": "listening",
+    "ruleKey": "pull-pool",
+    "prompt": "Послушай и выбери слово, которое прозвучало.",
+    "status": "draft",
+    "type": "minimalPair",
+    "options": [
+      "pull",
+      "pool"
+    ],
+    "answerIndex": 0
+  }
+]

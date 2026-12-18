@@ -1,0 +1,270 @@
+[
+  {
+    "id": "guess-what",
+    "en": "Guess what?",
+    "ru": "Знаешь что? / Представляешь?",
+    "kind": "formula",
+    "group": "story-telling",
+    "example": {
+      "en": "Guess what? I got the job!",
+      "ru": "Знаешь что? Меня взяли на работу!"
+    },
+    "level": "A2",
+    "topics": [
+      "life-stories"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "can-i-have",
+    "en": "Can I have …?",
+    "ru": "Можно мне …?",
+    "kind": "formula",
+    "group": "cafe",
+    "example": {
+      "en": "Can I have a glass of water, please?",
+      "ru": "Можно мне стакан воды?"
+    },
+    "level": "A2",
+    "topics": [
+      "cafe"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ill-have",
+    "en": "I'll have …",
+    "ru": "Я возьму …",
+    "kind": "formula",
+    "group": "cafe",
+    "example": {
+      "en": "I'll have the soup, please.",
+      "ru": "Я возьму суп, пожалуйста."
+    },
+    "level": "A2",
+    "topics": [
+      "cafe"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "for-here-or-to-go",
+    "en": "Is that for here or to go?",
+    "ru": "Здесь или с собой?",
+    "kind": "formula",
+    "group": "cafe",
+    "example": {
+      "en": "Is that for here or to go? — To go, please.",
+      "ru": "Здесь или с собой? — С собой, пожалуйста."
+    },
+    "level": "A2",
+    "topics": [
+      "cafe"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "could-we-get-the-check",
+    "en": "Could we get the check, please?",
+    "ru": "Можно нам счёт, пожалуйста?",
+    "kind": "formula",
+    "group": "cafe",
+    "example": {
+      "en": "Excuse me, could we get the check, please?",
+      "ru": "Простите, можно нам счёт, пожалуйста?"
+    },
+    "level": "A2",
+    "topics": [
+      "cafe"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "what-do-you-recommend",
+    "en": "What do you recommend?",
+    "ru": "Что вы порекомендуете?",
+    "kind": "formula",
+    "group": "cafe",
+    "example": {
+      "en": "I'm not sure what to order. What do you recommend?",
+      "ru": "Не знаю, что заказать. Что вы порекомендуете?"
+    },
+    "level": "A2",
+    "topics": [
+      "cafe"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "keep-the-change",
+    "en": "Keep the change.",
+    "ru": "Сдачи не надо.",
+    "kind": "formula",
+    "group": "cafe",
+    "example": {
+      "en": "Here's ten dollars. Keep the change.",
+      "ru": "Вот десять долларов. Сдачи не надо."
+    },
+    "level": "A2",
+    "topics": [
+      "cafe"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "listen-to-music",
+    "en": "listen to music",
+    "ru": "слушать музыку",
+    "kind": "pitfall",
+    "group": "grammar-traps",
+    "wrong": "listen music",
+    "example": {
+      "en": "He likes to listen to music on the bus.",
+      "ru": "Он любит слушать музыку в автобусе."
+    },
+    "level": "A2",
+    "topics": [
+      "hobbies"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "married-to",
+    "en": "be married to someone",
+    "ru": "быть замужем / женатым на ком-то",
+    "kind": "pitfall",
+    "group": "grammar-traps",
+    "wrong": "married with someone",
+    "example": {
+      "en": "She is married to a doctor.",
+      "ru": "Она замужем за врачом."
+    },
+    "level": "A2",
+    "topics": [
+      "family"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "i-agree",
+    "en": "I agree",
+    "ru": "Я согласен",
+    "kind": "pitfall",
+    "group": "grammar-traps",
+    "wrong": "I am agree",
+    "example": {
+      "en": "I agree with you.",
+      "ru": "Я с тобой согласен."
+    },
+    "level": "A2",
+    "topics": [
+      "about-me"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "good-at",
+    "en": "be good at",
+    "ru": "хорошо уметь что-то",
+    "kind": "adjPreposition",
+    "example": {
+      "en": "She is good at drawing.",
+      "ru": "Она хорошо рисует."
+    },
+    "level": "A2",
+    "topics": [
+      "hobbies"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "interested-in",
+    "en": "be interested in",
+    "ru": "интересоваться чем-то",
+    "kind": "adjPreposition",
+    "example": {
+      "en": "I'm interested in history.",
+      "ru": "Меня интересует история."
+    },
+    "level": "A2",
+    "topics": [
+      "hobbies"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "afraid-of",
+    "en": "be afraid of",
+    "ru": "бояться чего-то",
+    "kind": "adjPreposition",
+    "example": {
+      "en": "I'm afraid of spiders.",
+      "ru": "Я боюсь пауков."
+    },
+    "level": "A2",
+    "topics": [
+      "emotions"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "make-a-mistake",
+    "en": "make a mistake",
+    "ru": "сделать ошибку",
+    "kind": "collocation",
+    "example": {
+      "en": "Everyone makes mistakes.",
+      "ru": "Все делают ошибки."
+    },
+    "level": "A2",
+    "topics": [
+      "education"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "have-a-look",
+    "en": "have a look",
+    "ru": "взглянуть",
+    "kind": "collocation",
+    "example": {
+      "en": "Can I have a look at your photos?",
+      "ru": "Можно взглянуть на твои фотографии?"
+    },
+    "level": "A2",
+    "topics": [
+      "about-me"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "catch-a-cold",
+    "en": "catch a cold",
+    "ru": "простудиться",
+    "kind": "collocation",
+    "example": {
+      "en": "I caught a cold last week.",
+      "ru": "На прошлой неделе я простудился."
+    },
+    "level": "A2",
+    "topics": [
+      "health"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "work-hard",
+    "en": "work hard",
+    "ru": "усердно работать",
+    "kind": "verbAdverb",
+    "example": {
+      "en": "She works hard every day.",
+      "ru": "Она усердно работает каждый день."
+    },
+    "level": "A2",
+    "topics": [
+      "work"
+    ],
+    "status": "draft"
+  }
+]

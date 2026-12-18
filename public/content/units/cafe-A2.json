@@ -1,0 +1,266 @@
+{
+  "id": "cafe-A2",
+  "topicId": "cafe",
+  "level": "A2",
+  "wordIds": [
+    "coffee",
+    "milk",
+    "water",
+    "cake",
+    "chocolate",
+    "glass",
+    "piece",
+    "order",
+    "pay",
+    "large",
+    "small",
+    "dollar",
+    "else"
+  ],
+  "phraseIds": [
+    "can-i-have",
+    "ill-have",
+    "for-here-or-to-go",
+    "could-we-get-the-check",
+    "what-do-you-recommend",
+    "keep-the-change",
+    "have-a-look"
+  ],
+  "conversationPhraseIds": [
+    "can-i-have",
+    "ill-have",
+    "for-here-or-to-go",
+    "could-we-get-the-check",
+    "what-do-you-recommend",
+    "keep-the-change"
+  ],
+  "textIds": [
+    "cafe-order"
+  ],
+  "writing": [
+    {
+      "id": "cafe-A2-wr1",
+      "level": "A2",
+      "skill": "vocabProduction",
+      "ruleKey": "can-i-have",
+      "prompt": "Переведи на английский.",
+      "status": "draft",
+      "type": "translate",
+      "ru": "Можно мне кофе с молоком, пожалуйста?",
+      "accepted": [
+        "Can I have a coffee with milk, please?",
+        "Can I have a coffee with milk?",
+        "Could I have a coffee with milk, please?",
+        "Can I get a coffee with milk, please?",
+        "Can I have coffee with milk, please?",
+        "May I have a coffee with milk, please?"
+      ]
+    },
+    {
+      "id": "cafe-A2-wr2",
+      "level": "A2",
+      "skill": "vocabProduction",
+      "ruleKey": "ill-have",
+      "prompt": "Переведи на английский.",
+      "status": "draft",
+      "type": "translate",
+      "ru": "Я возьму шоколадный торт.",
+      "accepted": [
+        "I'll have the chocolate cake.",
+        "I'll have a chocolate cake.",
+        "I will have the chocolate cake.",
+        "I will have a chocolate cake.",
+        "I'll take the chocolate cake.",
+        "I'll have chocolate cake.",
+        "I'll take a chocolate cake."
+      ]
+    },
+    {
+      "id": "cafe-A2-wr3",
+      "level": "A2",
+      "skill": "vocabProduction",
+      "ruleKey": "for-here-or-to-go",
+      "prompt": "Собери вопрос из слов.",
+      "status": "draft",
+      "type": "reorder",
+      "tokens": [
+        "Is",
+        "that",
+        "for",
+        "here",
+        "or",
+        "to",
+        "go?"
+      ],
+      "accepted": [
+        "Is that for here or to go?",
+        "Is it for here or to go?"
+      ]
+    },
+    {
+      "id": "cafe-A2-wr4",
+      "level": "A2",
+      "skill": "grammar",
+      "ruleKey": "articles-basics",
+      "prompt": "Найди слово с ошибкой.",
+      "status": "draft",
+      "type": "findError",
+      "sentence": "Can I have glass of water, please?",
+      "errorTokenIndex": 3,
+      "accepted": [
+        "Can I have a glass of water, please?",
+        "Can I have a glass of water please?"
+      ]
+    },
+    {
+      "id": "cafe-A2-wr5",
+      "level": "A2",
+      "skill": "vocabProduction",
+      "ruleKey": "could-we-get-the-check",
+      "prompt": "Вставь пропущенное слово.",
+      "status": "draft",
+      "type": "gapFill",
+      "sentence": "Excuse me, could we get the ___, please?",
+      "accepted": [
+        "check",
+        "bill"
+      ]
+    }
+  ],
+  "speaking": {
+    "phrases": [
+      {
+        "id": "cafe-A2-sp1",
+        "level": "A2",
+        "skill": "vocabProduction",
+        "ruleKey": "can-i-have",
+        "prompt": "Скажи вслух по-английски.",
+        "status": "draft",
+        "type": "speakPhrase",
+        "ru": "Можно мне стакан воды?",
+        "accepted": [
+          "Can I have a glass of water?",
+          "Can I have a glass of water, please?",
+          "Could I have a glass of water?",
+          "Could I have a glass of water, please?",
+          "Can I get a glass of water?",
+          "Can I get a glass of water, please?"
+        ]
+      },
+      {
+        "id": "cafe-A2-sp2",
+        "level": "A2",
+        "skill": "vocabProduction",
+        "ruleKey": "ill-have",
+        "prompt": "Скажи вслух по-английски.",
+        "status": "draft",
+        "type": "speakPhrase",
+        "ru": "Я возьму кофе с собой.",
+        "accepted": [
+          "I'll have a coffee to go.",
+          "I'll have a coffee to go, please.",
+          "I'll take a coffee to go.",
+          "I'll have a coffee to go please.",
+          "I will have a coffee to go."
+        ]
+      },
+      {
+        "id": "cafe-A2-sp3",
+        "level": "A2",
+        "skill": "vocabProduction",
+        "ruleKey": "what-do-you-recommend",
+        "prompt": "Скажи вслух по-английски.",
+        "status": "draft",
+        "type": "speakPhrase",
+        "ru": "Что вы порекомендуете?",
+        "accepted": [
+          "What do you recommend?",
+          "What would you recommend?",
+          "What do you suggest?",
+          "What would you suggest?"
+        ]
+      },
+      {
+        "id": "cafe-A2-sp4",
+        "level": "A2",
+        "skill": "vocabProduction",
+        "ruleKey": "could-we-get-the-check",
+        "prompt": "Скажи вслух по-английски.",
+        "status": "draft",
+        "type": "speakPhrase",
+        "ru": "Можно нам счёт, пожалуйста?",
+        "accepted": [
+          "Could we get the check, please?",
+          "Can we get the check, please?",
+          "Could we have the check, please?",
+          "Can we have the check, please?",
+          "Could we get the bill, please?",
+          "Can we get the bill, please?",
+          "Could we have the bill, please?",
+          "Can we have the bill, please?"
+        ]
+      }
+    ],
+    "fourThreeTwo": {
+      "question": "Tell me about a café you like. Where is it, and what do you usually order?",
+      "model": "There is a small café near my house, and I go there almost every weekend. It is on a quiet street, and the coffee is really good. I usually order a large coffee with milk and a piece of cake. My favorite cake is the chocolate one. The waiter knows me now, so he often says, \"The usual?\" I like the café because it is calm. Sometimes I go there with a friend, and sometimes I read a book.",
+      "usefulPhrases": [
+        "There is a small café near …",
+        "I usually order …",
+        "What I like about it is …",
+        "I go there with a friend"
+      ]
+    }
+  },
+  "discussion": [
+    {
+      "q": "Do you prefer to drink coffee at home or in a café? Why?",
+      "model": "I prefer a café. At home I always have things to do, but in a café I can relax. Also, the coffee is better there.",
+      "highlights": [
+        "I prefer …",
+        "Also, …"
+      ]
+    },
+    {
+      "q": "What is your favorite place to eat or drink something?",
+      "model": "My favorite place is a small bakery near my work. They make fresh bread, and the people there are very friendly.",
+      "highlights": [
+        "My favorite place is …",
+        "They make …"
+      ]
+    },
+    {
+      "q": "Do you often order food to go? Why or why not?",
+      "model": "Not very often. I like to sit down and eat slowly. But when I am in a hurry, I get a sandwich to go.",
+      "highlights": [
+        "Not very often.",
+        "When I am in a hurry, …"
+      ]
+    },
+    {
+      "q": "Is it normal to leave a tip in your country?",
+      "model": "Not always. In some places people leave a small tip, but it is not a rule. In the US, a tip is usual in a café or a restaurant.",
+      "highlights": [
+        "Not always.",
+        "In the US, …"
+      ]
+    },
+    {
+      "q": "Tell me about a time when something went wrong in a café or restaurant.",
+      "model": "Once I ordered tea, but the waiter brought me coffee. I was tired, so I drank it. Anyway, it turned out to be quite good.",
+      "highlights": [
+        "Once I …",
+        "Anyway, …"
+      ]
+    },
+    {
+      "q": "What do you usually have for breakfast?",
+      "model": "I usually have bread with cheese and a cup of tea. On weekends I sometimes cook eggs.",
+      "highlights": [
+        "I usually have …",
+        "On weekends, …"
+      ]
+    }
+  ],
+  "status": "draft"
+}

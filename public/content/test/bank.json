@@ -1,0 +1,1721 @@
+[
+  {
+    "id": "bank-gr-A1-1",
+    "level": "A1",
+    "skill": "grammar",
+    "ruleKey": "be-present",
+    "prompt": "Выбери правильный вариант.",
+    "status": "draft",
+    "type": "choice",
+    "question": "She ___ a teacher.",
+    "options": [
+      "am",
+      "is",
+      "are",
+      "be"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "bank-gr-A1-2",
+    "level": "A1",
+    "skill": "grammar",
+    "ruleKey": "there-is-are",
+    "prompt": "Вставь пропущенное слово.",
+    "status": "draft",
+    "type": "gapFill",
+    "sentence": "There ___ two apples on the table.",
+    "accepted": [
+      "are"
+    ]
+  },
+  {
+    "id": "bank-gr-A1-3",
+    "level": "A1",
+    "skill": "grammar",
+    "ruleKey": "do-questions",
+    "prompt": "Выбери правильный вариант.",
+    "status": "draft",
+    "type": "choice",
+    "question": "___ you like pizza?",
+    "options": [
+      "Do",
+      "Does",
+      "Are",
+      "Is"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "bank-vr-A1-1",
+    "level": "A1",
+    "skill": "vocabRecognition",
+    "ruleKey": "apple",
+    "prompt": "Выбери правильный перевод.",
+    "status": "draft",
+    "type": "choice",
+    "question": "What does \"apple\" mean?",
+    "options": [
+      "яблоко",
+      "дом",
+      "вода",
+      "книга"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "bank-vr-A1-2",
+    "level": "A1",
+    "skill": "vocabRecognition",
+    "ruleKey": "window",
+    "prompt": "Выбери правильный перевод.",
+    "status": "draft",
+    "type": "choice",
+    "question": "What does \"window\" mean?",
+    "options": [
+      "дверь",
+      "стол",
+      "окно",
+      "стул"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "bank-vr-A1-3",
+    "level": "A1",
+    "skill": "vocabRecognition",
+    "ruleKey": "hungry",
+    "prompt": "Выбери правильный перевод.",
+    "status": "draft",
+    "type": "choice",
+    "question": "What does \"hungry\" mean?",
+    "options": [
+      "уставший",
+      "голодный",
+      "весёлый",
+      "холодный"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "bank-vp-A1-1",
+    "level": "A1",
+    "skill": "vocabProduction",
+    "ruleKey": "apple",
+    "prompt": "Переведи слово на английский.",
+    "status": "draft",
+    "type": "translate",
+    "ru": "яблоко",
+    "accepted": [
+      "apple",
+      "an apple",
+      "the apple"
+    ]
+  },
+  {
+    "id": "bank-vp-A1-2",
+    "level": "A1",
+    "skill": "vocabProduction",
+    "ruleKey": "friend",
+    "prompt": "Переведи слово на английский.",
+    "status": "draft",
+    "type": "translate",
+    "ru": "друг",
+    "accepted": [
+      "friend",
+      "a friend",
+      "the friend",
+      "pal",
+      "buddy"
+    ]
+  },
+  {
+    "id": "bank-vp-A1-3",
+    "level": "A1",
+    "skill": "vocabProduction",
+    "ruleKey": "water",
+    "prompt": "Переведи слово на английский.",
+    "status": "draft",
+    "type": "translate",
+    "ru": "вода",
+    "accepted": [
+      "water",
+      "the water"
+    ]
+  },
+  {
+    "id": "bank-co-A1-1",
+    "level": "A1",
+    "skill": "collocations",
+    "ruleKey": "have-breakfast",
+    "prompt": "Выбери слово, которое подходит по смыслу.",
+    "status": "draft",
+    "type": "choice",
+    "question": "I ___ breakfast at eight.",
+    "options": [
+      "do",
+      "make",
+      "have",
+      "take"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "bank-co-A1-2",
+    "level": "A1",
+    "skill": "collocations",
+    "ruleKey": "take-a-photo",
+    "prompt": "Выбери слово, которое подходит по смыслу.",
+    "status": "draft",
+    "type": "choice",
+    "question": "Let me ___ a photo of you.",
+    "options": [
+      "do",
+      "take",
+      "make",
+      "get on"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "bank-co-A1-3",
+    "level": "A1",
+    "skill": "collocations",
+    "ruleKey": "do-homework",
+    "prompt": "Выбери слово, которое подходит по смыслу.",
+    "status": "draft",
+    "type": "choice",
+    "question": "I ___ my homework every evening.",
+    "options": [
+      "do",
+      "make",
+      "have",
+      "go"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "bank-rd-A1-1",
+    "level": "A1",
+    "skill": "reading",
+    "ruleKey": "reading-comprehension",
+    "prompt": "Прочитай и ответь на вопрос.",
+    "status": "draft",
+    "type": "choice",
+    "question": "Tom has a dog. It is brown and very small.\nWhat colour is the dog?",
+    "options": [
+      "Black",
+      "White",
+      "Brown",
+      "Red"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "bank-rd-A1-2",
+    "level": "A1",
+    "skill": "reading",
+    "ruleKey": "reading-comprehension",
+    "prompt": "Прочитай и ответь на вопрос.",
+    "status": "draft",
+    "type": "choice",
+    "question": "Anna gets up at seven. She eats breakfast and goes to work by bus.\nHow does Anna go to work?",
+    "options": [
+      "By car",
+      "By bus",
+      "On foot",
+      "By train"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "bank-rd-A1-3",
+    "level": "A1",
+    "skill": "reading",
+    "ruleKey": "reading-comprehension",
+    "prompt": "Прочитай и ответь на вопрос.",
+    "status": "draft",
+    "type": "gapFill",
+    "sentence": "My name is Lisa. I live in London. I have two cats.\nLisa has two ___.",
+    "accepted": [
+      "cats",
+      "cat"
+    ]
+  },
+  {
+    "id": "bank-li-A1-1",
+    "level": "A1",
+    "skill": "listening",
+    "ruleKey": "listening-dictation",
+    "prompt": "Послушай и напиши то, что услышал.",
+    "status": "draft",
+    "type": "dictation",
+    "en": "Open the window, please.",
+    "accepted": [
+      "Open the window, please.",
+      "Open the window please."
+    ]
+  },
+  {
+    "id": "bank-li-A1-2",
+    "level": "A1",
+    "skill": "listening",
+    "ruleKey": "listening-dictation",
+    "prompt": "Послушай и напиши то, что услышал.",
+    "status": "draft",
+    "type": "dictation",
+    "en": "My name is Anna.",
+    "accepted": [
+      "My name is Anna."
+    ]
+  },
+  {
+    "id": "bank-li-A1-3",
+    "level": "A1",
+    "skill": "listening",
+    "ruleKey": "hot-hat",
+    "prompt": "Послушай и выбери слово, которое прозвучало.",
+    "status": "draft",
+    "type": "minimalPair",
+    "options": [
+      "hot",
+      "hat"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "bank-gr-A2-1",
+    "level": "A2",
+    "skill": "grammar",
+    "ruleKey": "past-simple-regular-irregular",
+    "prompt": "Выбери правильный вариант.",
+    "status": "draft",
+    "type": "choice",
+    "question": "I ___ to the cinema yesterday.",
+    "options": [
+      "go",
+      "went",
+      "goed",
+      "was going"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "bank-gr-A2-2",
+    "level": "A2",
+    "skill": "grammar",
+    "ruleKey": "comparatives",
+    "prompt": "Вставь пропущенное слово.",
+    "status": "draft",
+    "type": "gapFill",
+    "sentence": "My sister is ___ than me. (tall)",
+    "accepted": [
+      "taller"
+    ],
+    "hint": "tall"
+  },
+  {
+    "id": "bank-gr-A2-3",
+    "level": "A2",
+    "skill": "grammar",
+    "ruleKey": "some-any",
+    "prompt": "Выбери правильный вариант.",
+    "status": "draft",
+    "type": "choice",
+    "question": "There isn't ___ milk in the fridge.",
+    "options": [
+      "some",
+      "any",
+      "a",
+      "many"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "bank-vr-A2-1",
+    "level": "A2",
+    "skill": "vocabRecognition",
+    "ruleKey": "borrow",
+    "prompt": "Выбери правильный перевод.",
+    "status": "draft",
+    "type": "choice",
+    "question": "What does \"borrow\" mean?",
+    "options": [
+      "одолжить (взять у кого-то)",
+      "потерять",
+      "купить",
+      "найти"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "bank-vr-A2-2",
+    "level": "A2",
+    "skill": "vocabRecognition",
+    "ruleKey": "weather",
+    "prompt": "Выбери правильный перевод.",
+    "status": "draft",
+    "type": "choice",
+    "question": "What does \"weather\" mean?",
+    "options": [
+      "время",
+      "погода",
+      "сезон",
+      "ветер"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "bank-vr-A2-3",
+    "level": "A2",
+    "skill": "vocabRecognition",
+    "ruleKey": "tired",
+    "prompt": "Выбери правильный перевод.",
+    "status": "draft",
+    "type": "choice",
+    "question": "What does \"tired\" mean?",
+    "options": [
+      "весёлый",
+      "голодный",
+      "злой",
+      "уставший"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "bank-vp-A2-1",
+    "level": "A2",
+    "skill": "vocabProduction",
+    "ruleKey": "forget",
+    "prompt": "Переведи слово на английский.",
+    "status": "draft",
+    "type": "translate",
+    "ru": "забывать",
+    "accepted": [
+      "forget",
+      "to forget"
+    ]
+  },
+  {
+    "id": "bank-vp-A2-2",
+    "level": "A2",
+    "skill": "vocabProduction",
+    "ruleKey": "visit",
+    "prompt": "Переведи слово на английский.",
+    "status": "draft",
+    "type": "translate",
+    "ru": "навещать",
+    "accepted": [
+      "visit",
+      "to visit",
+      "see",
+      "to see",
+      "call on"
+    ]
+  },
+  {
+    "id": "bank-vp-A2-3",
+    "level": "A2",
+    "skill": "vocabProduction",
+    "ruleKey": "decide",
+    "prompt": "Переведи слово на английский.",
+    "status": "draft",
+    "type": "translate",
+    "ru": "решать (принимать решение)",
+    "accepted": [
+      "decide",
+      "to decide",
+      "make a decision",
+      "to make a decision"
+    ]
+  },
+  {
+    "id": "bank-co-A2-1",
+    "level": "A2",
+    "skill": "collocations",
+    "ruleKey": "make-a-mistake",
+    "prompt": "Выбери слово, которое подходит по смыслу.",
+    "status": "draft",
+    "type": "choice",
+    "question": "I made a ___ in the test.",
+    "options": [
+      "mistake",
+      "fault",
+      "wrong",
+      "fail"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "bank-co-A2-2",
+    "level": "A2",
+    "skill": "collocations",
+    "ruleKey": "pay-attention",
+    "prompt": "Выбери слово, которое подходит по смыслу.",
+    "status": "draft",
+    "type": "choice",
+    "question": "___ attention to the teacher, please.",
+    "options": [
+      "Pay",
+      "Do",
+      "Make",
+      "Give"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "bank-co-A2-3",
+    "level": "A2",
+    "skill": "collocations",
+    "ruleKey": "heavy-rain",
+    "prompt": "Выбери слово, которое подходит по смыслу.",
+    "status": "draft",
+    "type": "choice",
+    "question": "There was ___ rain last night.",
+    "options": [
+      "heavy",
+      "strong",
+      "big",
+      "high"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "bank-rd-A2-1",
+    "level": "A2",
+    "skill": "reading",
+    "ruleKey": "reading-comprehension",
+    "prompt": "Прочитай и ответь на вопрос.",
+    "status": "draft",
+    "type": "choice",
+    "question": "Last Saturday Mark went shopping. He wanted a new jacket, but the shop was too expensive. Then he found a cheaper one in a small store.\nWhy did Mark go to a small store?",
+    "options": [
+      "The first shop was too expensive",
+      "The small store was closer",
+      "He wanted a bag",
+      "His friend works there"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "bank-rd-A2-2",
+    "level": "A2",
+    "skill": "reading",
+    "ruleKey": "reading-comprehension",
+    "prompt": "Прочитай и ответь на вопрос.",
+    "status": "draft",
+    "type": "choice",
+    "question": "I usually get up at six on weekdays, but on Sundays I sleep until nine. In the afternoon I visit my grandmother.\nWhen does the writer visit his grandmother?",
+    "options": [
+      "On Sunday afternoons",
+      "On weekday mornings",
+      "On Saturday nights",
+      "At six every day"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "bank-rd-A2-3",
+    "level": "A2",
+    "skill": "reading",
+    "ruleKey": "reading-comprehension",
+    "prompt": "Прочитай и ответь на вопрос.",
+    "status": "draft",
+    "type": "gapFill",
+    "sentence": "Sara is going to Spain next month. She wants to see the sea and eat good food.\nSara is going to Spain ___ month.",
+    "accepted": [
+      "next"
+    ]
+  },
+  {
+    "id": "bank-li-A2-1",
+    "level": "A2",
+    "skill": "listening",
+    "ruleKey": "listening-dictation",
+    "prompt": "Послушай и напиши то, что услышал.",
+    "status": "draft",
+    "type": "dictation",
+    "en": "We usually have dinner at seven.",
+    "accepted": [
+      "We usually have dinner at seven."
+    ]
+  },
+  {
+    "id": "bank-li-A2-2",
+    "level": "A2",
+    "skill": "listening",
+    "ruleKey": "listening-dictation",
+    "prompt": "Послушай и напиши то, что услышал.",
+    "status": "draft",
+    "type": "dictation",
+    "en": "Can you help me with my bag?",
+    "accepted": [
+      "Can you help me with my bag?",
+      "Could you help me with my bag?"
+    ]
+  },
+  {
+    "id": "bank-li-A2-3",
+    "level": "A2",
+    "skill": "listening",
+    "ruleKey": "sit-seat",
+    "prompt": "Послушай и выбери слово, которое прозвучало.",
+    "status": "draft",
+    "type": "minimalPair",
+    "options": [
+      "sit",
+      "seat"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "bank-gr-B1-1",
+    "level": "B1",
+    "skill": "grammar",
+    "ruleKey": "past-simple-vs-present-perfect",
+    "prompt": "Выбери правильный вариант.",
+    "status": "draft",
+    "type": "choice",
+    "question": "I ___ here since 2019.",
+    "options": [
+      "live",
+      "lived",
+      "have lived",
+      "am living"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "bank-gr-B1-2",
+    "level": "B1",
+    "skill": "grammar",
+    "ruleKey": "first-conditional",
+    "prompt": "Вставь пропущенное слово.",
+    "status": "draft",
+    "type": "gapFill",
+    "sentence": "If it rains tomorrow, we ___ at home. (stay)",
+    "accepted": [
+      "will stay",
+      "'ll stay",
+      "’ll stay",
+      "will be"
+    ],
+    "hint": "stay"
+  },
+  {
+    "id": "bank-gr-B1-3",
+    "level": "B1",
+    "skill": "grammar",
+    "ruleKey": "past-perfect",
+    "prompt": "Выбери правильный вариант.",
+    "status": "draft",
+    "type": "choice",
+    "question": "When I got home, my sister ___ dinner.",
+    "options": [
+      "already cooked",
+      "had already cooked",
+      "has already cooked",
+      "was already cook"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "bank-vr-B1-1",
+    "level": "B1",
+    "skill": "vocabRecognition",
+    "ruleKey": "recognize",
+    "prompt": "Выбери правильный перевод.",
+    "status": "draft",
+    "type": "choice",
+    "question": "What does \"recognize\" mean?",
+    "options": [
+      "узнавать",
+      "забывать",
+      "замечать",
+      "объяснять"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "bank-vr-B1-2",
+    "level": "B1",
+    "skill": "vocabRecognition",
+    "ruleKey": "research",
+    "prompt": "Выбери правильный перевод.",
+    "status": "draft",
+    "type": "choice",
+    "question": "What does \"research\" mean?",
+    "options": [
+      "ремонт",
+      "исследование",
+      "отчёт",
+      "ответ"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "bank-vr-B1-3",
+    "level": "B1",
+    "skill": "vocabRecognition",
+    "ruleKey": "anyway",
+    "prompt": "Выбери правильный перевод.",
+    "status": "draft",
+    "type": "choice",
+    "question": "What does \"anyway\" mean?",
+    "options": [
+      "где угодно",
+      "иногда",
+      "в любом случае",
+      "когда-нибудь"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "bank-vp-B1-1",
+    "level": "B1",
+    "skill": "vocabProduction",
+    "ruleKey": "recognize",
+    "prompt": "Переведи слово на английский.",
+    "status": "draft",
+    "type": "translate",
+    "ru": "узнавать (человека)",
+    "accepted": [
+      "recognize",
+      "to recognize",
+      "recognise",
+      "to recognise"
+    ]
+  },
+  {
+    "id": "bank-vp-B1-2",
+    "level": "B1",
+    "skill": "vocabProduction",
+    "ruleKey": "strange",
+    "prompt": "Переведи слово на английский.",
+    "status": "draft",
+    "type": "translate",
+    "ru": "странный",
+    "accepted": [
+      "strange",
+      "odd",
+      "weird",
+      "unusual",
+      "funny"
+    ]
+  },
+  {
+    "id": "bank-vp-B1-3",
+    "level": "B1",
+    "skill": "vocabProduction",
+    "ruleKey": "notice",
+    "prompt": "Переведи слово на английский.",
+    "status": "draft",
+    "type": "translate",
+    "ru": "замечать",
+    "accepted": [
+      "notice",
+      "to notice",
+      "spot",
+      "to spot"
+    ]
+  },
+  {
+    "id": "bank-co-B1-1",
+    "level": "B1",
+    "skill": "collocations",
+    "ruleKey": "catch-a-cold",
+    "prompt": "Выбери слово, которое подходит по смыслу.",
+    "status": "draft",
+    "type": "choice",
+    "question": "I think I'm going to ___ a cold.",
+    "options": [
+      "take",
+      "catch",
+      "get on",
+      "do"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "bank-co-B1-2",
+    "level": "B1",
+    "skill": "collocations",
+    "ruleKey": "have-a-look",
+    "prompt": "Вставь пропущенное слово.",
+    "status": "draft",
+    "type": "gapFill",
+    "sentence": "Can I have a ___ at your phone?",
+    "accepted": [
+      "look"
+    ]
+  },
+  {
+    "id": "bank-co-B1-3",
+    "level": "B1",
+    "skill": "collocations",
+    "ruleKey": "strong-coffee",
+    "prompt": "Выбери слово, которое подходит по смыслу.",
+    "status": "draft",
+    "type": "choice",
+    "question": "I'd like a ___ coffee, please.",
+    "options": [
+      "hard",
+      "heavy",
+      "strong",
+      "big"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "bank-rd-B1-1",
+    "level": "B1",
+    "skill": "reading",
+    "ruleKey": "reading-comprehension",
+    "prompt": "Прочитай и ответь на вопрос.",
+    "status": "draft",
+    "type": "choice",
+    "question": "Emma used to live in a big city, but last year she moved to a village. At first she missed the cafés and the cinemas, but now she enjoys the quiet and has started growing vegetables.\nHow does Emma feel about her life now?",
+    "options": [
+      "She enjoys it",
+      "She wants to go back at once",
+      "She is bored",
+      "She misses her old job"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "bank-rd-B1-2",
+    "level": "B1",
+    "skill": "reading",
+    "ruleKey": "reading-comprehension",
+    "prompt": "Прочитай и ответь на вопрос.",
+    "status": "draft",
+    "type": "choice",
+    "question": "The museum is open from nine to five, Tuesday to Sunday. Tickets cost ten dollars, but children under twelve go in for free. On Mondays the museum is closed.\nWhen can a family with a ten-year-old child visit without paying for the child?",
+    "options": [
+      "Any day the museum is open",
+      "Only on Mondays",
+      "Only on Sundays",
+      "Never"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "bank-rd-B1-3",
+    "level": "B1",
+    "skill": "reading",
+    "ruleKey": "reading-comprehension",
+    "prompt": "Прочитай и ответь на вопрос.",
+    "status": "draft",
+    "type": "gapFill",
+    "sentence": "I had never been to Japan before, so I was nervous at the airport. Luckily, a friendly man helped me find the right train.\nThe writer felt ___ at the airport.",
+    "accepted": [
+      "nervous",
+      "worried",
+      "anxious"
+    ]
+  },
+  {
+    "id": "bank-li-B1-1",
+    "level": "B1",
+    "skill": "listening",
+    "ruleKey": "listening-dictation",
+    "prompt": "Послушай и напиши то, что услышал.",
+    "status": "draft",
+    "type": "dictation",
+    "en": "I haven't seen her since last summer.",
+    "accepted": [
+      "I haven't seen her since last summer.",
+      "I have not seen her since last summer."
+    ]
+  },
+  {
+    "id": "bank-li-B1-2",
+    "level": "B1",
+    "skill": "listening",
+    "ruleKey": "listening-dictation",
+    "prompt": "Послушай и напиши то, что услышал.",
+    "status": "draft",
+    "type": "dictation",
+    "en": "She asked me where I had bought the ticket.",
+    "accepted": [
+      "She asked me where I had bought the ticket."
+    ]
+  },
+  {
+    "id": "bank-li-B1-3",
+    "level": "B1",
+    "skill": "listening",
+    "ruleKey": "cheap-chip",
+    "prompt": "Послушай и выбери слово, которое прозвучало.",
+    "status": "draft",
+    "type": "minimalPair",
+    "options": [
+      "cheap",
+      "chip"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "bank-gr-B2-1",
+    "level": "B2",
+    "skill": "grammar",
+    "ruleKey": "second-conditional",
+    "prompt": "Выбери правильный вариант.",
+    "status": "draft",
+    "type": "choice",
+    "question": "If I ___ more time, I would learn Italian.",
+    "options": [
+      "have",
+      "had",
+      "would have",
+      "will have"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "bank-gr-B2-2",
+    "level": "B2",
+    "skill": "grammar",
+    "ruleKey": "passive",
+    "prompt": "Вставь пропущенное слово.",
+    "status": "draft",
+    "type": "gapFill",
+    "sentence": "The report ___ by the manager yesterday. (write)",
+    "accepted": [
+      "was written"
+    ],
+    "hint": "write"
+  },
+  {
+    "id": "bank-gr-B2-3",
+    "level": "B2",
+    "skill": "grammar",
+    "ruleKey": "verb-patterns",
+    "prompt": "Выбери правильный вариант.",
+    "status": "draft",
+    "type": "choice",
+    "question": "She suggested ___ the meeting to Friday.",
+    "options": [
+      "to move",
+      "moving",
+      "move",
+      "moved"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "bank-vr-B2-1",
+    "level": "B2",
+    "skill": "vocabRecognition",
+    "ruleKey": "colleague",
+    "prompt": "Выбери правильный перевод.",
+    "status": "draft",
+    "type": "choice",
+    "question": "What does \"colleague\" mean?",
+    "options": [
+      "сосед",
+      "коллега",
+      "клиент",
+      "знакомый"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "bank-vr-B2-2",
+    "level": "B2",
+    "skill": "vocabRecognition",
+    "ruleKey": "commute",
+    "prompt": "Выбери правильный перевод.",
+    "status": "draft",
+    "type": "choice",
+    "question": "What does \"commute\" mean?",
+    "options": [
+      "переезжать",
+      "ездить на работу",
+      "торговаться",
+      "отдыхать"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "bank-vr-B2-3",
+    "level": "B2",
+    "skill": "vocabRecognition",
+    "ruleKey": "moreover",
+    "prompt": "Выбери правильный перевод.",
+    "status": "draft",
+    "type": "choice",
+    "question": "What does \"moreover\" mean?",
+    "options": [
+      "поэтому",
+      "однако",
+      "например",
+      "более того"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "bank-vp-B2-1",
+    "level": "B2",
+    "skill": "vocabProduction",
+    "ruleKey": "claim",
+    "prompt": "Переведи слово на английский.",
+    "status": "draft",
+    "type": "translate",
+    "ru": "утверждать; заявлять",
+    "accepted": [
+      "claim",
+      "to claim",
+      "state",
+      "to state",
+      "argue",
+      "to argue",
+      "allege",
+      "to allege"
+    ]
+  },
+  {
+    "id": "bank-vp-B2-2",
+    "level": "B2",
+    "skill": "vocabProduction",
+    "ruleKey": "employee",
+    "prompt": "Переведи слово на английский.",
+    "status": "draft",
+    "type": "translate",
+    "ru": "сотрудник (работник по найму)",
+    "accepted": [
+      "employee",
+      "an employee",
+      "the employee",
+      "staff member",
+      "member of staff"
+    ]
+  },
+  {
+    "id": "bank-vp-B2-3",
+    "level": "B2",
+    "skill": "vocabProduction",
+    "ruleKey": "flexibility",
+    "prompt": "Переведи слово на английский.",
+    "status": "draft",
+    "type": "translate",
+    "ru": "гибкость",
+    "accepted": [
+      "flexibility"
+    ]
+  },
+  {
+    "id": "bank-co-B2-1",
+    "level": "B2",
+    "skill": "collocations",
+    "ruleKey": "reach-a-decision",
+    "prompt": "Выбери слово, которое подходит по смыслу.",
+    "status": "draft",
+    "type": "choice",
+    "question": "The committee finally ___ a decision.",
+    "options": [
+      "reached",
+      "got",
+      "did",
+      "arrived"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "bank-co-B2-2",
+    "level": "B2",
+    "skill": "collocations",
+    "ruleKey": "raise-awareness",
+    "prompt": "Выбери слово, которое подходит по смыслу.",
+    "status": "draft",
+    "type": "choice",
+    "question": "The campaign aims to ___ awareness of the problem.",
+    "options": [
+      "rise",
+      "raise",
+      "lift",
+      "grow"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "bank-co-B2-3",
+    "level": "B2",
+    "skill": "collocations",
+    "ruleKey": "meet-a-deadline",
+    "prompt": "Вставь пропущенное слово.",
+    "status": "draft",
+    "type": "gapFill",
+    "sentence": "We worked all night to ___ the deadline.",
+    "accepted": [
+      "meet",
+      "make"
+    ]
+  },
+  {
+    "id": "bank-rd-B2-1",
+    "level": "B2",
+    "skill": "reading",
+    "ruleKey": "reading-comprehension",
+    "prompt": "Прочитай и ответь на вопрос.",
+    "status": "draft",
+    "type": "choice",
+    "question": "Critics claim that the new bus lanes have made traffic worse. The city council, however, says that journeys by bus are now 15 percent faster, and that the traffic problem is caused mainly by road works.\nWhat does the city council say about the bus lanes?",
+    "options": [
+      "They have made bus journeys faster",
+      "They have made traffic worse",
+      "They are too expensive",
+      "They should be removed"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "bank-rd-B2-2",
+    "level": "B2",
+    "skill": "reading",
+    "ruleKey": "reading-comprehension",
+    "prompt": "Прочитай и ответь на вопрос.",
+    "status": "draft",
+    "type": "choice",
+    "question": "Although she had little experience, Clara got the job. The manager later admitted that her enthusiasm had been more important to him than her CV.\nWhy did Clara get the job?",
+    "options": [
+      "Her enthusiasm impressed the manager",
+      "She had a long CV",
+      "She knew the manager",
+      "She asked for a low salary"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "bank-rd-B2-3",
+    "level": "B2",
+    "skill": "reading",
+    "ruleKey": "reading-comprehension",
+    "prompt": "Прочитай и ответь на вопрос.",
+    "status": "draft",
+    "type": "gapFill",
+    "sentence": "The scientists were surprised by the results, which were completely different from what they had expected.\nThe results were different from the scientists' ___.",
+    "accepted": [
+      "expectations",
+      "expectation",
+      "predictions",
+      "forecasts"
+    ]
+  },
+  {
+    "id": "bank-li-B2-1",
+    "level": "B2",
+    "skill": "listening",
+    "ruleKey": "listening-dictation",
+    "prompt": "Послушай и напиши то, что услышал.",
+    "status": "draft",
+    "type": "dictation",
+    "en": "Despite the traffic, we arrived on time.",
+    "accepted": [
+      "Despite the traffic, we arrived on time."
+    ]
+  },
+  {
+    "id": "bank-li-B2-2",
+    "level": "B2",
+    "skill": "listening",
+    "ruleKey": "listening-dictation",
+    "prompt": "Послушай и напиши то, что услышал.",
+    "status": "draft",
+    "type": "dictation",
+    "en": "He would have called if he had known.",
+    "accepted": [
+      "He would have called if he had known.",
+      "He'd have called if he'd known.",
+      "He would have called if he knew."
+    ]
+  },
+  {
+    "id": "bank-li-B2-3",
+    "level": "B2",
+    "skill": "listening",
+    "ruleKey": "thought-taught",
+    "prompt": "Послушай и выбери слово, которое прозвучало.",
+    "status": "draft",
+    "type": "minimalPair",
+    "options": [
+      "thought",
+      "taught"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "bank-gr-C1-1",
+    "level": "C1",
+    "skill": "grammar",
+    "ruleKey": "third-conditional-inversion",
+    "prompt": "Выбери правильный вариант.",
+    "status": "draft",
+    "type": "choice",
+    "question": "Had I known about the delay, I ___ earlier.",
+    "options": [
+      "would leave",
+      "would have left",
+      "will leave",
+      "had left"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "bank-gr-C1-2",
+    "level": "C1",
+    "skill": "grammar",
+    "ruleKey": "inversion",
+    "prompt": "Вставь пропущенное слово.",
+    "status": "draft",
+    "type": "gapFill",
+    "sentence": "Rarely ___ we see such a beautiful view.",
+    "accepted": [
+      "do"
+    ]
+  },
+  {
+    "id": "bank-gr-C1-3",
+    "level": "C1",
+    "skill": "grammar",
+    "ruleKey": "wish-regret",
+    "prompt": "Выбери правильный вариант.",
+    "status": "draft",
+    "type": "choice",
+    "question": "I wish I ___ so much last night.",
+    "options": [
+      "didn't eat",
+      "hadn't eaten",
+      "wouldn't eat",
+      "haven't eaten"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "bank-vr-C1-1",
+    "level": "C1",
+    "skill": "vocabRecognition",
+    "ruleKey": "reluctant",
+    "prompt": "Выбери правильный перевод.",
+    "status": "draft",
+    "type": "choice",
+    "question": "What does \"reluctant\" mean?",
+    "options": [
+      "уверенный",
+      "внимательный",
+      "неохотный",
+      "щедрый"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "bank-vr-C1-2",
+    "level": "C1",
+    "skill": "vocabRecognition",
+    "ruleKey": "subtle",
+    "prompt": "Выбери правильный перевод.",
+    "status": "draft",
+    "type": "choice",
+    "question": "What does \"subtle\" mean?",
+    "options": [
+      "тонкий, едва заметный",
+      "громкий",
+      "острый",
+      "грубый"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "bank-vr-C1-3",
+    "level": "C1",
+    "skill": "vocabRecognition",
+    "ruleKey": "hectic",
+    "prompt": "Выбери правильный перевод.",
+    "status": "draft",
+    "type": "choice",
+    "question": "What does \"hectic\" mean?",
+    "options": [
+      "тихий",
+      "суматошный",
+      "скучный",
+      "дорогой"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "bank-vp-C1-1",
+    "level": "C1",
+    "skill": "vocabProduction",
+    "ruleKey": "cope-with",
+    "prompt": "Переведи слово на английский.",
+    "status": "draft",
+    "type": "translate",
+    "ru": "справляться с (трудностями)",
+    "accepted": [
+      "cope with",
+      "to cope with",
+      "deal with",
+      "to deal with",
+      "handle",
+      "to handle",
+      "manage",
+      "to manage"
+    ]
+  },
+  {
+    "id": "bank-vp-C1-2",
+    "level": "C1",
+    "skill": "vocabProduction",
+    "ruleKey": "drawback",
+    "prompt": "Переведи слово на английский.",
+    "status": "draft",
+    "type": "translate",
+    "ru": "недостаток (минус)",
+    "accepted": [
+      "drawback",
+      "disadvantage",
+      "downside",
+      "a drawback",
+      "a disadvantage",
+      "a downside"
+    ]
+  },
+  {
+    "id": "bank-vp-C1-3",
+    "level": "C1",
+    "skill": "vocabProduction",
+    "ruleKey": "hectic",
+    "prompt": "Переведи слово на английский.",
+    "status": "draft",
+    "type": "translate",
+    "ru": "суматошный",
+    "accepted": [
+      "hectic",
+      "chaotic",
+      "frantic",
+      "busy"
+    ]
+  },
+  {
+    "id": "bank-co-C1-1",
+    "level": "C1",
+    "skill": "collocations",
+    "ruleKey": "bear-in-mind",
+    "prompt": "Вставь пропущенное слово.",
+    "status": "draft",
+    "type": "gapFill",
+    "sentence": "Please ___ in mind that prices may change.",
+    "accepted": [
+      "bear",
+      "keep"
+    ]
+  },
+  {
+    "id": "bank-co-C1-2",
+    "level": "C1",
+    "skill": "collocations",
+    "ruleKey": "sharp-rise",
+    "prompt": "Выбери слово, которое подходит по смыслу.",
+    "status": "draft",
+    "type": "choice",
+    "question": "There was a sharp ___ in house prices last year.",
+    "options": [
+      "rise",
+      "raise",
+      "rising",
+      "growing"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "bank-co-C1-3",
+    "level": "C1",
+    "skill": "collocations",
+    "ruleKey": "launch-a-product",
+    "prompt": "Выбери слово, которое подходит по смыслу.",
+    "status": "draft",
+    "type": "choice",
+    "question": "The company will ___ a new product next month.",
+    "options": [
+      "launch",
+      "throw",
+      "drop",
+      "hold"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "bank-rd-C1-1",
+    "level": "C1",
+    "skill": "reading",
+    "ruleKey": "reading-comprehension",
+    "prompt": "Прочитай и ответь на вопрос.",
+    "status": "draft",
+    "type": "choice",
+    "question": "While the proposal has its merits, it overlooks a fundamental problem: the funding it relies on has not yet been approved. Until that happens, any timetable is purely speculative.\nWhat is the writer's main criticism?",
+    "options": [
+      "The plan depends on money that has not been secured",
+      "The plan is too cheap",
+      "The timetable is too long",
+      "The proposal has no merits"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "bank-rd-C1-2",
+    "level": "C1",
+    "skill": "reading",
+    "ruleKey": "reading-comprehension",
+    "prompt": "Прочитай и ответь на вопрос.",
+    "status": "draft",
+    "type": "choice",
+    "question": "Far from being a minor inconvenience, the delay cost the company several major clients, who turned to competitors offering more reliable service.\nWhat does the writer suggest about the delay?",
+    "options": [
+      "It was a serious problem for the company",
+      "It was only a small inconvenience",
+      "It helped the company win clients",
+      "It surprised the competitors"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "bank-rd-C1-3",
+    "level": "C1",
+    "skill": "reading",
+    "ruleKey": "reading-comprehension",
+    "prompt": "Прочитай и ответь на вопрос.",
+    "status": "draft",
+    "type": "gapFill",
+    "sentence": "Her book, though widely praised by critics, sold surprisingly few copies. The reviews were glowing; the sales, however, were disappointing.\nThe book was praised, but the sales were ___.",
+    "accepted": [
+      "disappointing",
+      "poor",
+      "low",
+      "weak"
+    ]
+  },
+  {
+    "id": "bank-li-C1-1",
+    "level": "C1",
+    "skill": "listening",
+    "ruleKey": "listening-dictation",
+    "prompt": "Послушай и напиши то, что услышал.",
+    "status": "draft",
+    "type": "dictation",
+    "en": "The committee postponed the decision until further notice.",
+    "accepted": [
+      "The committee postponed the decision until further notice."
+    ]
+  },
+  {
+    "id": "bank-li-C1-2",
+    "level": "C1",
+    "skill": "listening",
+    "ruleKey": "listening-dictation",
+    "prompt": "Послушай и напиши то, что услышал.",
+    "status": "draft",
+    "type": "dictation",
+    "en": "Had she known, she would have acted differently.",
+    "accepted": [
+      "Had she known, she would have acted differently.",
+      "Had she known, she'd have acted differently."
+    ]
+  },
+  {
+    "id": "bank-li-C1-3",
+    "level": "C1",
+    "skill": "listening",
+    "ruleKey": "accept-except",
+    "prompt": "Послушай и выбери слово, которое прозвучало.",
+    "status": "draft",
+    "type": "minimalPair",
+    "options": [
+      "accept",
+      "except"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "bank-gr-C2-1",
+    "level": "C2",
+    "skill": "grammar",
+    "ruleKey": "conditional-inversion",
+    "prompt": "Выбери правильный вариант.",
+    "status": "draft",
+    "type": "choice",
+    "question": "Were it not for her support, the project ___.",
+    "options": [
+      "would fail",
+      "would have failed",
+      "had failed",
+      "will fail"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "bank-gr-C2-2",
+    "level": "C2",
+    "skill": "grammar",
+    "ruleKey": "inversion",
+    "prompt": "Вставь пропущенное слово.",
+    "status": "draft",
+    "type": "gapFill",
+    "sentence": "So absorbed ___ she in the book that she missed her stop.",
+    "accepted": [
+      "was"
+    ]
+  },
+  {
+    "id": "bank-gr-C2-3",
+    "level": "C2",
+    "skill": "grammar",
+    "ruleKey": "correlative-inversion",
+    "prompt": "Выбери правильный вариант.",
+    "status": "draft",
+    "type": "choice",
+    "question": "No sooner had we sat down ___ the music started.",
+    "options": [
+      "than",
+      "when",
+      "then",
+      "that"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "bank-vr-C2-1",
+    "level": "C2",
+    "skill": "vocabRecognition",
+    "ruleKey": "ephemeral",
+    "prompt": "Выбери правильный перевод.",
+    "status": "draft",
+    "type": "choice",
+    "question": "What does \"ephemeral\" mean?",
+    "options": [
+      "огромный",
+      "недолговечный",
+      "ценный",
+      "скрытный"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "bank-vr-C2-2",
+    "level": "C2",
+    "skill": "vocabRecognition",
+    "ruleKey": "ubiquitous",
+    "prompt": "Выбери правильный перевод.",
+    "status": "draft",
+    "type": "choice",
+    "question": "What does \"ubiquitous\" mean?",
+    "options": [
+      "редкий",
+      "опасный",
+      "вездесущий",
+      "древний"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "bank-vr-C2-3",
+    "level": "C2",
+    "skill": "vocabRecognition",
+    "ruleKey": "meticulous",
+    "prompt": "Выбери правильный перевод.",
+    "status": "draft",
+    "type": "choice",
+    "question": "What does \"meticulous\" mean?",
+    "options": [
+      "небрежный",
+      "добрый",
+      "ленивый",
+      "дотошный"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "bank-vp-C2-1",
+    "level": "C2",
+    "skill": "vocabProduction",
+    "ruleKey": "ubiquitous",
+    "prompt": "Переведи слово на английский.",
+    "status": "draft",
+    "type": "translate",
+    "ru": "вездесущий",
+    "accepted": [
+      "ubiquitous",
+      "omnipresent",
+      "pervasive"
+    ]
+  },
+  {
+    "id": "bank-vp-C2-2",
+    "level": "C2",
+    "skill": "vocabProduction",
+    "ruleKey": "nuance",
+    "prompt": "Переведи слово на английский.",
+    "status": "draft",
+    "type": "translate",
+    "ru": "нюанс; тонкое различие",
+    "accepted": [
+      "nuance",
+      "a nuance",
+      "subtlety",
+      "a subtlety"
+    ]
+  },
+  {
+    "id": "bank-vp-C2-3",
+    "level": "C2",
+    "skill": "vocabProduction",
+    "ruleKey": "meticulous",
+    "prompt": "Переведи слово на английский.",
+    "status": "draft",
+    "type": "translate",
+    "ru": "скрупулёзный; дотошный",
+    "accepted": [
+      "meticulous",
+      "painstaking",
+      "punctilious"
+    ]
+  },
+  {
+    "id": "bank-co-C2-1",
+    "level": "C2",
+    "skill": "collocations",
+    "ruleKey": "vicious-circle",
+    "prompt": "Выбери слово, которое подходит по смыслу.",
+    "status": "draft",
+    "type": "choice",
+    "question": "Poverty and poor education form a vicious ___.",
+    "options": [
+      "circle",
+      "round",
+      "loop",
+      "ring"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "bank-co-C2-2",
+    "level": "C2",
+    "skill": "collocations",
+    "ruleKey": "turn-a-blind-eye",
+    "prompt": "Выбери слово, которое подходит по смыслу.",
+    "status": "draft",
+    "type": "choice",
+    "question": "The manager chose to turn a blind ___ to the problem.",
+    "options": [
+      "ear",
+      "eye",
+      "hand",
+      "face"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "bank-co-C2-3",
+    "level": "C2",
+    "skill": "collocations",
+    "ruleKey": "to-the-best-of-my-knowledge",
+    "prompt": "Вставь пропущенное слово.",
+    "status": "draft",
+    "type": "gapFill",
+    "sentence": "To the best of my ___, the meeting has been cancelled.",
+    "accepted": [
+      "knowledge",
+      "belief",
+      "recollection"
+    ]
+  },
+  {
+    "id": "bank-rd-C2-1",
+    "level": "C2",
+    "skill": "reading",
+    "ruleKey": "reading-comprehension",
+    "prompt": "Прочитай и ответь на вопрос.",
+    "status": "draft",
+    "type": "choice",
+    "question": "The minister's assurances, delivered with studied confidence, did little to calm an already restless public; if anything, the very insistence with which she denied any difficulty suggested that difficulties were precisely what she feared.\nWhat is implied about the minister?",
+    "options": [
+      "Her denials made people more suspicious",
+      "She convinced the public completely",
+      "She avoided the topic",
+      "She admitted the difficulties"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "bank-rd-C2-2",
+    "level": "C2",
+    "skill": "reading",
+    "ruleKey": "reading-comprehension",
+    "prompt": "Прочитай и ответь на вопрос.",
+    "status": "draft",
+    "type": "choice",
+    "question": "Notwithstanding the author's professed neutrality, the choice of adjectives betrays a quiet sympathy for the old regime.\nWhat does the writer conclude about the author?",
+    "options": [
+      "The author is not really neutral",
+      "The author is strongly critical of the regime",
+      "The author refuses to take any side",
+      "The author writes without adjectives"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "bank-rd-C2-3",
+    "level": "C2",
+    "skill": "reading",
+    "ruleKey": "reading-comprehension",
+    "prompt": "Прочитай и ответь на вопрос.",
+    "status": "draft",
+    "type": "gapFill",
+    "sentence": "The negotiations, protracted and acrimonious, ended only when both sides agreed to make concessions.\nThe negotiations ended when both sides agreed to make ___.",
+    "accepted": [
+      "concessions",
+      "concession",
+      "compromises"
+    ]
+  },
+  {
+    "id": "bank-li-C2-1",
+    "level": "C2",
+    "skill": "listening",
+    "ruleKey": "listening-dictation",
+    "prompt": "Послушай и напиши то, что услышал.",
+    "status": "draft",
+    "type": "dictation",
+    "en": "Her influence was, paradoxically, both ubiquitous and hard to pin down.",
+    "accepted": [
+      "Her influence was, paradoxically, both ubiquitous and hard to pin down."
+    ]
+  },
+  {
+    "id": "bank-li-C2-2",
+    "level": "C2",
+    "skill": "listening",
+    "ruleKey": "listening-dictation",
+    "prompt": "Послушай и напиши то, что услышал.",
+    "status": "draft",
+    "type": "dictation",
+    "en": "Notwithstanding the setbacks, the team remained resolute.",
+    "accepted": [
+      "Notwithstanding the setbacks, the team remained resolute."
+    ]
+  },
+  {
+    "id": "bank-li-C2-3",
+    "level": "C2",
+    "skill": "listening",
+    "ruleKey": "thorough-through",
+    "prompt": "Послушай и выбери слово, которое прозвучало.",
+    "status": "draft",
+    "type": "minimalPair",
+    "options": [
+      "thorough",
+      "through"
+    ],
+    "answerIndex": 0
+  }
+]

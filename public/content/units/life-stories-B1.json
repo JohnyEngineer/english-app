@@ -1,0 +1,283 @@
+{
+  "id": "life-stories-B1",
+  "topicId": "life-stories",
+  "level": "B1",
+  "wordIds": [
+    "story",
+    "strange",
+    "panic",
+    "surprised",
+    "turn-out",
+    "anyway",
+    "forget",
+    "laugh",
+    "smile",
+    "moment",
+    "finally",
+    "decide",
+    "recognize",
+    "coast",
+    "trip"
+  ],
+  "phraseIds": [
+    "it-turned-out-that",
+    "anyway",
+    "i-was-about-to",
+    "the-funny-thing-is",
+    "all-of-a-sudden",
+    "guess-what",
+    "make-a-decision",
+    "speak-up",
+    "look-forward-to"
+  ],
+  "conversationPhraseIds": [
+    "guess-what",
+    "it-turned-out-that",
+    "i-was-about-to",
+    "anyway",
+    "the-funny-thing-is",
+    "all-of-a-sudden"
+  ],
+  "textIds": [
+    "the-wrong-train"
+  ],
+  "writing": [
+    {
+      "id": "life-stories-B1-wr1",
+      "level": "B1",
+      "skill": "grammar",
+      "ruleKey": "past-perfect",
+      "prompt": "Перепиши предложение.",
+      "status": "draft",
+      "type": "transform",
+      "source": "I got to the station. The train left.",
+      "instruction": "Объедини в одно предложение с by the time (Past Perfect).",
+      "accepted": [
+        "By the time I got to the station, the train had left.",
+        "By the time I got to the station, the train had already left.",
+        "The train had left by the time I got to the station.",
+        "The train had already left by the time I got to the station."
+      ]
+    },
+    {
+      "id": "life-stories-B1-wr2",
+      "level": "B1",
+      "skill": "vocabProduction",
+      "ruleKey": "it-turned-out-that",
+      "prompt": "Переведи на английский.",
+      "status": "draft",
+      "type": "translate",
+      "ru": "Оказалось, что я забыл кошелёк.",
+      "accepted": [
+        "It turned out that I had forgotten my wallet.",
+        "It turned out that I'd forgotten my wallet.",
+        "It turned out I had forgotten my wallet.",
+        "It turned out I'd forgotten my wallet.",
+        "It turned out that I had left my wallet at home.",
+        "It turned out that I forgot my wallet."
+      ]
+    },
+    {
+      "id": "life-stories-B1-wr3",
+      "level": "B1",
+      "skill": "vocabProduction",
+      "ruleKey": "i-was-about-to",
+      "prompt": "Переведи на английский.",
+      "status": "draft",
+      "type": "translate",
+      "ru": "Я уже собирался уходить, когда зазвонил телефон.",
+      "accepted": [
+        "I was about to leave when the phone rang.",
+        "I was about to leave when my phone rang.",
+        "I was just about to leave when the phone rang.",
+        "I was just about to leave when my phone rang.",
+        "I was about to go when the phone rang.",
+        "I was about to go when my phone rang."
+      ]
+    },
+    {
+      "id": "life-stories-B1-wr4",
+      "level": "B1",
+      "skill": "grammar",
+      "ruleKey": "past-simple-vs-present-perfect",
+      "prompt": "Найди слово с ошибкой.",
+      "status": "draft",
+      "type": "findError",
+      "sentence": "Last year I have visited my cousin in Boston.",
+      "errorTokenIndex": 3,
+      "accepted": [
+        "Last year I visited my cousin in Boston."
+      ]
+    },
+    {
+      "id": "life-stories-B1-wr5",
+      "level": "B1",
+      "skill": "grammar",
+      "ruleKey": "past-perfect",
+      "prompt": "Расставь предложения по порядку.",
+      "status": "draft",
+      "type": "paragraphOrder",
+      "sentences": [
+        "Anyway, I finally got home at midnight.",
+        "I missed the last bus.",
+        "I had stayed at work too late."
+      ],
+      "correctOrder": [
+        2,
+        1,
+        0
+      ]
+    }
+  ],
+  "speaking": {
+    "phrases": [
+      {
+        "id": "life-stories-B1-sp1",
+        "level": "B1",
+        "skill": "vocabProduction",
+        "ruleKey": "guess-what",
+        "prompt": "Скажи вслух по-английски.",
+        "status": "draft",
+        "type": "speakPhrase",
+        "ru": "Знаешь что? Мне предложили новую работу!",
+        "accepted": [
+          "Guess what? I got offered a new job!",
+          "Guess what? I was offered a new job!",
+          "Guess what? I got a job offer!",
+          "Guess what? They offered me a new job!",
+          "Guess what? I got offered a job!",
+          "Guess what? Someone offered me a new job!"
+        ]
+      },
+      {
+        "id": "life-stories-B1-sp2",
+        "level": "B1",
+        "skill": "vocabProduction",
+        "ruleKey": "it-turned-out-that",
+        "prompt": "Скажи вслух по-английски.",
+        "status": "draft",
+        "type": "speakPhrase",
+        "ru": "Оказалось, что он мой сосед.",
+        "accepted": [
+          "It turned out that he was my neighbor.",
+          "It turned out he was my neighbor.",
+          "It turned out that he is my neighbor.",
+          "It turned out that he was my neighbour.",
+          "It turned out he was my neighbour."
+        ]
+      },
+      {
+        "id": "life-stories-B1-sp3",
+        "level": "B1",
+        "skill": "vocabProduction",
+        "ruleKey": "i-was-about-to",
+        "prompt": "Скажи вслух по-английски.",
+        "status": "draft",
+        "type": "speakPhrase",
+        "ru": "Я как раз собирался тебе позвонить.",
+        "accepted": [
+          "I was about to call you.",
+          "I was just about to call you.",
+          "I was about to phone you.",
+          "I was just about to phone you.",
+          "I was about to ring you."
+        ]
+      },
+      {
+        "id": "life-stories-B1-sp4",
+        "level": "B1",
+        "skill": "vocabProduction",
+        "ruleKey": "the-funny-thing-is",
+        "prompt": "Скажи вслух по-английски.",
+        "status": "draft",
+        "type": "speakPhrase",
+        "ru": "Самое смешное, что я его не узнал.",
+        "accepted": [
+          "The funny thing is, I didn't recognize him.",
+          "The funny thing is I didn't recognize him.",
+          "The funny thing is, I didn't recognise him.",
+          "The funny thing is I didn't recognise him.",
+          "The funny thing is, I did not recognize him."
+        ]
+      },
+      {
+        "id": "life-stories-B1-sp5",
+        "level": "B1",
+        "skill": "vocabProduction",
+        "ruleKey": "anyway",
+        "prompt": "Скажи вслух по-английски.",
+        "status": "draft",
+        "type": "speakPhrase",
+        "ru": "В общем, мы много смеялись.",
+        "accepted": [
+          "Anyway, we laughed a lot.",
+          "Anyway we laughed a lot.",
+          "Anyway, we laughed a lot!",
+          "Anyway, we had a good laugh."
+        ]
+      }
+    ],
+    "fourThreeTwo": {
+      "question": "Tell a story about a time when something went wrong during a trip.",
+      "model": "Last year I went to Prague with my friend. We had booked a hotel in the center, but when we arrived, it turned out that the hotel had no record of our reservation. I was about to get angry when my friend found another room on her phone. It was smaller and more expensive, but it had a view of the old town. Anyway, the rest of the trip was great. The funny thing is, we still talk about that night more than about the museums.",
+      "usefulPhrases": [
+        "It turned out that …",
+        "I was about to …",
+        "Anyway, …",
+        "The funny thing is, …",
+        "All of a sudden, …"
+      ]
+    }
+  },
+  "discussion": [
+    {
+      "q": "Tell me about a funny thing that happened to you recently.",
+      "model": "Last week I got on the wrong bus and ended up on the other side of the city. Anyway, I found a nice café there, so it was not a bad day.",
+      "highlights": [
+        "Anyway, …",
+        "ended up …"
+      ]
+    },
+    {
+      "q": "Have you ever been lost in a new place? What happened?",
+      "model": "Yes, in Istanbul. I had no signal on my phone, so I asked a shop owner. It turned out that I was only two streets away from my hotel.",
+      "highlights": [
+        "It turned out that …",
+        "I had no signal"
+      ]
+    },
+    {
+      "q": "Who tells the best stories in your family?",
+      "model": "My grandfather. He always adds small details, and the funny thing is, every time the story is a little different.",
+      "highlights": [
+        "The funny thing is, …",
+        "adds small details"
+      ]
+    },
+    {
+      "q": "What was the best surprise you have ever had?",
+      "model": "My friends organized a birthday party for me. I was about to go home when I opened the door and everybody was there.",
+      "highlights": [
+        "I was about to …",
+        "organized a party"
+      ]
+    },
+    {
+      "q": "Do you prefer to tell stories or to listen to them? Why?",
+      "model": "I prefer to listen. I like to hear how other people see things. But with close friends, I can talk for hours.",
+      "highlights": [
+        "I prefer to …",
+        "for hours"
+      ]
+    },
+    {
+      "q": "Tell me about a day you will never forget.",
+      "model": "The day I moved to a new city. Before I knew it, I had no place to stay for one night. A stranger helped me, and we are still friends.",
+      "highlights": [
+        "Before I knew it, …",
+        "will never forget"
+      ]
+    }
+  ],
+  "status": "draft"
+}

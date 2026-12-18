@@ -1,0 +1,324 @@
+{
+  "version": 1,
+  "topics": [
+    {
+      "id": "home",
+      "titleRu": "Дом и быт",
+      "group": "daily",
+      "minLevel": "A1",
+      "goals": [
+        "speak",
+        "zero"
+      ]
+    },
+    {
+      "id": "shopping",
+      "titleRu": "Магазины и покупки",
+      "group": "daily",
+      "minLevel": "A1",
+      "goals": [
+        "speak",
+        "travel",
+        "zero"
+      ]
+    },
+    {
+      "id": "cafe",
+      "titleRu": "Кафе и рестораны",
+      "group": "daily",
+      "minLevel": "A1",
+      "goals": [
+        "speak",
+        "travel",
+        "zero"
+      ]
+    },
+    {
+      "id": "health",
+      "titleRu": "Здоровье и врач",
+      "group": "daily",
+      "minLevel": "A2",
+      "goals": [
+        "speak",
+        "travel"
+      ]
+    },
+    {
+      "id": "transport",
+      "titleRu": "Транспорт и город",
+      "group": "daily",
+      "minLevel": "A1",
+      "goals": [
+        "speak",
+        "travel",
+        "zero"
+      ]
+    },
+    {
+      "id": "weather",
+      "titleRu": "Погода",
+      "group": "daily",
+      "minLevel": "A1",
+      "goals": [
+        "speak",
+        "zero"
+      ]
+    },
+    {
+      "id": "family",
+      "titleRu": "Семья и отношения",
+      "group": "personal",
+      "minLevel": "A1",
+      "goals": [
+        "speak",
+        "zero"
+      ]
+    },
+    {
+      "id": "about-me",
+      "titleRu": "О себе и характер",
+      "group": "personal",
+      "minLevel": "A1",
+      "goals": [
+        "speak",
+        "work",
+        "zero"
+      ]
+    },
+    {
+      "id": "work",
+      "titleRu": "Работа и карьера",
+      "group": "personal",
+      "minLevel": "A2",
+      "goals": [
+        "speak",
+        "work"
+      ]
+    },
+    {
+      "id": "hobbies",
+      "titleRu": "Хобби и свободное время",
+      "group": "personal",
+      "minLevel": "A1",
+      "goals": [
+        "speak",
+        "zero"
+      ]
+    },
+    {
+      "id": "emotions",
+      "titleRu": "Чувства и эмоции",
+      "group": "personal",
+      "minLevel": "A2",
+      "goals": [
+        "speak"
+      ]
+    },
+    {
+      "id": "plans",
+      "titleRu": "Планы и мечты",
+      "group": "personal",
+      "minLevel": "A2",
+      "goals": [
+        "speak"
+      ]
+    },
+    {
+      "id": "life-stories",
+      "titleRu": "Воспоминания и истории из жизни",
+      "group": "personal",
+      "minLevel": "B1",
+      "goals": [
+        "speak"
+      ]
+    },
+    {
+      "id": "sport",
+      "titleRu": "Спорт и футбол",
+      "group": "wide",
+      "minLevel": "A2",
+      "goals": [
+        "speak"
+      ]
+    },
+    {
+      "id": "travel",
+      "titleRu": "Путешествия",
+      "group": "wide",
+      "minLevel": "A1",
+      "goals": [
+        "speak",
+        "travel"
+      ]
+    },
+    {
+      "id": "food",
+      "titleRu": "Еда и готовка",
+      "group": "wide",
+      "minLevel": "A1",
+      "goals": [
+        "speak",
+        "travel",
+        "zero"
+      ]
+    },
+    {
+      "id": "media",
+      "titleRu": "Кино, сериалы, музыка",
+      "group": "wide",
+      "minLevel": "A2",
+      "goals": [
+        "speak"
+      ]
+    },
+    {
+      "id": "technology",
+      "titleRu": "Технологии и соцсети",
+      "group": "wide",
+      "minLevel": "A2",
+      "goals": [
+        "speak",
+        "work"
+      ]
+    },
+    {
+      "id": "money",
+      "titleRu": "Деньги и экономика",
+      "group": "wide",
+      "minLevel": "B1",
+      "goals": [
+        "speak",
+        "work"
+      ]
+    },
+    {
+      "id": "politics",
+      "titleRu": "Политика и общество",
+      "group": "wide",
+      "minLevel": "B1",
+      "goals": [
+        "speak"
+      ]
+    },
+    {
+      "id": "news",
+      "titleRu": "Новости и события",
+      "group": "wide",
+      "minLevel": "B1",
+      "goals": [
+        "speak"
+      ]
+    },
+    {
+      "id": "education",
+      "titleRu": "Образование",
+      "group": "wide",
+      "minLevel": "A2",
+      "goals": [
+        "speak",
+        "work"
+      ]
+    },
+    {
+      "id": "nature",
+      "titleRu": "Экология и природа",
+      "group": "wide",
+      "minLevel": "A2",
+      "goals": [
+        "speak"
+      ]
+    },
+    {
+      "id": "culture",
+      "titleRu": "Культура и традиции",
+      "group": "wide",
+      "minLevel": "B1",
+      "goals": [
+        "speak",
+        "travel"
+      ]
+    },
+    {
+      "id": "fashion",
+      "titleRu": "Мода и внешность",
+      "group": "wide",
+      "minLevel": "A2",
+      "goals": [
+        "speak"
+      ]
+    },
+    {
+      "id": "animals",
+      "titleRu": "Животные",
+      "group": "wide",
+      "minLevel": "A1",
+      "goals": [
+        "speak",
+        "zero"
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "id": "past-simple-vs-present-perfect",
+      "title": "Past Simple и Present Perfect",
+      "level": "B1",
+      "order": 30
+    },
+    {
+      "id": "past-perfect",
+      "title": "Past Perfect",
+      "level": "B1",
+      "order": 35
+    },
+    {
+      "id": "articles-basics",
+      "title": "Артикли a / an / the: основы",
+      "level": "A2",
+      "order": 12
+    }
+  ],
+  "texts": [
+    {
+      "id": "cafe-order",
+      "title": "At the Café",
+      "level": "A2",
+      "topics": [
+        "cafe"
+      ],
+      "genre": "dialogue"
+    },
+    {
+      "id": "the-wrong-train",
+      "title": "The Wrong Train",
+      "level": "B1",
+      "topics": [
+        "life-stories",
+        "travel"
+      ],
+      "genre": "story"
+    },
+    {
+      "id": "remote-work-opinion",
+      "title": "Working from Home: Not So Simple",
+      "level": "B2",
+      "topics": [
+        "work",
+        "technology"
+      ],
+      "genre": "opinion"
+    }
+  ],
+  "units": [
+    {
+      "id": "cafe-A2",
+      "topicId": "cafe",
+      "level": "A2"
+    },
+    {
+      "id": "life-stories-B1",
+      "topicId": "life-stories",
+      "level": "B1"
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "id": "the-wrong-train",
+  "title": "The Wrong Train",
+  "level": "B1",
+  "topics": [
+    "life-stories",
+    "travel"
+  ],
+  "genre": "story",
+  "sentences": [
+    {
+      "en": "Last summer I decided to visit my cousin in a small town.",
+      "ru": "Прошлым летом я решил навестить двоюродного брата в маленьком городке.",
+      "para": 0
+    },
+    {
+      "en": "I got to the station early, so I bought a coffee and sat down to wait.",
+      "ru": "Я пришёл на вокзал заранее, купил кофе и сел ждать.",
+      "para": 0
+    },
+    {
+      "en": "When the train arrived, I got on and found a seat by the window.",
+      "ru": "Когда поезд пришёл, я сел в него и нашёл место у окна.",
+      "para": 0
+    },
+    {
+      "en": "After an hour I started to feel strange, because I didn't recognize any of the stations.",
+      "ru": "Через час мне стало как-то не по себе, потому что я не узнавал ни одной станции.",
+      "para": 1
+    },
+    {
+      "en": "I asked the woman next to me where the train was going.",
+      "ru": "Я спросил женщину рядом, куда идёт этот поезд.",
+      "para": 1
+    },
+    {
+      "en": "She looked at me for a moment and said, \"This train goes to the coast.\"",
+      "ru": "Она на секунду посмотрела на меня и сказала: «Этот поезд идёт на побережье».",
+      "para": 1
+    },
+    {
+      "en": "It turned out that I had taken the wrong train.",
+      "ru": "Оказалось, что я сел не на тот поезд.",
+      "para": 1
+    },
+    {
+      "en": "I was about to panic when she smiled and told me not to worry.",
+      "ru": "Я уже был готов запаниковать, но она улыбнулась и сказала не волноваться.",
+      "para": 1
+    },
+    {
+      "en": "At the next station I got off and bought a ticket back.",
+      "ru": "На следующей станции я вышел и купил билет обратно.",
+      "para": 2
+    },
+    {
+      "en": "Anyway, I waited for two hours, and finally I arrived at my cousin's house in the evening.",
+      "ru": "Короче, я прождал два часа и в конце концов вечером добрался до дома двоюродного брата.",
+      "para": 2
+    },
+    {
+      "en": "My cousin had cooked dinner for me, and he was very surprised when he heard my story.",
+      "ru": "Брат приготовил для меня ужин и очень удивился, услышав мою историю.",
+      "para": 2
+    },
+    {
+      "en": "We laughed a lot, and I have never forgotten that trip.",
+      "ru": "Мы много смеялись, и ту поездку я никогда не забуду.",
+      "para": 2
+    }
+  ],
+  "glossary": [
+    {
+      "surface": "decided",
+      "wordId": "decide"
+    },
+    {
+      "surface": "visit",
+      "wordId": "visit"
+    },
+    {
+      "surface": "cousin",
+      "wordId": "cousin"
+    },
+    {
+      "surface": "station",
+      "wordId": "station"
+    },
+    {
+      "surface": "sat down",
+      "wordId": "sit-down"
+    },
+    {
+      "surface": "got on",
+      "wordId": "get-on"
+    },
+    {
+      "surface": "strange",
+      "wordId": "strange"
+    },
+    {
+      "surface": "recognize",
+      "wordId": "recognize"
+    },
+    {
+      "surface": "coast",
+      "wordId": "coast"
+    },
+    {
+      "surface": "turned out",
+      "wordId": "turn-out"
+    },
+    {
+      "surface": "panic",
+      "wordId": "panic"
+    },
+    {
+      "surface": "worry",
+      "wordId": "worry"
+    },
+    {
+      "surface": "got off",
+      "wordId": "get-off"
+    },
+    {
+      "surface": "ticket",
+      "wordId": "ticket"
+    },
+    {
+      "surface": "surprised",
+      "wordId": "surprised"
+    },
+    {
+      "surface": "laughed",
+      "wordId": "laugh"
+    },
+    {
+      "surface": "forgotten",
+      "wordId": "forget"
+    },
+    {
+      "surface": "trip",
+      "wordId": "trip"
+    },
+    {
+      "surface": "It turned out that",
+      "phraseId": "it-turned-out-that"
+    },
+    {
+      "surface": "I was about to",
+      "phraseId": "i-was-about-to"
+    },
+    {
+      "surface": "Anyway",
+      "phraseId": "anyway"
+    }
+  ],
+  "allowList": [],
+  "analysis": {
+    "expressions": [
+      {
+        "en": "It turned out that …",
+        "ru": "Оказалось, что …",
+        "note": "Главная фраза для поворота в истории: то, что выяснилось позже. Не «It was turned out».",
+        "phraseId": "it-turned-out-that"
+      },
+      {
+        "en": "I was about to …",
+        "ru": "Я как раз собирался …",
+        "note": "Действие вот-вот должно было начаться, но что-то произошло. Часто дальше идёт when.",
+        "phraseId": "i-was-about-to"
+      },
+      {
+        "en": "Anyway, …",
+        "ru": "В общем, … / Ладно, …",
+        "note": "Возвращает рассказ к главной линии после отступления или паузы.",
+        "phraseId": "anyway"
+      },
+      {
+        "en": "get on / get off",
+        "ru": "сесть / выйти (поезд, автобус)",
+        "note": "Для общественного транспорта: get on the train, get off at the next stop. Для машины — get in / get out."
+      },
+      {
+        "en": "for a moment",
+        "ru": "на секунду",
+        "note": "Короткая пауза или короткий взгляд: She looked at me for a moment."
+      },
+      {
+        "en": "tell someone not to worry",
+        "ru": "сказать кому-то не волноваться",
+        "note": "Запрет в косвенной речи: tell + человек + not to + глагол."
+      }
+    ],
+    "grammar": [
+      {
+        "topicId": "past-perfect",
+        "explanation": "Когда рассказываем о прошлом, действие, которое случилось раньше другого прошлого действия, ставим в Past Perfect: had + V3.",
+        "examples": [
+          "It turned out that I had taken the wrong train.",
+          "My cousin had cooked dinner for me."
+        ]
+      },
+      {
+        "topicId": "past-simple-vs-present-perfect",
+        "explanation": "В последнем предложении Present Perfect связывает прошлое с настоящим: ту поездку рассказчик не забыл и сейчас.",
+        "examples": [
+          "I have never forgotten that trip."
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "the-wrong-train-q1",
+      "level": "B1",
+      "skill": "reading",
+      "ruleKey": "the-wrong-train",
+      "prompt": "Ответь на вопрос по тексту.",
+      "status": "draft",
+      "type": "choice",
+      "question": "Why did the narrator start to feel strange?",
+      "options": [
+        "They didn't recognize the stations",
+        "The train was too fast",
+        "They were very hungry",
+        "They lost their ticket"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "the-wrong-train-q2",
+      "level": "B1",
+      "skill": "reading",
+      "ruleKey": "the-wrong-train",
+      "prompt": "Ответь на вопрос по тексту.",
+      "status": "draft",
+      "type": "choice",
+      "question": "Where was the train going?",
+      "options": [
+        "To the narrator's cousin's town",
+        "To the coast",
+        "Back to the first station",
+        "To another country"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "the-wrong-train-q3",
+      "level": "B1",
+      "skill": "reading",
+      "ruleKey": "the-wrong-train",
+      "prompt": "Ответь на вопрос по тексту.",
+      "status": "draft",
+      "type": "gapFill",
+      "sentence": "It turned out that the narrator had taken the ___ train.",
+      "accepted": [
+        "wrong"
+      ]
+    },
+    {
+      "id": "the-wrong-train-q4",
+      "level": "B1",
+      "skill": "reading",
+      "ruleKey": "the-wrong-train",
+      "prompt": "Ответь на вопрос по тексту.",
+      "status": "draft",
+      "type": "choice",
+      "question": "What did the woman do when the narrator was about to panic?",
+      "options": [
+        "She smiled and told him not to worry",
+        "She called his cousin",
+        "She laughed at him",
+        "She gave him some money"
+      ],
+      "answerIndex": 0
+    }
+  ],
+  "retell": {
+    "keywords": [
+      "wrong train",
+      "woman",
+      "coast",
+      "next station",
+      "cousin",
+      "dinner"
+    ],
+    "model": "Last summer I wanted to visit my cousin, but I took the wrong train. After an hour I realized it, and a woman told me the train was going to the coast. I was about to panic, but she told me not to worry. I got off at the next station and took a train back. I arrived in the evening, my cousin had cooked dinner, and we laughed about the story."
+  },
+  "status": "draft"
+}

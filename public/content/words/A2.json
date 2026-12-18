@@ -1,0 +1,1101 @@
+[
+  {
+    "id": "else",
+    "en": "else",
+    "pos": "adverb",
+    "ipa": "/ɛls/",
+    "ru": [
+      {
+        "tr": "ещё"
+      },
+      {
+        "tr": "ещё что-нибудь"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Anything else?",
+        "ru": "Что-нибудь ещё?"
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [],
+    "pitfall": "else стоит после anything, something, nothing: «anything else», а не «else anything».",
+    "status": "draft"
+  },
+  {
+    "id": "course",
+    "en": "course",
+    "pos": "noun",
+    "ipa": "/kɔːrs/",
+    "ru": [
+      {
+        "tr": "курс"
+      },
+      {
+        "tr": "блюдо (of course — конечно)"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Of course I can help.",
+        "ru": "Конечно, я могу помочь."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "courses"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "because",
+    "en": "because",
+    "pos": "conjunction",
+    "ipa": "/bɪˈkɔːz/",
+    "ru": [
+      {
+        "tr": "потому что"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I stayed home because I was ill.",
+        "ru": "Я остался дома, потому что заболел."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "arrive",
+    "en": "arrive",
+    "pos": "verb",
+    "ipa": "/əˈraɪv/",
+    "ru": [
+      {
+        "tr": "прибывать"
+      },
+      {
+        "tr": "приезжать"
+      }
+    ],
+    "collocations": [
+      "arrive at the station",
+      "arrive in London",
+      "arrive late"
+    ],
+    "examples": [
+      {
+        "en": "We arrived at six.",
+        "ru": "Мы приехали в шесть."
+      }
+    ],
+    "family": [
+      {
+        "en": "arrival",
+        "pos": "noun"
+      }
+    ],
+    "forms": [
+      "arrives",
+      "arrived",
+      "arriving"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "decide",
+    "en": "decide",
+    "pos": "verb",
+    "ipa": "/dɪˈsaɪd/",
+    "ru": [
+      {
+        "tr": "решать"
+      },
+      {
+        "tr": "принимать решение"
+      }
+    ],
+    "collocations": [
+      "decide to do",
+      "decide on"
+    ],
+    "examples": [
+      {
+        "en": "I decided to stay home.",
+        "ru": "Я решил остаться дома."
+      }
+    ],
+    "family": [
+      {
+        "en": "decision",
+        "pos": "noun"
+      }
+    ],
+    "forms": [
+      "decides",
+      "decided",
+      "deciding"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "visit",
+    "en": "visit",
+    "pos": "verb",
+    "ipa": "/ˈvɪzɪt/",
+    "ru": [
+      {
+        "tr": "посещать"
+      },
+      {
+        "tr": "навещать"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "We visit my grandmother every Sunday.",
+        "ru": "Мы навещаем бабушку каждое воскресенье."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "visits",
+      "visited",
+      "visiting"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [
+      "family",
+      "travel"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cousin",
+    "en": "cousin",
+    "pos": "noun",
+    "ipa": "/ˈkʌzn/",
+    "ru": [
+      {
+        "tr": "двоюродный брат"
+      },
+      {
+        "tr": "сестра"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "My cousin lives in Boston.",
+        "ru": "Мой двоюродный брат живёт в Бостоне."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "cousins",
+      "cousin's"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [
+      "family"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "smile",
+    "en": "smile",
+    "pos": "verb",
+    "ipa": "/smaɪl/",
+    "ru": [
+      {
+        "tr": "улыбаться"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "She smiled at me.",
+        "ru": "Она улыбнулась мне."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "smiles",
+      "smiled",
+      "smiling"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "laugh",
+    "en": "laugh",
+    "pos": "verb",
+    "ipa": "/læf/",
+    "ru": [
+      {
+        "tr": "смеяться"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "We laughed all evening.",
+        "ru": "Мы смеялись весь вечер."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "laughs",
+      "laughed",
+      "laughing"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "forget",
+    "en": "forget",
+    "pos": "verb",
+    "ipa": "/fərˈɡɛt/",
+    "ru": [
+      {
+        "tr": "забывать"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Don't forget your keys.",
+        "ru": "Не забудь ключи."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "forgets",
+      "forgot",
+      "forgotten",
+      "forgetting"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "worry",
+    "en": "worry",
+    "pos": "verb",
+    "ipa": "/ˈwɜːri/",
+    "ru": [
+      {
+        "tr": "беспокоиться"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Don't worry about it.",
+        "ru": "Не переживай из-за этого."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "worries",
+      "worried",
+      "worrying"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [],
+    "pitfall": "worry about (не «worry for»): worry about the exam.",
+    "status": "draft"
+  },
+  {
+    "id": "moment",
+    "en": "moment",
+    "pos": "noun",
+    "ipa": "/ˈmoʊmənt/",
+    "ru": [
+      {
+        "tr": "момент"
+      },
+      {
+        "tr": "мгновение"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Wait a moment, please.",
+        "ru": "Подождите минутку, пожалуйста."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "moments"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "off",
+    "en": "off",
+    "pos": "adverb",
+    "ipa": "/ɔːf/",
+    "ru": [
+      {
+        "tr": "прочь"
+      },
+      {
+        "tr": "выключено"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Turn off the light.",
+        "ru": "Выключи свет."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "sit-down",
+    "en": "sit down",
+    "pos": "phrasalVerb",
+    "ipa": "/sɪt daʊn/",
+    "ru": [
+      {
+        "tr": "садиться"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Please sit down.",
+        "ru": "Пожалуйста, садитесь."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "sits down",
+      "sat down",
+      "sitting down"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "get-on",
+    "en": "get on",
+    "pos": "phrasalVerb",
+    "ipa": "/ɡɛt ɑːn/",
+    "ru": [
+      {
+        "tr": "садиться (в транспорт)"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "We got on the bus at six.",
+        "ru": "Мы сели в автобус в шесть."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "gets on",
+      "got on",
+      "getting on"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [
+      "transport"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "get-off",
+    "en": "get off",
+    "pos": "phrasalVerb",
+    "ipa": "/ɡɛt ɔːf/",
+    "ru": [
+      {
+        "tr": "выходить (из транспорта)"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I get off at the next stop.",
+        "ru": "Я выхожу на следующей остановке."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "gets off",
+      "got off",
+      "getting off"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [
+      "transport"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "should",
+    "en": "should",
+    "pos": "verb",
+    "ipa": "/ʃʊd/",
+    "ru": [
+      {
+        "tr": "следует"
+      },
+      {
+        "tr": "стоило бы"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "You should see a doctor.",
+        "ru": "Тебе стоит сходить к врачу."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "shouldn't"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [
+      "health"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "often",
+    "en": "often",
+    "pos": "adverb",
+    "ipa": "/ˈɔːfn/",
+    "ru": [
+      {
+        "tr": "часто"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I often walk to work.",
+        "ru": "Я часто хожу на работу пешком."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "than",
+    "en": "than",
+    "pos": "conjunction",
+    "ipa": "/ðæn/",
+    "ru": [
+      {
+        "tr": "чем"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "My brother is taller than me.",
+        "ru": "Мой брат выше меня."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "without",
+    "en": "without",
+    "pos": "preposition",
+    "ipa": "/wɪˈðaʊt/",
+    "ru": [
+      {
+        "tr": "без"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I can't live without music.",
+        "ru": "Я не могу жить без музыки."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "hard",
+    "en": "hard",
+    "pos": "adjective",
+    "ipa": "/hɑːrd/",
+    "ru": [
+      {
+        "tr": "трудный"
+      },
+      {
+        "tr": "твёрдый"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "This exercise is hard.",
+        "ru": "Это упражнение трудное."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "harder",
+      "hardest"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "enjoy",
+    "en": "enjoy",
+    "pos": "verb",
+    "ipa": "/ɪnˈdʒɔɪ/",
+    "ru": [
+      {
+        "tr": "наслаждаться"
+      },
+      {
+        "tr": "любить"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I enjoy cooking.",
+        "ru": "Мне нравится готовить."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "enjoys",
+      "enjoyed",
+      "enjoying"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [],
+    "pitfall": "enjoy + -ing: «I enjoy swimming», а не «enjoy to swim».",
+    "status": "draft"
+  },
+  {
+    "id": "keep",
+    "en": "keep",
+    "pos": "verb",
+    "ipa": "/kiːp/",
+    "ru": [
+      {
+        "tr": "хранить"
+      },
+      {
+        "tr": "продолжать"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Keep the change.",
+        "ru": "Оставьте сдачу себе."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "keeps",
+      "kept",
+      "keeping"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "miss",
+    "en": "miss",
+    "pos": "verb",
+    "ipa": "/mɪs/",
+    "ru": [
+      {
+        "tr": "скучать"
+      },
+      {
+        "tr": "пропускать"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I miss my family.",
+        "ru": "Я скучаю по семье."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "misses",
+      "missed",
+      "missing"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [],
+    "pitfall": "miss — переходный глагол: «I miss you», а не «miss for you».",
+    "status": "draft"
+  },
+  {
+    "id": "idea",
+    "en": "idea",
+    "pos": "noun",
+    "ipa": "/aɪˈdiːə/",
+    "ru": [
+      {
+        "tr": "идея"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "That's a good idea.",
+        "ru": "Хорошая идея."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "ideas"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "team",
+    "en": "team",
+    "pos": "noun",
+    "ipa": "/tiːm/",
+    "ru": [
+      {
+        "tr": "команда"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Our team won the game.",
+        "ru": "Наша команда выиграла матч."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "teams"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [
+      "sport",
+      "work"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "company",
+    "en": "company",
+    "pos": "noun",
+    "ipa": "/ˈkʌmpəni/",
+    "ru": [
+      {
+        "tr": "компания"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "She works for a big company.",
+        "ru": "Она работает в большой компании."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "companies"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [
+      "work"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lose",
+    "en": "lose",
+    "pos": "verb",
+    "ipa": "/luːz/",
+    "ru": [
+      {
+        "tr": "терять"
+      },
+      {
+        "tr": "проигрывать"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I always lose my keys.",
+        "ru": "Я постоянно теряю ключи."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "loses",
+      "lost",
+      "losing"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "perfect",
+    "en": "perfect",
+    "pos": "adjective",
+    "ipa": "/ˈpɜːrfɪkt/",
+    "ru": [
+      {
+        "tr": "идеальный"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "The weather is perfect.",
+        "ru": "Погода идеальная."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "save",
+    "en": "save",
+    "pos": "verb",
+    "ipa": "/seɪv/",
+    "ru": [
+      {
+        "tr": "экономить"
+      },
+      {
+        "tr": "сохранять"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "You can save money.",
+        "ru": "Можно сэкономить деньги."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "saves",
+      "saved",
+      "saving"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [
+      "money"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "worker",
+    "en": "worker",
+    "pos": "noun",
+    "ipa": "/ˈwɜːrkər/",
+    "ru": [
+      {
+        "tr": "работник"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "He is a hard worker.",
+        "ru": "Он очень трудолюбивый работник."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "workers"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [
+      "work"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "morning-person",
+    "en": "morning person",
+    "pos": "idiom",
+    "ipa": "/ˈmɔːrnɪŋ ˈpɜːrsn/",
+    "ru": [
+      {
+        "tr": "жаворонок"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I'm not a morning person.",
+        "ru": "Я не жаворонок."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "informal",
+    "level": "A2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "tired",
+    "en": "tired",
+    "pos": "adjective",
+    "ipa": "/ˈtaɪərd/",
+    "ru": [
+      {
+        "tr": "уставший"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I'm tired after work.",
+        "ru": "Я устал после работы."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [
+      "emotions"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "weather",
+    "en": "weather",
+    "pos": "noun",
+    "ipa": "/ˈwɛðər/",
+    "ru": [
+      {
+        "tr": "погода"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "The weather is nice today.",
+        "ru": "Сегодня хорошая погода."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [
+      "weather"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "borrow",
+    "en": "borrow",
+    "pos": "verb",
+    "ipa": "/ˈbɑːroʊ/",
+    "ru": [
+      {
+        "tr": "брать взаймы"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Can I borrow your pen?",
+        "ru": "Можно одолжить у тебя ручку?"
+      }
+    ],
+    "family": [],
+    "forms": [
+      "borrows",
+      "borrowed",
+      "borrowing"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [],
+    "pitfall": "borrow — взять у кого-то",
+    "status": "draft"
+  },
+  {
+    "id": "finally",
+    "en": "finally",
+    "pos": "adverb",
+    "ipa": "/ˈfaɪnəli/",
+    "ru": [
+      {
+        "tr": "наконец"
+      },
+      {
+        "tr": "в конце концов"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "Finally, we found a hotel.",
+        "ru": "Наконец мы нашли отель."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [],
+    "pitfall": "finally = «наконец (после ожидания)», а не «в заключение» (это in conclusion).",
+    "status": "draft"
+  },
+  {
+    "id": "trip",
+    "en": "trip",
+    "pos": "noun",
+    "ipa": "/trɪp/",
+    "ru": [
+      {
+        "tr": "поездка"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "We had a wonderful trip to Italy.",
+        "ru": "У нас была чудесная поездка в Италию."
+      }
+    ],
+    "family": [],
+    "forms": [
+      "trips"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [
+      "travel"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "which",
+    "en": "which",
+    "pos": "pronoun",
+    "ipa": "/wɪtʃ/",
+    "ru": [
+      {
+        "tr": "который"
+      },
+      {
+        "tr": "какой"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "The film, which I saw last week, was great.",
+        "ru": "Фильм, который я смотрел на прошлой неделе, был отличным."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [],
+    "status": "draft"
+  }
+]

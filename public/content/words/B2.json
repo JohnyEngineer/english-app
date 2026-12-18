@@ -1,0 +1,673 @@
+[
+  {
+    "id": "solution",
+    "en": "solution",
+    "pos": "noun",
+    "ipa": "/səˈluːʃn/",
+    "ru": [
+      {
+        "tr": "решение (проблемы)"
+      }
+    ],
+    "collocations": [
+      "find a solution",
+      "a simple solution",
+      "the best solution"
+    ],
+    "examples": [
+      {
+        "en": "We need a quick solution.",
+        "ru": "Нам нужно быстрое решение."
+      }
+    ],
+    "family": [
+      {
+        "en": "solve",
+        "pos": "verb"
+      },
+      {
+        "en": "soluble",
+        "pos": "adjective"
+      }
+    ],
+    "forms": [
+      "solutions"
+    ],
+    "register": "neutral",
+    "level": "B2",
+    "topics": [
+      "technology"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "commute",
+    "en": "commute",
+    "pos": "verb",
+    "ipa": "/kəˈmjuːt/",
+    "ru": [
+      {
+        "tr": "ездить на работу"
+      }
+    ],
+    "collocations": [
+      "commute to work",
+      "daily commute",
+      "long commute"
+    ],
+    "examples": [
+      {
+        "en": "I commute for an hour every day.",
+        "ru": "Я трачу час на дорогу до работы каждый день."
+      }
+    ],
+    "family": [
+      {
+        "en": "commuter",
+        "pos": "noun"
+      },
+      {
+        "en": "commute",
+        "pos": "noun"
+      }
+    ],
+    "forms": [
+      "commutes",
+      "commuted",
+      "commuting"
+    ],
+    "register": "neutral",
+    "level": "B2",
+    "topics": [
+      "work",
+      "transport"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "however",
+    "en": "however",
+    "pos": "adverb",
+    "ipa": "/haʊˈɛvər/",
+    "ru": [
+      {
+        "tr": "однако"
+      }
+    ],
+    "collocations": [
+      "however I think"
+    ],
+    "examples": [
+      {
+        "en": "However, the price is high.",
+        "ru": "Однако цена высока."
+      }
+    ],
+    "family": [
+      {
+        "en": "how",
+        "pos": "adverb"
+      }
+    ],
+    "forms": [],
+    "register": "formal",
+    "level": "B2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "moreover",
+    "en": "moreover",
+    "pos": "adverb",
+    "ipa": "/mɔːrˈoʊvər/",
+    "ru": [
+      {
+        "tr": "более того"
+      }
+    ],
+    "collocations": [
+      "moreover it is"
+    ],
+    "examples": [
+      {
+        "en": "Moreover, it saves money.",
+        "ru": "Более того, это экономит деньги."
+      }
+    ],
+    "family": [
+      {
+        "en": "more",
+        "pos": "adverb"
+      }
+    ],
+    "forms": [],
+    "register": "formal",
+    "level": "B2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "colleague",
+    "en": "colleague",
+    "pos": "noun",
+    "ipa": "/ˈkɑːliːɡ/",
+    "ru": [
+      {
+        "tr": "коллега"
+      }
+    ],
+    "collocations": [
+      "a former colleague",
+      "work colleague",
+      "my colleagues"
+    ],
+    "examples": [
+      {
+        "en": "I had lunch with a colleague.",
+        "ru": "Я обедал с коллегой."
+      }
+    ],
+    "family": [
+      {
+        "en": "colleagueship",
+        "pos": "noun"
+      }
+    ],
+    "forms": [
+      "colleagues"
+    ],
+    "register": "neutral",
+    "level": "B2",
+    "topics": [
+      "work"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lead-to",
+    "en": "lead to",
+    "pos": "phrasalVerb",
+    "ipa": "/liːd tuː/",
+    "ru": [
+      {
+        "tr": "приводить к"
+      }
+    ],
+    "collocations": [
+      "lead to problems",
+      "lead to a conclusion",
+      "eventually lead to"
+    ],
+    "examples": [
+      {
+        "en": "Stress can lead to health problems.",
+        "ru": "Стресс может привести к проблемам со здоровьем."
+      }
+    ],
+    "family": [
+      {
+        "en": "leader",
+        "pos": "noun"
+      },
+      {
+        "en": "lead",
+        "pos": "noun"
+      }
+    ],
+    "forms": [
+      "leads to",
+      "led to",
+      "leading to"
+    ],
+    "register": "neutral",
+    "level": "B2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "claim",
+    "en": "claim",
+    "pos": "verb",
+    "ipa": "/kleɪm/",
+    "ru": [
+      {
+        "tr": "утверждать"
+      },
+      {
+        "tr": "заявлять"
+      }
+    ],
+    "collocations": [
+      "claim that",
+      "claim responsibility",
+      "claim to be"
+    ],
+    "examples": [
+      {
+        "en": "He claims that he never saw the email.",
+        "ru": "Он утверждает, что никогда не видел письмо."
+      }
+    ],
+    "family": [
+      {
+        "en": "claim",
+        "pos": "noun"
+      }
+    ],
+    "forms": [
+      "claims",
+      "claimed",
+      "claiming"
+    ],
+    "register": "neutral",
+    "level": "B2",
+    "topics": [
+      "news"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "employee",
+    "en": "employee",
+    "pos": "noun",
+    "ipa": "/ɪmˈplɔɪiː/",
+    "ru": [
+      {
+        "tr": "сотрудник"
+      },
+      {
+        "tr": "работник по найму"
+      }
+    ],
+    "collocations": [
+      "full-time employee",
+      "new employee",
+      "employee benefits"
+    ],
+    "examples": [
+      {
+        "en": "The company has 200 employees.",
+        "ru": "В компании 200 сотрудников."
+      }
+    ],
+    "family": [
+      {
+        "en": "employ",
+        "pos": "verb"
+      },
+      {
+        "en": "employer",
+        "pos": "noun"
+      },
+      {
+        "en": "employment",
+        "pos": "noun"
+      }
+    ],
+    "forms": [
+      "employees"
+    ],
+    "register": "neutral",
+    "level": "B2",
+    "topics": [
+      "work"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "productive",
+    "en": "productive",
+    "pos": "adjective",
+    "ipa": "/prəˈdʌktɪv/",
+    "ru": [
+      {
+        "tr": "продуктивный"
+      }
+    ],
+    "collocations": [
+      "highly productive",
+      "productive meeting",
+      "productive day"
+    ],
+    "examples": [
+      {
+        "en": "I'm most productive in the morning.",
+        "ru": "Я наиболее продуктивен по утрам."
+      }
+    ],
+    "family": [
+      {
+        "en": "produce",
+        "pos": "verb"
+      },
+      {
+        "en": "productivity",
+        "pos": "noun"
+      }
+    ],
+    "forms": [],
+    "register": "neutral",
+    "level": "B2",
+    "topics": [
+      "work"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "option",
+    "en": "option",
+    "pos": "noun",
+    "ipa": "/ˈɑːpʃn/",
+    "ru": [
+      {
+        "tr": "вариант"
+      },
+      {
+        "tr": "возможность"
+      }
+    ],
+    "collocations": [
+      "the best option",
+      "have no option",
+      "an easy option"
+    ],
+    "examples": [
+      {
+        "en": "We have two options.",
+        "ru": "У нас два варианта."
+      }
+    ],
+    "family": [
+      {
+        "en": "optional",
+        "pos": "adjective"
+      },
+      {
+        "en": "opt",
+        "pos": "verb"
+      }
+    ],
+    "forms": [
+      "options"
+    ],
+    "register": "neutral",
+    "level": "B2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "flexibility",
+    "en": "flexibility",
+    "pos": "noun",
+    "ipa": "/ˌflɛksəˈbɪləti/",
+    "ru": [
+      {
+        "tr": "гибкость"
+      }
+    ],
+    "collocations": [
+      "offer flexibility",
+      "flexibility at work"
+    ],
+    "examples": [
+      {
+        "en": "The job offers a lot of flexibility.",
+        "ru": "Эта работа даёт много гибкости."
+      }
+    ],
+    "family": [
+      {
+        "en": "flexible",
+        "pos": "adjective"
+      },
+      {
+        "en": "flexibly",
+        "pos": "adverb"
+      }
+    ],
+    "forms": [],
+    "register": "neutral",
+    "level": "B2",
+    "topics": [
+      "work"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "contact",
+    "en": "contact",
+    "pos": "noun",
+    "ipa": "/ˈkɑːntækt/",
+    "ru": [
+      {
+        "tr": "контакт"
+      },
+      {
+        "tr": "связь"
+      }
+    ],
+    "collocations": [
+      "keep in contact",
+      "lose contact",
+      "eye contact"
+    ],
+    "examples": [
+      {
+        "en": "We keep in contact by email.",
+        "ru": "Мы поддерживаем связь по электронной почте."
+      }
+    ],
+    "family": [
+      {
+        "en": "contact",
+        "pos": "verb"
+      }
+    ],
+    "forms": [
+      "contacts"
+    ],
+    "register": "neutral",
+    "level": "B2",
+    "topics": [],
+    "status": "draft"
+  },
+  {
+    "id": "actually",
+    "en": "actually",
+    "pos": "adverb",
+    "ipa": "/ˈæktʃuəli/",
+    "ru": [
+      {
+        "tr": "на самом деле"
+      }
+    ],
+    "collocations": [
+      "what actually happened"
+    ],
+    "examples": [
+      {
+        "en": "I actually like my job.",
+        "ru": "На самом деле мне нравится моя работа."
+      }
+    ],
+    "family": [
+      {
+        "en": "actual",
+        "pos": "adjective"
+      }
+    ],
+    "forms": [],
+    "register": "neutral",
+    "level": "B2",
+    "topics": [],
+    "pitfall": "actually — «на самом деле», а не «в настоящее время» (это currently).",
+    "status": "draft"
+  },
+  {
+    "id": "switch-off",
+    "en": "switch off",
+    "pos": "phrasalVerb",
+    "ipa": "/swɪtʃ ɔːf/",
+    "ru": [
+      {
+        "tr": "отключаться"
+      },
+      {
+        "tr": "выключать"
+      }
+    ],
+    "collocations": [
+      "switch off the light",
+      "switch off your phone",
+      "can't switch off"
+    ],
+    "examples": [
+      {
+        "en": "It's hard to switch off after a stressful day.",
+        "ru": "После напряжённого дня трудно отключиться."
+      }
+    ],
+    "family": [
+      {
+        "en": "switch",
+        "pos": "noun"
+      }
+    ],
+    "forms": [
+      "switches off",
+      "switched off",
+      "switching off"
+    ],
+    "register": "neutral",
+    "level": "B2",
+    "topics": [
+      "work"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "conversation",
+    "en": "conversation",
+    "pos": "noun",
+    "ipa": "/ˌkɑːnvərˈseɪʃn/",
+    "ru": [
+      {
+        "tr": "разговор"
+      },
+      {
+        "tr": "беседа"
+      }
+    ],
+    "collocations": [
+      "have a conversation",
+      "make conversation",
+      "phone conversation"
+    ],
+    "examples": [
+      {
+        "en": "We had a long conversation.",
+        "ru": "У нас был долгий разговор."
+      }
+    ],
+    "family": [
+      {
+        "en": "converse",
+        "pos": "verb"
+      },
+      {
+        "en": "conversational",
+        "pos": "adjective"
+      }
+    ],
+    "forms": [
+      "conversations"
+    ],
+    "register": "neutral",
+    "level": "B2",
+    "topics": [
+      "about-me"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "manager",
+    "en": "manager",
+    "pos": "noun",
+    "ipa": "/ˈmænɪdʒər/",
+    "ru": [
+      {
+        "tr": "менеджер"
+      },
+      {
+        "tr": "руководитель"
+      }
+    ],
+    "collocations": [
+      "project manager",
+      "sales manager",
+      "line manager"
+    ],
+    "examples": [
+      {
+        "en": "My manager is very supportive.",
+        "ru": "Мой руководитель очень поддерживает."
+      }
+    ],
+    "family": [
+      {
+        "en": "manage",
+        "pos": "verb"
+      },
+      {
+        "en": "management",
+        "pos": "noun"
+      }
+    ],
+    "forms": [
+      "managers"
+    ],
+    "register": "neutral",
+    "level": "B2",
+    "topics": [
+      "work"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "border",
+    "en": "border",
+    "pos": "noun",
+    "ipa": "/ˈbɔːrdər/",
+    "ru": [
+      {
+        "tr": "граница"
+      }
+    ],
+    "collocations": [
+      "cross the border",
+      "border control",
+      "a thin border"
+    ],
+    "examples": [
+      {
+        "en": "The border between work and home disappears.",
+        "ru": "Граница между работой и домом исчезает."
+      }
+    ],
+    "family": [
+      {
+        "en": "border",
+        "pos": "verb"
+      }
+    ],
+    "forms": [
+      "borders"
+    ],
+    "register": "neutral",
+    "level": "B2",
+    "topics": [
+      "travel"
+    ],
+    "status": "draft"
+  }
+]
