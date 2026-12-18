@@ -64,7 +64,9 @@
 
 <section id="s-rec">
   <h2>5. Запись голоса <span class="status na" id="st-rec">n/a</span></h2>
-  <button id="rec-btn" class="primary">Записать 5 секунд</button>
+  <div class="hint">Перед записью не запускайте распознавание речи — дождитесь его окончания. Нажмите оба варианта по очереди и проверьте воспроизведение.</div>
+  <button id="rec-a" class="primary">Вариант A (audio/mp4, timeslice 1 с)</button>
+  <button id="rec-b" class="primary">Вариант B (без mimeType)</button>
   <div class="out" id="out-rec"></div>
   <audio id="rec-audio" controls hidden></audio>
 </section>
@@ -367,70 +369,118 @@ function buildAsrUI() {
 }
 
 /* ---------- 5. rec ---------- */
-function pickMime() {
-  if (typeof MediaRecorder === 'undefined') return null;
-  var cands = ['audio/mp4', 'audio/webm'];
-  for (var i = 0; i < cands.length; i++) {
-    try { if (MediaRecorder.isTypeSupported(cands[i])) return cands[i]; } catch (e) {}
-  }
-  return '';
+var recStream = null;
+var recVariants = {};
+
+function releaseStream() {
+  if (recStream) { try { recStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} recStream = null; }
+}
+
+function trackState(t) {
+  var st = 'ready=' + t.readyState + ',muted=' + t.muted + ',enabled=' + t.enabled;
+  try {
+    var s = t.getSettings ? t.getSettings() : {};
+    st += ',sampleRate=' + (s.sampleRate === undefined ? '?' : s.sampleRate) + ',channels=' + (s.channelCount === undefined ? '?' : s.channelCount);
+  } catch (e) { st += ',settings=ошибка'; }
+  return st;
+}
+
+function updateRecResult() {
+  var parts = [], anyOk = false, any = false;
+  ['A', 'B'].forEach(function (k) {
+    var r = recVariants[k];
+    if (!r) return;
+    any = true;
+    if (r.ok) anyOk = true;
+    parts.push(k + ': ' + r.detail);
+  });
+  if (!any) { setResult('rec', 'n/a', 'не проверено'); return; }
+  setResult('rec', anyOk ? 'ok' : 'fail', parts.join('; '));
+}
+
+function recordVariant(key, withMime, btns) {
+  var out = $('out-rec');
+  releaseStream();
+  btns.forEach(function (b) { b.disabled = true; });
+  out.textContent = 'Вариант ' + key + ': запрашиваю микрофон…';
+  var finishFail = function (detail, msg) {
+    releaseStream();
+    btns.forEach(function (b) { b.disabled = false; });
+    out.textContent = msg;
+    recVariants[key] = { ok: false, detail: detail };
+    updateRecResult();
+  };
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+    recStream = stream;
+    var track = stream.getAudioTracks()[0];
+    if (!track) { finishFail('нет аудиотрека', 'Нет аудиотрека.'); return; }
+    var info = { events: [], muteEv: 0, unmuteEv: 0, endedEv: 0, err: '' };
+    var startState = trackState(track);
+    track.onmute = function () { info.muteEv++; };
+    track.onunmute = function () { info.unmuteEv++; };
+    track.onended = function () { info.endedEv++; };
+    var mr;
+    try {
+      mr = withMime ? new MediaRecorder(stream, { mimeType: 'audio/mp4' }) : new MediaRecorder(stream);
+    } catch (e) { finishFail('конструктор MediaRecorder: ' + e, 'Не удалось создать MediaRecorder: ' + e); return; }
+    var chunks = [];
+    mr.ondataavailable = function (ev) { var n = ev.data ? ev.data.size : -1; info.events.push(n); if (n > 0) chunks.push(ev.data); };
+    mr.onerror = function (ev) { info.err = (ev.error && (ev.error.name + ':' + ev.error.message)) || ev.type || 'error'; };
+    mr.onstop = function () {
+      var stopState = trackState(track);
+      var actual = mr.mimeType;
+      var blob = new Blob(chunks, { type: actual || 'audio/mp4' });
+      releaseStream();
+      btns.forEach(function (b) { b.disabled = false; });
+      var a = $('rec-audio');
+      a.src = URL.createObjectURL(blob);
+      a.hidden = false;
+      var detail = 'mimeType=' + actual +
+        '; dataavailable=' + info.events.length + ' [' + info.events.join(',') + ']' +
+        '; blob=' + blob.size + ' байт' +
+        '; старт{' + startState + '}; стоп{' + stopState + '}' +
+        '; onerror=' + (info.err || 'нет') +
+        '; mute=' + info.muteEv + ', unmute=' + info.unmuteEv + ', ended=' + info.endedEv;
+      var ok = blob.size > 0;
+      recVariants[key] = { ok: ok, detail: detail };
+      out.textContent = 'Вариант ' + key + ' готов: ' + (ok ? 'размер ' + blob.size + ' байт. Нажмите play и проверьте, что слышен голос.' : 'ПУСТО (0 байт).') + '\n' + detail;
+      if (ok) {
+        // ok только если аудио реально воспроизводится
+        a.onerror = function () { recVariants[key].ok = false; recVariants[key].detail += '; воспроизведение: ошибка'; updateRecResult(); };
+        a.onloadedmetadata = function () { recVariants[key].detail += '; duration=' + a.duration; updateRecResult(); };
+      }
+      updateRecResult();
+    };
+    try { if (withMime) mr.start(1000); else mr.start(); }
+    catch (e) { finishFail('start: ' + e, 'Не удалось начать запись: ' + e); return; }
+    var left = 5;
+    out.textContent = 'Вариант ' + key + ': идёт запись… ' + left + ' с';
+    var timer = setInterval(function () {
+      left--;
+      if (left > 0) { out.textContent = 'Вариант ' + key + ': идёт запись… ' + left + ' с'; return; }
+      clearInterval(timer);
+      try { if (mr.state !== 'inactive') mr.stop(); } catch (e) { finishFail('stop: ' + e, 'Ошибка остановки: ' + e); }
+    }, 1000);
+  }).catch(function (err) {
+    var name = err && err.name ? err.name : String(err);
+    var msg = (name === 'NotAllowedError' || name === 'SecurityError')
+      ? 'Доступ к микрофону запрещён. Разрешите в Настройки → Safari → Микрофон и перезагрузите страницу.'
+      : (name === 'NotFoundError' ? 'Микрофон не найден.' : 'Не удалось получить микрофон: ' + name);
+    finishFail('getUserMedia: ' + name, msg);
+  });
 }
 
 function initRec() {
-  var btn = $('rec-btn');
+  var bA = $('rec-a'), bB = $('rec-b');
   if (typeof MediaRecorder === 'undefined' || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    btn.disabled = true;
+    bA.disabled = true; bB.disabled = true;
     $('out-rec').textContent = 'Запись (MediaRecorder / getUserMedia) не поддерживается.';
     setResult('rec', 'fail', 'MediaRecorder или getUserMedia не поддерживается');
     return;
   }
-  btn.onclick = function () {
-    btn.disabled = true;
-    $('out-rec').textContent = 'Запрашиваю микрофон…';
-    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
-      var mime = pickMime();
-      var mr;
-      try { mr = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
-      catch (e) {
-        stream.getTracks().forEach(function (t) { t.stop(); });
-        btn.disabled = false;
-        $('out-rec').textContent = 'Не удалось начать запись: ' + e;
-        setResult('rec', 'fail', 'MediaRecorder ошибка: ' + e);
-        return;
-      }
-      var chunks = [];
-      mr.ondataavailable = function (ev) { if (ev.data && ev.data.size) chunks.push(ev.data); };
-      mr.onerror = function (ev) { $('out-rec').textContent = 'Ошибка записи: ' + (ev.error || ev); };
-      mr.onstop = function () {
-        stream.getTracks().forEach(function (t) { t.stop(); });
-        btn.disabled = false;
-        var type = mr.mimeType || mime || 'audio/mp4';
-        var blob = new Blob(chunks, { type: type });
-        var a = $('rec-audio');
-        a.src = URL.createObjectURL(blob);
-        a.hidden = false;
-        var d = 'mimeType=' + type + '; размер=' + blob.size + ' байт';
-        $('out-rec').textContent = 'Готово. ' + d + '\nНажмите play и проверьте, что слышен ваш голос.';
-        setResult('rec', blob.size > 0 ? 'ok' : 'fail', d);
-      };
-      mr.start();
-      var left = 5;
-      $('out-rec').textContent = 'Идёт запись… ' + left + ' с (mime: ' + (mime || 'по умолчанию') + ')';
-      var timer = setInterval(function () {
-        left--;
-        if (left > 0) { $('out-rec').textContent = 'Идёт запись… ' + left + ' с'; }
-        else { clearInterval(timer); if (mr.state !== 'inactive') mr.stop(); }
-      }, 1000);
-    }).catch(function (err) {
-      btn.disabled = false;
-      var name = err && err.name ? err.name : String(err);
-      var msg = (name === 'NotAllowedError' || name === 'SecurityError')
-        ? 'Доступ к микрофону запрещён. Разрешите в Настройки → Safari → Микрофон и перезагрузите страницу.'
-        : (name === 'NotFoundError' ? 'Микрофон не найден.' : 'Не удалось получить микрофон: ' + name);
-      $('out-rec').textContent = msg;
-      setResult('rec', 'fail', 'getUserMedia: ' + name);
-    });
-  };
+  var btns = [bA, bB];
+  bA.onclick = function () { recordVariant('A', true, btns); };
+  bB.onclick = function () { recordVariant('B', false, btns); };
 }
 
 /* ---------- 6. storage ---------- */
