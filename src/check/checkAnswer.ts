@@ -12,18 +12,6 @@ function sameWords(a: string[], b: string[]): boolean {
   return a.length === b.length && a.every((w, i) => w === b[i])
 }
 
-const sortedLetters = (w: string) => [...w].sort().join('')
-
-/**
- * One slip: OSA distance 1, or a swap of two letters that are not adjacent
- * ("desicion" for "decision": OSA 2, but the same letters, so a scramble not another word).
- */
-function isTypo(input: string, expected: string): boolean {
-  const d = osaDistance(input, expected)
-  if (d === 1) return true
-  return d === 2 && input.length === expected.length && sortedLetters(input) === sortedLetters(expected)
-}
-
 function compare(
   input: string[],
   variant: string[],
@@ -35,7 +23,7 @@ function compare(
     const diffIdx = input.flatMap((w, i) => (w === variant[i] ? [] : [i]))
     if (diffIdx.length === 1 && !spelling) {
       const i = diffIdx[0]
-      if (variant[i].length >= 5 && isTypo(input[i], variant[i])) return { outcome: 'typo' }
+      if (variant[i].length >= 5 && osaDistance(input[i], variant[i]) === 1) return { outcome: 'typo' }
     }
     return { outcome: 'wrong' }
   }

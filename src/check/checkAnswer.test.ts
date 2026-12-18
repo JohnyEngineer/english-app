@@ -44,8 +44,10 @@ describe('checkAnswer', () => {
     expect(checkAnswer('   ', ['I made a decision']).outcome).toBe('wrong')
   })
   it('detects typos', () => {
-    expect(checkAnswer('I made a desicion', ['I made a decision']).outcome).toBe('typo')
-    expect(checkAnswer('I made a desicion', ['I made a decision'], { spelling: true }).outcome).toBe('wrong')
+    expect(checkAnswer('I made a decisoin', ['I made a decision']).outcome).toBe('typo')
+    expect(checkAnswer('I made a decisoin', ['I made a decision'], { spelling: true }).outcome).toBe('wrong')
+    // typo means OSA distance exactly 1; "desicion" is distance 2
+    expect(checkAnswer('I made a desicion', ['I made a decision']).outcome).toBe('wrong')
     expect(checkAnswer('I am hapy', ['I am happy']).outcome).toBe('typo')
     expect(checkAnswer('a cot', ['a cat']).outcome).toBe('wrong')
   })
