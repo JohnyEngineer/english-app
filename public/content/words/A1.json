@@ -36,7 +36,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "have",
@@ -48,7 +48,7 @@
         "tr": "иметь"
       },
       {
-        "tr": "у меня есть"
+        "tr": "у (кого-то) есть"
       }
     ],
     "collocations": [],
@@ -70,7 +70,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "do",
@@ -102,7 +102,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "can",
@@ -134,7 +134,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "will",
@@ -143,7 +143,8 @@
     "ipa": "/wɪl/",
     "ru": [
       {
-        "tr": "будет (будущее время)"
+        "tr": "буду, будешь, будет…",
+        "sense": "вспомогательный глагол будущего времени"
       }
     ],
     "collocations": [],
@@ -162,7 +163,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "a",
@@ -171,10 +172,8 @@
     "ipa": "/ə/",
     "ru": [
       {
-        "tr": "какой-то"
-      },
-      {
-        "tr": "один (неопр. артикль)"
+        "tr": "неопределённый артикль",
+        "sense": "один из многих, какой-то"
       }
     ],
     "collocations": [],
@@ -191,7 +190,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "the",
@@ -200,7 +199,8 @@
     "ipa": "/ðə/",
     "ru": [
       {
-        "tr": "определённый артикль"
+        "tr": "определённый артикль",
+        "sense": "тот самый, известный"
       }
     ],
     "collocations": [],
@@ -215,7 +215,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "and",
@@ -242,7 +242,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "but",
@@ -269,7 +269,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "or",
@@ -293,7 +293,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "so",
@@ -320,7 +320,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "when",
@@ -335,8 +335,8 @@
     "collocations": [],
     "examples": [
       {
-        "en": "When he came, we ate.",
-        "ru": "Когда он пришёл, мы поели."
+        "en": "When he got home, we had dinner.",
+        "ru": "Когда он пришёл домой, мы поужинали."
       }
     ],
     "family": [],
@@ -344,7 +344,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "to",
@@ -374,7 +374,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "of",
@@ -401,7 +401,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "in",
@@ -425,7 +425,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "on",
@@ -449,7 +449,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "at",
@@ -479,7 +479,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "with",
@@ -503,7 +503,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "for",
@@ -530,7 +530,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "by",
@@ -560,7 +560,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "from",
@@ -587,7 +587,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "after",
@@ -611,7 +611,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "i",
@@ -640,7 +640,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "you",
@@ -672,7 +672,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "she",
@@ -700,7 +700,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "he",
@@ -728,7 +728,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "it",
@@ -764,7 +764,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "we",
@@ -793,7 +793,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "they",
@@ -816,12 +816,14 @@
     "forms": [
       "they're",
       "they'll",
-      "they've"
+      "they've",
+      "they'd",
+      "them"
     ],
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "me",
@@ -848,7 +850,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "her",
@@ -875,7 +877,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "my",
@@ -899,7 +901,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "your",
@@ -926,7 +928,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "his",
@@ -950,7 +952,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "this",
@@ -977,7 +979,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "that",
@@ -1009,7 +1011,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "any",
@@ -1018,10 +1020,11 @@
     "ipa": "/ˈɛni/",
     "ru": [
       {
-        "tr": "какой-нибудь"
+        "tr": "какой-нибудь; любой"
       },
       {
-        "tr": "никакой"
+        "tr": "никакой",
+        "sense": "в отрицании"
       }
     ],
     "collocations": [],
@@ -1036,7 +1039,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "no",
@@ -1045,17 +1048,18 @@
     "ipa": "/noʊ/",
     "ru": [
       {
-        "tr": "нет"
-      },
-      {
-        "tr": "никакой"
+        "tr": "нет; никакой"
       }
     ],
     "collocations": [],
     "examples": [
       {
+        "en": "I have no time today.",
+        "ru": "Сегодня у меня нет времени."
+      },
+      {
         "en": "No problem!",
-        "ru": "Не проблема!"
+        "ru": "Без проблем!"
       }
     ],
     "family": [],
@@ -1063,7 +1067,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "not",
@@ -1087,7 +1091,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "yes",
@@ -1111,7 +1115,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "how",
@@ -1135,7 +1139,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "where",
@@ -1162,7 +1166,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "what",
@@ -1189,7 +1193,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "who",
@@ -1213,7 +1217,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "here",
@@ -1240,7 +1244,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "today",
@@ -1264,7 +1268,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "never",
@@ -1280,7 +1284,7 @@
     "examples": [
       {
         "en": "I never drink coffee at night.",
-        "ru": "Я никогда не пью кофе ночью."
+        "ru": "Я никогда не пью кофе на ночь."
       }
     ],
     "family": [],
@@ -1288,7 +1292,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "back",
@@ -1315,7 +1319,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "down",
@@ -1339,7 +1343,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "early",
@@ -1363,7 +1367,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "much",
@@ -1390,7 +1394,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "very",
@@ -1414,7 +1418,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "too",
@@ -1441,7 +1445,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "hi",
@@ -1465,7 +1469,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oh",
@@ -1495,7 +1499,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "please",
@@ -1519,7 +1523,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "thank",
@@ -1547,7 +1551,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "sorry",
@@ -1556,10 +1560,11 @@
     "ipa": "/ˈsɑːri/",
     "ru": [
       {
-        "tr": "виноватый"
+        "tr": "извини(те)"
       },
       {
-        "tr": "извините"
+        "tr": "жаль",
+        "sense": "I'm sorry to hear that — мне жаль это слышать"
       }
     ],
     "collocations": [],
@@ -1574,7 +1579,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "great",
@@ -1601,7 +1606,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "fine",
@@ -1628,7 +1633,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "sure",
@@ -1655,7 +1660,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ready",
@@ -1679,7 +1684,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "large",
@@ -1703,7 +1708,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "small",
@@ -1727,7 +1732,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "last",
@@ -1754,7 +1759,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "next",
@@ -1781,7 +1786,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "two",
@@ -1805,7 +1810,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "eight",
@@ -1829,7 +1834,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "go",
@@ -1861,7 +1866,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "come",
@@ -1892,7 +1897,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "wait",
@@ -1920,7 +1925,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "pay",
@@ -1948,7 +1953,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "buy",
@@ -1976,7 +1981,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "say",
@@ -2007,7 +2012,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "tell",
@@ -2038,7 +2043,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ask",
@@ -2069,7 +2074,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "look",
@@ -2100,7 +2105,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "hear",
@@ -2128,7 +2133,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "find",
@@ -2156,7 +2161,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "sit",
@@ -2187,7 +2192,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "get",
@@ -2218,7 +2223,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "take",
@@ -2250,7 +2255,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "feel",
@@ -2278,7 +2283,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "start",
@@ -2309,7 +2314,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "turn",
@@ -2337,7 +2342,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cook",
@@ -2367,7 +2372,7 @@
     "topics": [
       "food"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "coffee",
@@ -2395,7 +2400,7 @@
     "topics": [
       "cafe"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "milk",
@@ -2421,7 +2426,7 @@
     "topics": [
       "cafe"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "water",
@@ -2447,7 +2452,7 @@
     "topics": [
       "cafe"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cake",
@@ -2478,7 +2483,7 @@
     "topics": [
       "cafe"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "apple",
@@ -2506,7 +2511,7 @@
     "topics": [
       "food"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "chocolate",
@@ -2532,7 +2537,7 @@
     "topics": [
       "cafe"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "glass",
@@ -2563,7 +2568,7 @@
     "topics": [
       "cafe"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "piece",
@@ -2594,7 +2599,7 @@
     "topics": [
       "cafe"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "friend",
@@ -2625,7 +2630,7 @@
     "topics": [
       "family"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "house",
@@ -2653,7 +2658,7 @@
     "topics": [
       "home"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "evening",
@@ -2679,7 +2684,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "dinner",
@@ -2710,7 +2715,7 @@
     "topics": [
       "food"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "woman",
@@ -2736,7 +2741,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "time",
@@ -2765,7 +2770,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "hour",
@@ -2791,7 +2796,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "station",
@@ -2822,7 +2827,7 @@
     "topics": [
       "transport"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "train",
@@ -2850,7 +2855,7 @@
     "topics": [
       "transport"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ticket",
@@ -2878,7 +2883,7 @@
     "topics": [
       "transport"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "town",
@@ -2909,7 +2914,7 @@
     "topics": [
       "transport"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "window",
@@ -2937,7 +2942,7 @@
     "topics": [
       "home"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "seat",
@@ -2968,7 +2973,7 @@
     "topics": [
       "transport"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "story",
@@ -2999,7 +3004,7 @@
     "topics": [
       "life-stories"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "lot",
@@ -3025,7 +3030,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "dollar",
@@ -3053,7 +3058,7 @@
     "topics": [
       "money"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "end",
@@ -3068,8 +3073,8 @@
     "collocations": [],
     "examples": [
       {
-        "en": "Pay at the end.",
-        "ru": "Заплатите в конце."
+        "en": "Turn left at the end of the street.",
+        "ru": "В конце улицы поверни налево."
       }
     ],
     "family": [],
@@ -3079,7 +3084,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "problem",
@@ -3105,7 +3110,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "day",
@@ -3120,8 +3125,8 @@
     "collocations": [],
     "examples": [
       {
-        "en": "It was a long day.",
-        "ru": "Это был длинный день."
+        "en": "Have a nice day!",
+        "ru": "Хорошего дня!"
       }
     ],
     "family": [],
@@ -3131,7 +3136,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "summer",
@@ -3159,7 +3164,7 @@
     "topics": [
       "weather"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "anything",
@@ -3186,7 +3191,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "about",
@@ -3216,7 +3221,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "think",
@@ -3247,7 +3252,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "people",
@@ -3273,7 +3278,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "work",
@@ -3303,7 +3308,7 @@
     "topics": [
       "work"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "home",
@@ -3334,7 +3339,7 @@
     "topics": [
       "home"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "many",
@@ -3358,7 +3363,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "more",
@@ -3385,7 +3390,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "some",
@@ -3412,7 +3417,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "if",
@@ -3439,7 +3444,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "want",
@@ -3467,7 +3472,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "need",
@@ -3498,7 +3503,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "morning",
@@ -3524,7 +3529,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "every",
@@ -3548,7 +3553,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "three",
@@ -3574,7 +3579,7 @@
     "topics": [
       "animals"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "way",
@@ -3603,7 +3608,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "long",
@@ -3633,7 +3638,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "good",
@@ -3660,7 +3665,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "office",
@@ -3675,8 +3680,8 @@
     "collocations": [],
     "examples": [
       {
-        "en": "My office is in the center.",
-        "ru": "Мой офис в центре."
+        "en": "My office is downtown.",
+        "ru": "Мой офис в центре города."
       }
     ],
     "family": [],
@@ -3688,7 +3693,7 @@
     "topics": [
       "work"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "listen",
@@ -3716,7 +3721,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "use",
@@ -3744,7 +3749,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "order",
@@ -3774,7 +3779,7 @@
     "topics": [
       "cafe"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "wrong",
@@ -3801,7 +3806,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "new",
@@ -3828,7 +3833,7 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "their",
@@ -3849,12 +3854,12 @@
     ],
     "family": [],
     "forms": [
-      "them"
+      "theirs"
     ],
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "between",
@@ -3878,6 +3883,30 @@
     "register": "neutral",
     "level": "A1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
+  },
+  {
+    "id": "something",
+    "en": "something",
+    "pos": "pronoun",
+    "ipa": "/ˈsʌmθɪŋ/",
+    "ru": [
+      {
+        "tr": "что-то; кое-что"
+      }
+    ],
+    "collocations": [],
+    "examples": [
+      {
+        "en": "I want to tell you something.",
+        "ru": "Я хочу тебе кое-что сказать."
+      }
+    ],
+    "family": [],
+    "forms": [],
+    "register": "neutral",
+    "level": "A1",
+    "topics": [],
+    "status": "reviewed"
   }
 ]

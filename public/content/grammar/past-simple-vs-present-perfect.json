@@ -49,7 +49,7 @@
   "pitfalls": [
     "С yesterday, last week, ago, in 2019 — только Past Simple.",
     "Since + момент начала (since 2019), for + срок (for five years).",
-    "Было-закончено в русском не всегда прошедшее: «Я здесь уже год» — это Present Perfect."
+    "Русское настоящее время не всегда = Present Simple: «Я здесь уже год» — «I've been here for a year»."
   ],
   "related": [
     "past-perfect"
@@ -62,7 +62,7 @@
       "skill": "grammar",
       "ruleKey": "past-simple-vs-present-perfect",
       "prompt": "Вставь глагол в нужной форме.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "gapFill",
       "sentence": "I ___ (see) that film last week.",
       "accepted": [
@@ -76,7 +76,7 @@
       "skill": "grammar",
       "ruleKey": "past-simple-vs-present-perfect",
       "prompt": "Выбери правильный вариант.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "choice",
       "question": "She ___ in Paris since 2019.",
       "options": [
@@ -93,7 +93,7 @@
       "skill": "grammar",
       "ruleKey": "past-simple-vs-present-perfect",
       "prompt": "Собери вопрос из слов.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "reorder",
       "tokens": [
         "Have",
@@ -113,13 +113,15 @@
       "skill": "grammar",
       "ruleKey": "past-simple-vs-present-perfect",
       "prompt": "Найди слово с ошибкой.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "findError",
-      "sentence": "I have seen him yesterday at the shop.",
-      "errorTokenIndex": 2,
+      "sentence": "He has lived here since five years.",
+      "errorTokenIndex": 4,
       "accepted": [
-        "I saw him yesterday at the shop.",
-        "I saw him yesterday in the shop."
+        "He has lived here for five years.",
+        "He's lived here for five years.",
+        "He has been living here for five years.",
+        "He's been living here for five years."
       ]
     },
     {
@@ -128,7 +130,7 @@
       "skill": "grammar",
       "ruleKey": "past-simple-vs-present-perfect",
       "prompt": "Переведи на английский.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "translate",
       "ru": "Я уже закончил работу.",
       "accepted": [
@@ -141,7 +143,11 @@
         "I have finished the work already.",
         "I've finished the work already.",
         "I have finished my work already.",
-        "I've finished my work already."
+        "I've finished my work already.",
+        "I have already finished work.",
+        "I've already finished work.",
+        "I'm already done with work.",
+        "I'm already done with my work."
       ]
     },
     {
@@ -150,7 +156,7 @@
       "skill": "grammar",
       "ruleKey": "past-simple-vs-present-perfect",
       "prompt": "Перепиши предложение.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "transform",
       "source": "He started working here in 2020 and still works here.",
       "instruction": "Перепиши с since в Present Perfect.",
@@ -167,12 +173,11 @@
       "skill": "grammar",
       "ruleKey": "past-simple-vs-present-perfect",
       "prompt": "Послушай и напиши.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "dictation",
       "en": "Have you finished yet?",
       "accepted": [
-        "Have you finished yet?",
-        "Have you finished it yet?"
+        "Have you finished yet?"
       ]
     },
     {
@@ -181,14 +186,16 @@
       "skill": "grammar",
       "ruleKey": "past-simple-vs-present-perfect",
       "prompt": "Скажи вслух по-английски.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "speakPhrase",
       "ru": "Я никогда не был в Японии.",
       "accepted": [
         "I have never been to Japan.",
         "I've never been to Japan.",
         "I have never been in Japan.",
-        "I've never been in Japan."
+        "I've never been in Japan.",
+        "I have never visited Japan.",
+        "I've never visited Japan."
       ]
     },
     {
@@ -197,7 +204,7 @@
       "skill": "grammar",
       "ruleKey": "past-simple-vs-present-perfect",
       "prompt": "Послушай и повтори вслух.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "shadow",
       "en": "I've lived here for five years.",
       "accepted": [
@@ -211,12 +218,12 @@
       "skill": "grammar",
       "ruleKey": "past-simple-vs-present-perfect",
       "prompt": "Расставь предложения по порядку.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "paragraphOrder",
       "sentences": [
-        "Since then, I have made many friends.",
+        "Since then, I've made a lot of friends at work.",
         "Last year I moved to Chicago.",
-        "I found a job in the first week."
+        "I found a job in my first week there."
       ],
       "correctOrder": [
         1,
@@ -225,5 +232,5 @@
       ]
     }
   ],
-  "status": "draft"
+  "status": "reviewed"
 }

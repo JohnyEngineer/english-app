@@ -63,12 +63,12 @@
     },
     {
       "en": "For here. I'm going to wait for my friend.",
-      "ru": "Здесь. Я буду ждать подругу.",
+      "ru": "Здесь. Я подожду подругу.",
       "para": 4,
       "speaker": "Maria"
     },
     {
-      "en": "No problem. Your friend can order when she comes.",
+      "en": "No problem. Your friend can order when she gets here.",
       "ru": "Без проблем. Ваша подруга сможет заказать, когда придёт.",
       "para": 5,
       "speaker": "Waiter"
@@ -229,7 +229,7 @@
       "skill": "reading",
       "ruleKey": "cafe-order",
       "prompt": "Ответь на вопрос по тексту.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "choice",
       "question": "What does Maria order first?",
       "options": [
@@ -246,13 +246,13 @@
       "skill": "reading",
       "ruleKey": "cafe-order",
       "prompt": "Ответь на вопрос по тексту.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "choice",
-      "question": "Why does Maria not get apple cake?",
+      "question": "Why doesn't Maria get apple cake?",
       "options": [
         "The café doesn't have it today",
         "It is too expensive",
-        "She does not like it",
+        "She doesn't like it",
         "The waiter forgot it"
       ],
       "answerIndex": 0
@@ -263,7 +263,7 @@
       "skill": "reading",
       "ruleKey": "cafe-order",
       "prompt": "Ответь на вопрос по тексту.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "gapFill",
       "sentence": "Maria is going to wait for her ___.",
       "accepted": [
@@ -278,7 +278,7 @@
       "skill": "reading",
       "ruleKey": "cafe-order",
       "prompt": "Ответь на вопрос по тексту.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "choice",
       "question": "How much does the order cost?",
       "options": [
@@ -299,7 +299,7 @@
       "friend",
       "eight dollars"
     ],
-    "model": "Maria came to a café and ordered a large coffee with milk. The café didn't have apple cake, so she took chocolate cake and a glass of water. She decided to sit in the café and wait for her friend Kate. The waiter said she could pay at the end. It was eight dollars."
+    "model": "Maria came to a café and ordered a large coffee with milk. The café didn't have apple cake, so she got the chocolate cake and a glass of water. She decided to stay in the café and wait for her friend Kate. The order was eight dollars, and the waiter said she could pay at the end."
   },
-  "status": "draft"
+  "status": "reviewed"
 }

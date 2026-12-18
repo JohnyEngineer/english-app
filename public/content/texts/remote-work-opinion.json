@@ -10,7 +10,7 @@
   "sentences": [
     {
       "en": "Many people think that working from home is the perfect solution, but I'm not so sure.",
-      "ru": "Многие считают, что работа из дома — идеальное решение, но я не так уверен.",
+      "ru": "Многие считают, что работа из дома — идеальное решение, но я в этом не уверен.",
       "para": 0
     },
     {
@@ -24,13 +24,13 @@
       "para": 1
     },
     {
-      "en": "Without a clear border between work and rest, it is hard to switch off in the evening.",
+      "en": "Without a clear boundary between work and rest, it is hard to switch off in the evening.",
       "ru": "Без чёткой границы между работой и отдыхом вечером трудно отключиться.",
       "para": 1
     },
     {
-      "en": "Moreover, I miss the small conversations with colleagues, which often lead to new ideas.",
-      "ru": "Кроме того, мне не хватает коротких разговоров с коллегами, которые часто рождают новые идеи.",
+      "en": "Moreover, I miss the casual conversations with colleagues, which often lead to new ideas.",
+      "ru": "Кроме того, мне не хватает непринуждённых разговоров с коллегами, из которых часто рождаются новые идеи.",
       "para": 1
     },
     {
@@ -72,8 +72,12 @@
       "wordId": "used-to"
     },
     {
-      "surface": "border",
-      "wordId": "border"
+      "surface": "boundary",
+      "wordId": "boundary"
+    },
+    {
+      "surface": "casual",
+      "wordId": "casual"
     },
     {
       "surface": "rest",
@@ -157,7 +161,7 @@
       {
         "en": "claim that …",
         "ru": "утверждать, что …",
-        "note": "Нейтральное слово для чужого утверждения, в правоте которого говорящий не уверен."
+        "note": "Так передают чужое утверждение, когда говорящий не уверен, что это правда: «Some managers claim that…»."
       },
       {
         "en": "In my opinion, …",
@@ -192,7 +196,7 @@
       "skill": "reading",
       "ruleKey": "remote-work-opinion",
       "prompt": "Ответь на вопрос по тексту.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "choice",
       "question": "What is the writer's attitude to working from home?",
       "options": [
@@ -209,7 +213,7 @@
       "skill": "reading",
       "ruleKey": "remote-work-opinion",
       "prompt": "Ответь на вопрос по тексту.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "choice",
       "question": "What does the writer miss when working from home?",
       "options": [
@@ -226,7 +230,7 @@
       "skill": "reading",
       "ruleKey": "remote-work-opinion",
       "prompt": "Ответь на вопрос по тексту.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "gapFill",
       "sentence": "The writer suggests ___ days at the office and three days at home.",
       "accepted": [
@@ -240,7 +244,7 @@
       "skill": "reading",
       "ruleKey": "remote-work-opinion",
       "prompt": "Ответь на вопрос по тексту.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "choice",
       "question": "What should companies do to keep their best workers?",
       "options": [
@@ -256,12 +260,12 @@
     "keywords": [
       "perfect solution",
       "commute",
-      "border",
+      "boundary",
       "colleagues",
       "balance",
       "two days at the office"
     ],
-    "model": "The writer is not sure that working from home is perfect. It saves time because there is no commute, but the days become longer and it is hard to switch off. The writer also misses conversations with colleagues. The suggestion is a balance of two office days and three days at home, and companies should listen to their workers."
+    "model": "The writer is not sure that working from home is perfect. It saves time because there is no commute, but the days become longer and it is hard to switch off. The writer also misses casual conversations with colleagues. The suggestion is a balance: two days at the office and three days at home. Companies should listen to what their workers need."
   },
-  "status": "draft"
+  "status": "reviewed"
 }

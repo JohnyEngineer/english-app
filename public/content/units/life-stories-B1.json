@@ -48,7 +48,7 @@
       "skill": "grammar",
       "ruleKey": "past-perfect",
       "prompt": "Перепиши предложение.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "transform",
       "source": "I got to the station. The train left.",
       "instruction": "Объедини в одно предложение с by the time (Past Perfect).",
@@ -56,7 +56,11 @@
         "By the time I got to the station, the train had left.",
         "By the time I got to the station, the train had already left.",
         "The train had left by the time I got to the station.",
-        "The train had already left by the time I got to the station."
+        "The train had already left by the time I got to the station.",
+        "By the time I got to the station, the train had gone.",
+        "By the time I got to the station, the train had already gone.",
+        "The train had gone by the time I got to the station.",
+        "The train had already gone by the time I got to the station."
       ]
     },
     {
@@ -65,7 +69,7 @@
       "skill": "vocabProduction",
       "ruleKey": "it-turned-out-that",
       "prompt": "Переведи на английский.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "translate",
       "ru": "Оказалось, что я забыл кошелёк.",
       "accepted": [
@@ -74,7 +78,11 @@
         "It turned out I had forgotten my wallet.",
         "It turned out I'd forgotten my wallet.",
         "It turned out that I had left my wallet at home.",
-        "It turned out that I forgot my wallet."
+        "It turned out that I forgot my wallet.",
+        "It turned out I forgot my wallet.",
+        "It turned out that I'd left my wallet at home.",
+        "It turned out I had left my wallet at home.",
+        "It turned out I'd left my wallet at home."
       ]
     },
     {
@@ -83,7 +91,7 @@
       "skill": "vocabProduction",
       "ruleKey": "i-was-about-to",
       "prompt": "Переведи на английский.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "translate",
       "ru": "Я уже собирался уходить, когда зазвонил телефон.",
       "accepted": [
@@ -92,7 +100,9 @@
         "I was just about to leave when the phone rang.",
         "I was just about to leave when my phone rang.",
         "I was about to go when the phone rang.",
-        "I was about to go when my phone rang."
+        "I was about to go when my phone rang.",
+        "I was just about to go when the phone rang.",
+        "I was just about to go when my phone rang."
       ]
     },
     {
@@ -101,12 +111,13 @@
       "skill": "grammar",
       "ruleKey": "past-simple-vs-present-perfect",
       "prompt": "Найди слово с ошибкой.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "findError",
       "sentence": "Last year I have visited my cousin in Boston.",
       "errorTokenIndex": 3,
       "accepted": [
-        "Last year I visited my cousin in Boston."
+        "Last year I visited my cousin in Boston.",
+        "I visited my cousin in Boston last year."
       ]
     },
     {
@@ -115,17 +126,17 @@
       "skill": "grammar",
       "ruleKey": "past-perfect",
       "prompt": "Расставь предложения по порядку.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "paragraphOrder",
       "sentences": [
+        "The last bus had already left.",
         "Anyway, I finally got home at midnight.",
-        "I missed the last bus.",
-        "I had stayed at work too late."
+        "On Friday I got to the bus stop at eleven."
       ],
       "correctOrder": [
         2,
-        1,
-        0
+        0,
+        1
       ]
     }
   ],
@@ -137,7 +148,7 @@
         "skill": "vocabProduction",
         "ruleKey": "guess-what",
         "prompt": "Скажи вслух по-английски.",
-        "status": "draft",
+        "status": "reviewed",
         "type": "speakPhrase",
         "ru": "Знаешь что? Мне предложили новую работу!",
         "accepted": [
@@ -146,7 +157,9 @@
           "Guess what? I got a job offer!",
           "Guess what? They offered me a new job!",
           "Guess what? I got offered a job!",
-          "Guess what? Someone offered me a new job!"
+          "Guess what? Someone offered me a new job!",
+          "Guess what? I've been offered a new job!",
+          "Guess what? I got a new job offer!"
         ]
       },
       {
@@ -155,7 +168,7 @@
         "skill": "vocabProduction",
         "ruleKey": "it-turned-out-that",
         "prompt": "Скажи вслух по-английски.",
-        "status": "draft",
+        "status": "reviewed",
         "type": "speakPhrase",
         "ru": "Оказалось, что он мой сосед.",
         "accepted": [
@@ -163,7 +176,8 @@
           "It turned out he was my neighbor.",
           "It turned out that he is my neighbor.",
           "It turned out that he was my neighbour.",
-          "It turned out he was my neighbour."
+          "It turned out he was my neighbour.",
+          "It turned out he is my neighbor."
         ]
       },
       {
@@ -172,7 +186,7 @@
         "skill": "vocabProduction",
         "ruleKey": "i-was-about-to",
         "prompt": "Скажи вслух по-английски.",
-        "status": "draft",
+        "status": "reviewed",
         "type": "speakPhrase",
         "ru": "Я как раз собирался тебе позвонить.",
         "accepted": [
@@ -180,7 +194,8 @@
           "I was just about to call you.",
           "I was about to phone you.",
           "I was just about to phone you.",
-          "I was about to ring you."
+          "I was about to ring you.",
+          "I was just going to call you."
         ]
       },
       {
@@ -189,7 +204,7 @@
         "skill": "vocabProduction",
         "ruleKey": "the-funny-thing-is",
         "prompt": "Скажи вслух по-английски.",
-        "status": "draft",
+        "status": "reviewed",
         "type": "speakPhrase",
         "ru": "Самое смешное, что я его не узнал.",
         "accepted": [
@@ -197,7 +212,8 @@
           "The funny thing is I didn't recognize him.",
           "The funny thing is, I didn't recognise him.",
           "The funny thing is I didn't recognise him.",
-          "The funny thing is, I did not recognize him."
+          "The funny thing is, I did not recognize him.",
+          "The funny thing is that I didn't recognize him."
         ]
       },
       {
@@ -206,7 +222,7 @@
         "skill": "vocabProduction",
         "ruleKey": "anyway",
         "prompt": "Скажи вслух по-английски.",
-        "status": "draft",
+        "status": "reviewed",
         "type": "speakPhrase",
         "ru": "В общем, мы много смеялись.",
         "accepted": [
@@ -219,7 +235,7 @@
     ],
     "fourThreeTwo": {
       "question": "Tell a story about a time when something went wrong during a trip.",
-      "model": "Last year I went to Prague with my friend. We had booked a hotel in the center, but when we arrived, it turned out that the hotel had no record of our reservation. I was about to get angry when my friend found another room on her phone. It was smaller and more expensive, but it had a view of the old town. Anyway, the rest of the trip was great. The funny thing is, we still talk about that night more than about the museums.",
+      "model": "Last year I went to Prague with my friend. We had booked a hotel in the city center, but when we arrived, it turned out that the hotel had no record of our reservation. I was about to get angry when my friend started searching on her phone. All of a sudden, she found a room just two streets away. It was smaller and more expensive, but it had a view of the Old Town. Anyway, the rest of the trip was great. The funny thing is, we still talk about that night more than about the museums.",
       "usefulPhrases": [
         "It turned out that …",
         "I was about to …",
@@ -232,52 +248,94 @@
   "discussion": [
     {
       "q": "Tell me about a funny thing that happened to you recently.",
-      "model": "Last week I got on the wrong bus and ended up on the other side of the city. Anyway, I found a nice café there, so it was not a bad day.",
+      "model": "Last week I got on the wrong bus and ended up on the other side of the city. Anyway, I found a nice café there, so it wasn't a bad day after all.",
       "highlights": [
-        "Anyway, …",
-        "ended up …"
+        "got on the wrong bus",
+        "ended up",
+        "after all"
       ]
     },
     {
-      "q": "Have you ever been lost in a new place? What happened?",
-      "model": "Yes, in Istanbul. I had no signal on my phone, so I asked a shop owner. It turned out that I was only two streets away from my hotel.",
+      "q": "Have you ever gotten lost in a new place? What happened?",
+      "model": "Yes, in Istanbul. I had no signal on my phone, so I asked a shop owner for directions. It turned out that I was only two blocks from my hotel.",
       "highlights": [
-        "It turned out that …",
-        "I had no signal"
+        "I had no signal",
+        "asked a shop owner for directions",
+        "It turned out that"
       ]
     },
     {
       "q": "Who tells the best stories in your family?",
-      "model": "My grandfather. He always adds small details, and the funny thing is, every time the story is a little different.",
+      "model": "My grandfather. He always adds little details, and the funny thing is, the story is a bit different every time.",
       "highlights": [
-        "The funny thing is, …",
-        "adds small details"
+        "adds little details",
+        "the funny thing is",
+        "every time"
       ]
     },
     {
-      "q": "What was the best surprise you have ever had?",
-      "model": "My friends organized a birthday party for me. I was about to go home when I opened the door and everybody was there.",
+      "q": "What's the best surprise you've ever had?",
+      "model": "My friends threw me a surprise birthday party. I came home from work, and I was about to turn on the light when everybody shouted, \"Surprise!\"",
       "highlights": [
-        "I was about to …",
-        "organized a party"
+        "threw me a surprise birthday party",
+        "I was about to",
+        "everybody shouted"
       ]
     },
     {
-      "q": "Do you prefer to tell stories or to listen to them? Why?",
-      "model": "I prefer to listen. I like to hear how other people see things. But with close friends, I can talk for hours.",
+      "q": "Do you prefer telling stories or listening to them? Why?",
+      "model": "I prefer listening. I like to hear how other people see things. But with close friends, I can talk for hours.",
       "highlights": [
-        "I prefer to …",
-        "for hours"
+        "I prefer listening",
+        "how other people see things",
+        "talk for hours"
       ]
     },
     {
-      "q": "Tell me about a day you will never forget.",
-      "model": "The day I moved to a new city. Before I knew it, I had no place to stay for one night. A stranger helped me, and we are still friends.",
+      "q": "Tell me about a day you'll never forget.",
+      "model": "The day I moved to a new city. The landlord had given me the wrong keys, so I couldn't get into my apartment. A neighbor let me stay at her place, and we're still friends.",
       "highlights": [
-        "Before I knew it, …",
-        "will never forget"
+        "had given me the wrong keys",
+        "I couldn't get into",
+        "we're still friends"
+      ]
+    },
+    {
+      "q": "What did you use to do as a child that you don't do anymore?",
+      "model": "I used to climb trees every summer at my grandparents' house. Now I'm too busy, but when I see a big tree, I still want to climb it.",
+      "highlights": [
+        "I used to",
+        "Now I'm too busy",
+        "I still want to"
+      ]
+    },
+    {
+      "q": "Have you ever met someone famous? What happened?",
+      "model": "Once I saw a famous singer at the airport. I wanted to say hello, but I was too shy. By the time I decided to go up to him, he had already left.",
+      "highlights": [
+        "I was too shy",
+        "By the time",
+        "he had already left"
+      ]
+    },
+    {
+      "q": "Tell me about a big decision you've made.",
+      "model": "Three years ago I decided to change jobs. It was scary, but I made the decision quickly because I wasn't happy. Looking back, it was the right choice.",
+      "highlights": [
+        "made the decision",
+        "Looking back",
+        "the right choice"
+      ]
+    },
+    {
+      "q": "What story does your family always tell about you?",
+      "model": "When I was four, I got lost in a big store. My parents were about to call the police when they found me asleep under a pile of coats. They still laugh about it.",
+      "highlights": [
+        "got lost",
+        "were about to call the police",
+        "They still laugh about it"
       ]
     }
   ],
-  "status": "draft"
+  "status": "reviewed"
 }

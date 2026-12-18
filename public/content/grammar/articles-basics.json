@@ -3,7 +3,7 @@
   "title": "Артикли a / an / the: основы",
   "level": "A2",
   "order": 12,
-  "explanation": "В русском языке артиклей нет, поэтому их легко пропустить. Правило в двух строках.\n\na / an — «один из многих», предмет назван впервые или неважно, какой именно. An — перед гласным звуком: an apple, an hour.\nthe — «тот самый», собеседник понимает, о каком предмете речь: он уже назван, он единственный (the sun) или ясен из ситуации (Close the window).\n\nБез артикля — множественное число и неисчисляемые слова в общем смысле: I like coffee. I like dogs. Перед профессией и названием должности нужен a: She is a teacher.",
+  "explanation": "В русском языке артиклей нет, поэтому их легко пропустить. Главное — коротко.\n\na / an — «один из многих», предмет назван впервые или неважно, какой именно. An — перед гласным звуком: an apple, an hour.\nthe — «тот самый», собеседник понимает, о каком предмете речь: он уже назван, он единственный (the sun) или ясен из ситуации (Close the window).\n\nБез артикля — множественное число и неисчисляемые слова в общем смысле: I like coffee. I like dogs. Перед профессией и названием должности нужен a: She is a teacher.",
   "table": {
     "head": [
       "Артикль",
@@ -34,8 +34,8 @@
       "ru": "Вчера я посмотрел интересный фильм."
     },
     {
-      "en": "The sun is very hot today.",
-      "ru": "Сегодня очень жаркое солнце."
+      "en": "The sun is very bright today.",
+      "ru": "Сегодня очень яркое солнце."
     },
     {
       "en": "She is a teacher.",
@@ -43,7 +43,7 @@
     },
     {
       "en": "I have a dog. The dog is very small.",
-      "ru": "У меня есть собака. Собака очень маленькая."
+      "ru": "У меня есть собака. Она очень маленькая."
     }
   ],
   "pitfalls": [
@@ -60,7 +60,7 @@
       "skill": "grammar",
       "ruleKey": "articles-basics",
       "prompt": "Вставь артикль a или an.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "gapFill",
       "sentence": "I saw ___ interesting film yesterday.",
       "accepted": [
@@ -73,14 +73,14 @@
       "skill": "grammar",
       "ruleKey": "articles-basics",
       "prompt": "Выбери правильный вариант.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "choice",
-      "question": "___ sun is very hot today.",
+      "question": "___ sun is very bright today.",
       "options": [
         "A",
         "The",
         "An",
-        "(no article)"
+        "(без артикля)"
       ],
       "answerIndex": 1
     },
@@ -90,7 +90,7 @@
       "skill": "grammar",
       "ruleKey": "articles-basics",
       "prompt": "Собери предложение из слов.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "reorder",
       "tokens": [
         "I",
@@ -110,7 +110,7 @@
       "skill": "grammar",
       "ruleKey": "articles-basics",
       "prompt": "Найди слово с ошибкой.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "findError",
       "sentence": "She is teacher at my school.",
       "errorTokenIndex": 2,
@@ -124,14 +124,15 @@
       "skill": "grammar",
       "ruleKey": "articles-basics",
       "prompt": "Переведи на английский.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "translate",
       "ru": "Я живу в маленьком городе.",
       "accepted": [
         "I live in a small town.",
         "I live in a small city.",
         "I am living in a small town.",
-        "I'm living in a small town."
+        "I'm living in a small town.",
+        "I live in a little town."
       ]
     },
     {
@@ -140,12 +141,13 @@
       "skill": "grammar",
       "ruleKey": "articles-basics",
       "prompt": "Исправь предложение.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "transform",
       "source": "He bought car and drove home.",
       "instruction": "Добавь пропущенный артикль.",
       "accepted": [
-        "He bought a car and drove home."
+        "He bought a car and drove home.",
+        "He bought the car and drove home."
       ]
     },
     {
@@ -154,7 +156,7 @@
       "skill": "grammar",
       "ruleKey": "articles-basics",
       "prompt": "Послушай и напиши.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "dictation",
       "en": "Can I have a coffee, please?",
       "accepted": [
@@ -168,7 +170,7 @@
       "skill": "grammar",
       "ruleKey": "articles-basics",
       "prompt": "Скажи вслух по-английски.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "speakPhrase",
       "ru": "Закрой, пожалуйста, окно.",
       "accepted": [
@@ -178,7 +180,9 @@
         "Can you close the window, please?",
         "Would you close the window, please?",
         "Could you please close the window?",
-        "Can you please close the window?"
+        "Can you please close the window?",
+        "Would you please close the window?",
+        "Close the window."
       ]
     },
     {
@@ -187,7 +191,7 @@
       "skill": "grammar",
       "ruleKey": "articles-basics",
       "prompt": "Послушай и повтори вслух.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "shadow",
       "en": "It's a small café on the corner.",
       "accepted": [
@@ -203,12 +207,12 @@
       "skill": "grammar",
       "ruleKey": "articles-basics",
       "prompt": "Расставь предложения по порядку.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "paragraphOrder",
       "sentences": [
         "The dog is very small.",
         "I have a dog.",
-        "It likes to sleep on the sofa."
+        "But it barks very loudly."
       ],
       "correctOrder": [
         1,
@@ -217,5 +221,5 @@
       ]
     }
   ],
-  "status": "draft"
+  "status": "reviewed"
 }

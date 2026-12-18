@@ -25,7 +25,7 @@
     "level": "A2",
     "topics": [],
     "pitfall": "else стоит после anything, something, nothing: «anything else», а не «else anything».",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "course",
@@ -54,7 +54,7 @@
     "register": "neutral",
     "level": "A2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "because",
@@ -69,7 +69,7 @@
     "collocations": [],
     "examples": [
       {
-        "en": "I stayed home because I was ill.",
+        "en": "I stayed home because I was sick.",
         "ru": "Я остался дома, потому что заболел."
       }
     ],
@@ -78,7 +78,7 @@
     "register": "neutral",
     "level": "A2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "arrive",
@@ -118,7 +118,7 @@
     "register": "neutral",
     "level": "A2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "decide",
@@ -157,7 +157,7 @@
     "register": "neutral",
     "level": "A2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "visit",
@@ -191,7 +191,7 @@
       "family",
       "travel"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cousin",
@@ -203,7 +203,7 @@
         "tr": "двоюродный брат"
       },
       {
-        "tr": "сестра"
+        "tr": "двоюродная сестра"
       }
     ],
     "collocations": [],
@@ -223,7 +223,7 @@
     "topics": [
       "family"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "smile",
@@ -251,7 +251,7 @@
     "register": "neutral",
     "level": "A2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "laugh",
@@ -279,7 +279,7 @@
     "register": "neutral",
     "level": "A2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "forget",
@@ -308,7 +308,7 @@
     "register": "neutral",
     "level": "A2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "worry",
@@ -336,8 +336,8 @@
     "register": "neutral",
     "level": "A2",
     "topics": [],
-    "pitfall": "worry about (не «worry for»): worry about the exam.",
-    "status": "draft"
+    "pitfall": "worry about + что-то / кто-то: «Don't worry about the exam», а не «worry of». «Не волнуйся» — просто «Don't worry», без «yourself».",
+    "status": "reviewed"
   },
   {
     "id": "moment",
@@ -366,7 +366,7 @@
     "register": "neutral",
     "level": "A2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "off",
@@ -393,7 +393,7 @@
     "register": "neutral",
     "level": "A2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "sit-down",
@@ -421,7 +421,7 @@
     "register": "neutral",
     "level": "A2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "get-on",
@@ -451,7 +451,7 @@
     "topics": [
       "transport"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "get-off",
@@ -481,7 +481,7 @@
     "topics": [
       "transport"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "should",
@@ -512,7 +512,7 @@
     "topics": [
       "health"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "often",
@@ -536,7 +536,7 @@
     "register": "neutral",
     "level": "A2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "than",
@@ -560,7 +560,7 @@
     "register": "neutral",
     "level": "A2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "without",
@@ -584,7 +584,7 @@
     "register": "neutral",
     "level": "A2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "hard",
@@ -614,7 +614,7 @@
     "register": "neutral",
     "level": "A2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "enjoy",
@@ -623,10 +623,11 @@
     "ipa": "/ɪnˈdʒɔɪ/",
     "ru": [
       {
-        "tr": "наслаждаться"
+        "tr": "получать удовольствие"
       },
       {
-        "tr": "любить"
+        "tr": "нравиться",
+        "sense": "I enjoy cooking — мне нравится готовить"
       }
     ],
     "collocations": [],
@@ -646,7 +647,7 @@
     "level": "A2",
     "topics": [],
     "pitfall": "enjoy + -ing: «I enjoy swimming», а не «enjoy to swim».",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "keep",
@@ -677,7 +678,7 @@
     "register": "neutral",
     "level": "A2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "miss",
@@ -709,7 +710,7 @@
     "level": "A2",
     "topics": [],
     "pitfall": "miss — переходный глагол: «I miss you», а не «miss for you».",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "idea",
@@ -735,7 +736,7 @@
     "register": "neutral",
     "level": "A2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "team",
@@ -764,7 +765,7 @@
       "sport",
       "work"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "company",
@@ -792,7 +793,7 @@
     "topics": [
       "work"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "lose",
@@ -823,7 +824,7 @@
     "register": "neutral",
     "level": "A2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "perfect",
@@ -847,7 +848,7 @@
     "register": "neutral",
     "level": "A2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "save",
@@ -880,7 +881,7 @@
     "topics": [
       "money"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "worker",
@@ -896,7 +897,7 @@
     "examples": [
       {
         "en": "He is a hard worker.",
-        "ru": "Он очень трудолюбивый работник."
+        "ru": "Он очень трудолюбивый."
       }
     ],
     "family": [],
@@ -908,7 +909,7 @@
     "topics": [
       "work"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "morning-person",
@@ -932,7 +933,7 @@
     "register": "informal",
     "level": "A2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "tired",
@@ -958,7 +959,7 @@
     "topics": [
       "emotions"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "weather",
@@ -984,7 +985,7 @@
     "topics": [
       "weather"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "borrow",
@@ -1012,8 +1013,8 @@
     "register": "neutral",
     "level": "A2",
     "topics": [],
-    "pitfall": "borrow — взять у кого-то",
-    "status": "draft"
+    "pitfall": "borrow — взять на время у кого-то, lend — дать на время кому-то. «Можно одолжить у тебя ручку?» — «Can I borrow your pen?»",
+    "status": "reviewed"
   },
   {
     "id": "finally",
@@ -1041,7 +1042,7 @@
     "level": "A2",
     "topics": [],
     "pitfall": "finally = «наконец (после ожидания)», а не «в заключение» (это in conclusion).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "trip",
@@ -1069,7 +1070,7 @@
     "topics": [
       "travel"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "which",
@@ -1087,8 +1088,8 @@
     "collocations": [],
     "examples": [
       {
-        "en": "The film, which I saw last week, was great.",
-        "ru": "Фильм, который я смотрел на прошлой неделе, был отличным."
+        "en": "Which bus goes to the airport?",
+        "ru": "Какой автобус идёт в аэропорт?"
       }
     ],
     "family": [],
@@ -1096,6 +1097,94 @@
     "register": "neutral",
     "level": "A2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
+  },
+  {
+    "id": "conversation",
+    "en": "conversation",
+    "pos": "noun",
+    "ipa": "/ˌkɑːnvərˈseɪʃn/",
+    "ru": [
+      {
+        "tr": "разговор"
+      },
+      {
+        "tr": "беседа"
+      }
+    ],
+    "collocations": [
+      "have a conversation",
+      "make conversation",
+      "phone conversation"
+    ],
+    "examples": [
+      {
+        "en": "We had a long conversation.",
+        "ru": "У нас был долгий разговор."
+      }
+    ],
+    "family": [
+      {
+        "en": "converse",
+        "pos": "verb"
+      },
+      {
+        "en": "conversational",
+        "pos": "adjective"
+      }
+    ],
+    "forms": [
+      "conversations"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [
+      "about-me"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "manager",
+    "en": "manager",
+    "pos": "noun",
+    "ipa": "/ˈmænɪdʒər/",
+    "ru": [
+      {
+        "tr": "менеджер"
+      },
+      {
+        "tr": "руководитель"
+      }
+    ],
+    "collocations": [
+      "project manager",
+      "sales manager",
+      "general manager"
+    ],
+    "examples": [
+      {
+        "en": "My manager is very supportive.",
+        "ru": "Мой руководитель всегда меня поддерживает."
+      }
+    ],
+    "family": [
+      {
+        "en": "manage",
+        "pos": "verb"
+      },
+      {
+        "en": "management",
+        "pos": "noun"
+      }
+    ],
+    "forms": [
+      "managers"
+    ],
+    "register": "neutral",
+    "level": "A2",
+    "topics": [
+      "work"
+    ],
+    "status": "reviewed"
   }
 ]

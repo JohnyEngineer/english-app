@@ -5,7 +5,7 @@
     "skill": "listening",
     "ruleKey": "ship-sheep",
     "prompt": "Послушай и выбери слово, которое прозвучало.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "minimalPair",
     "options": [
       "ship",
@@ -19,7 +19,7 @@
     "skill": "listening",
     "ruleKey": "think-sink",
     "prompt": "Послушай и выбери слово, которое прозвучало.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "minimalPair",
     "options": [
       "think",
@@ -33,7 +33,7 @@
     "skill": "listening",
     "ruleKey": "live-leave",
     "prompt": "Послушай и выбери слово, которое прозвучало.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "minimalPair",
     "options": [
       "live",
@@ -47,7 +47,7 @@
     "skill": "listening",
     "ruleKey": "bad-bed",
     "prompt": "Послушай и выбери слово, которое прозвучало.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "minimalPair",
     "options": [
       "bad",
@@ -61,7 +61,7 @@
     "skill": "listening",
     "ruleKey": "work-walk",
     "prompt": "Послушай и выбери слово, которое прозвучало.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "minimalPair",
     "options": [
       "work",
@@ -75,7 +75,7 @@
     "skill": "listening",
     "ruleKey": "full-fool",
     "prompt": "Послушай и выбери слово, которое прозвучало.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "minimalPair",
     "options": [
       "full",
@@ -89,7 +89,7 @@
     "skill": "listening",
     "ruleKey": "three-free",
     "prompt": "Послушай и выбери слово, которое прозвучало.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "minimalPair",
     "options": [
       "three",
@@ -101,27 +101,27 @@
     "id": "mp-08",
     "level": "B1",
     "skill": "listening",
-    "ruleKey": "very-berry",
+    "ruleKey": "west-vest",
     "prompt": "Послушай и выбери слово, которое прозвучало.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "minimalPair",
     "options": [
-      "very",
-      "berry"
+      "west",
+      "vest"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": "mp-09",
     "level": "A2",
     "skill": "listening",
-    "ruleKey": "light-right",
+    "ruleKey": "cap-cup",
     "prompt": "Послушай и выбери слово, которое прозвучало.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "minimalPair",
     "options": [
-      "light",
-      "right"
+      "cap",
+      "cup"
     ],
     "answerIndex": 1
   },
@@ -131,7 +131,7 @@
     "skill": "listening",
     "ruleKey": "pull-pool",
     "prompt": "Послушай и выбери слово, которое прозвучало.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "minimalPair",
     "options": [
       "pull",

@@ -32,7 +32,7 @@
     "register": "formal",
     "level": "C2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ubiquitous",
@@ -69,7 +69,7 @@
     "topics": [
       "technology"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "nuance",
@@ -107,7 +107,7 @@
     "register": "neutral",
     "level": "C2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "scrutinize",
@@ -143,7 +143,7 @@
     "register": "formal",
     "level": "C2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "tenacious",
@@ -182,7 +182,7 @@
     "register": "neutral",
     "level": "C2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "mitigate",
@@ -221,7 +221,7 @@
     "register": "formal",
     "level": "C2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "candid",
@@ -241,12 +241,12 @@
     "examples": [
       {
         "en": "I appreciate your candid feedback.",
-        "ru": "Я ценю твою откровенную обратную связь."
+        "ru": "Я ценю твой откровенный отзыв."
       }
     ],
     "family": [
       {
-        "en": "candour",
+        "en": "candor",
         "pos": "noun"
       },
       {
@@ -258,7 +258,7 @@
     "register": "neutral",
     "level": "C2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "pragmatic",
@@ -294,7 +294,7 @@
     "register": "neutral",
     "level": "C2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "trivial",
@@ -329,7 +329,7 @@
     "register": "neutral",
     "level": "C2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "by-the-same-token",
@@ -338,10 +338,7 @@
     "ipa": "/baɪ ðə seɪm ˈtoʊkən/",
     "ru": [
       {
-        "tr": "в то же время"
-      },
-      {
-        "tr": "по той же причине"
+        "tr": "по той же логике; точно так же"
       }
     ],
     "collocations": [],
@@ -356,7 +353,7 @@
     "register": "formal",
     "level": "C2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "meticulous",
@@ -378,7 +375,7 @@
     "examples": [
       {
         "en": "He keeps meticulous records.",
-        "ru": "Он ведёт очень тщательные записи."
+        "ru": "Он ведёт записи очень скрупулёзно."
       }
     ],
     "family": [
@@ -391,7 +388,7 @@
     "register": "neutral",
     "level": "C2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "elusive",
@@ -430,6 +427,6 @@
     "register": "neutral",
     "level": "C2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]

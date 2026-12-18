@@ -26,7 +26,7 @@
         "pos": "verb"
       },
       {
-        "en": "soluble",
+        "en": "solvable",
         "pos": "adjective"
       }
     ],
@@ -38,7 +38,7 @@
     "topics": [
       "technology"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "commute",
@@ -47,7 +47,7 @@
     "ipa": "/kəˈmjuːt/",
     "ru": [
       {
-        "tr": "ездить на работу"
+        "tr": "ездить на работу (и обратно)"
       }
     ],
     "collocations": [
@@ -57,8 +57,8 @@
     ],
     "examples": [
       {
-        "en": "I commute for an hour every day.",
-        "ru": "Я трачу час на дорогу до работы каждый день."
+        "en": "I commute to the city by train every day.",
+        "ru": "Я каждый день езжу на работу в город на электричке."
       }
     ],
     "family": [
@@ -82,7 +82,7 @@
       "work",
       "transport"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "however",
@@ -95,7 +95,9 @@
       }
     ],
     "collocations": [
-      "however I think"
+      "however, in practice",
+      "however hard I try",
+      "however much it costs"
     ],
     "examples": [
       {
@@ -103,17 +105,12 @@
         "ru": "Однако цена высока."
       }
     ],
-    "family": [
-      {
-        "en": "how",
-        "pos": "adverb"
-      }
-    ],
+    "family": [],
     "forms": [],
     "register": "formal",
     "level": "B2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "moreover",
@@ -126,7 +123,7 @@
       }
     ],
     "collocations": [
-      "moreover it is"
+      "and moreover"
     ],
     "examples": [
       {
@@ -134,17 +131,12 @@
         "ru": "Более того, это экономит деньги."
       }
     ],
-    "family": [
-      {
-        "en": "more",
-        "pos": "adverb"
-      }
-    ],
+    "family": [],
     "forms": [],
     "register": "formal",
     "level": "B2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "colleague",
@@ -158,8 +150,8 @@
     ],
     "collocations": [
       "a former colleague",
-      "work colleague",
-      "my colleagues"
+      "a close colleague",
+      "my colleagues at work"
     ],
     "examples": [
       {
@@ -169,8 +161,8 @@
     ],
     "family": [
       {
-        "en": "colleagueship",
-        "pos": "noun"
+        "en": "collegial",
+        "pos": "adjective"
       }
     ],
     "forms": [
@@ -181,7 +173,7 @@
     "topics": [
       "work"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "lead-to",
@@ -222,7 +214,7 @@
     "register": "neutral",
     "level": "B2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "claim",
@@ -245,7 +237,7 @@
     "examples": [
       {
         "en": "He claims that he never saw the email.",
-        "ru": "Он утверждает, что никогда не видел письмо."
+        "ru": "Он утверждает, что так и не видел этого письма."
       }
     ],
     "family": [
@@ -264,7 +256,7 @@
     "topics": [
       "news"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "employee",
@@ -312,7 +304,7 @@
     "topics": [
       "work"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "productive",
@@ -351,7 +343,7 @@
     "topics": [
       "work"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "option",
@@ -393,7 +385,7 @@
     "register": "neutral",
     "level": "B2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "flexibility",
@@ -412,7 +404,7 @@
     "examples": [
       {
         "en": "The job offers a lot of flexibility.",
-        "ru": "Эта работа даёт много гибкости."
+        "ru": "Эта работа даёт большую гибкость."
       }
     ],
     "family": [
@@ -431,7 +423,7 @@
     "topics": [
       "work"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "contact",
@@ -447,13 +439,13 @@
       }
     ],
     "collocations": [
-      "keep in contact",
+      "stay in contact",
       "lose contact",
       "eye contact"
     ],
     "examples": [
       {
-        "en": "We keep in contact by email.",
+        "en": "We stay in contact by email.",
         "ru": "Мы поддерживаем связь по электронной почте."
       }
     ],
@@ -469,7 +461,7 @@
     "register": "neutral",
     "level": "B2",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "actually",
@@ -501,7 +493,7 @@
     "level": "B2",
     "topics": [],
     "pitfall": "actually — «на самом деле», а не «в настоящее время» (это currently).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "switch-off",
@@ -543,131 +535,85 @@
     "topics": [
       "work"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
-    "id": "conversation",
-    "en": "conversation",
+    "id": "boundary",
+    "en": "boundary",
     "pos": "noun",
-    "ipa": "/ˌkɑːnvərˈseɪʃn/",
+    "ipa": "/ˈbaʊndəri/",
     "ru": [
       {
-        "tr": "разговор"
-      },
-      {
-        "tr": "беседа"
+        "tr": "граница; рамки",
+        "sense": "в т. ч. переносно: личные границы"
       }
     ],
     "collocations": [
-      "have a conversation",
-      "make conversation",
-      "phone conversation"
+      "set boundaries",
+      "a clear boundary",
+      "the boundary between",
+      "personal boundaries"
     ],
     "examples": [
       {
-        "en": "We had a long conversation.",
-        "ru": "У нас был долгий разговор."
+        "en": "It is important to set boundaries at work.",
+        "ru": "На работе важно устанавливать границы."
       }
     ],
     "family": [
       {
-        "en": "converse",
-        "pos": "verb"
-      },
-      {
-        "en": "conversational",
+        "en": "boundless",
         "pos": "adjective"
       }
     ],
     "forms": [
-      "conversations"
-    ],
-    "register": "neutral",
-    "level": "B2",
-    "topics": [
-      "about-me"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "manager",
-    "en": "manager",
-    "pos": "noun",
-    "ipa": "/ˈmænɪdʒər/",
-    "ru": [
-      {
-        "tr": "менеджер"
-      },
-      {
-        "tr": "руководитель"
-      }
-    ],
-    "collocations": [
-      "project manager",
-      "sales manager",
-      "line manager"
-    ],
-    "examples": [
-      {
-        "en": "My manager is very supportive.",
-        "ru": "Мой руководитель очень поддерживает."
-      }
-    ],
-    "family": [
-      {
-        "en": "manage",
-        "pos": "verb"
-      },
-      {
-        "en": "management",
-        "pos": "noun"
-      }
-    ],
-    "forms": [
-      "managers"
+      "boundaries"
     ],
     "register": "neutral",
     "level": "B2",
     "topics": [
       "work"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
-    "id": "border",
-    "en": "border",
-    "pos": "noun",
-    "ipa": "/ˈbɔːrdər/",
+    "id": "casual",
+    "en": "casual",
+    "pos": "adjective",
+    "ipa": "/ˈkæʒuəl/",
     "ru": [
       {
-        "tr": "граница"
+        "tr": "непринуждённый; повседневный"
+      },
+      {
+        "tr": "случайный",
+        "sense": "a casual remark"
       }
     ],
     "collocations": [
-      "cross the border",
-      "border control",
-      "a thin border"
+      "casual clothes",
+      "a casual conversation",
+      "a casual chat",
+      "a casual remark"
     ],
     "examples": [
       {
-        "en": "The border between work and home disappears.",
-        "ru": "Граница между работой и домом исчезает."
+        "en": "We had a casual chat over coffee.",
+        "ru": "Мы непринуждённо поболтали за кофе."
       }
     ],
     "family": [
       {
-        "en": "border",
-        "pos": "verb"
+        "en": "casually",
+        "pos": "adverb"
       }
     ],
-    "forms": [
-      "borders"
-    ],
+    "forms": [],
     "register": "neutral",
     "level": "B2",
     "topics": [
-      "travel"
+      "work"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]

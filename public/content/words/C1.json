@@ -34,7 +34,7 @@
     "register": "neutral",
     "level": "C1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cope-with",
@@ -73,7 +73,7 @@
     "topics": [
       "emotions"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "subtle",
@@ -116,7 +116,7 @@
     "register": "neutral",
     "level": "C1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "bargain",
@@ -153,7 +153,7 @@
     "topics": [
       "shopping"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "thrive",
@@ -193,7 +193,7 @@
     "register": "neutral",
     "level": "C1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "overwhelmed",
@@ -235,7 +235,7 @@
     "topics": [
       "emotions"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "steer-clear-of",
@@ -257,12 +257,13 @@
     "family": [],
     "forms": [
       "steers clear of",
-      "steered clear of"
+      "steered clear of",
+      "steering clear of"
     ],
     "register": "informal",
     "level": "C1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "come-across",
@@ -296,7 +297,7 @@
     "register": "neutral",
     "level": "C1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "drawback",
@@ -319,23 +320,14 @@
         "ru": "Главный недостаток — цена."
       }
     ],
-    "family": [
-      {
-        "en": "draw",
-        "pos": "verb"
-      },
-      {
-        "en": "back",
-        "pos": "adverb"
-      }
-    ],
+    "family": [],
     "forms": [
       "drawbacks"
     ],
     "register": "neutral",
     "level": "C1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "reckon",
@@ -366,7 +358,9 @@
     "register": "informal",
     "level": "C1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed",
+    "variant": "UK",
+    "pitfall": "Разговорное, в основном британское (в США — региональное). В американском чаще «I think» или «I guess»."
   },
   {
     "id": "hectic",
@@ -389,17 +383,12 @@
         "ru": "У меня была суматошная неделя."
       }
     ],
-    "family": [
-      {
-        "en": "hectically",
-        "pos": "adverb"
-      }
-    ],
+    "family": [],
     "forms": [],
     "register": "neutral",
     "level": "C1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "fulfilling",
@@ -419,16 +408,16 @@
     "examples": [
       {
         "en": "She has a fulfilling career.",
-        "ru": "У неё интересная и приносящая удовлетворение карьера."
+        "ru": "Работа приносит ей настоящее удовлетворение."
       }
     ],
     "family": [
       {
-        "en": "fulfil",
+        "en": "fulfill",
         "pos": "verb"
       },
       {
-        "en": "fulfilment",
+        "en": "fulfillment",
         "pos": "noun"
       }
     ],
@@ -438,6 +427,6 @@
     "topics": [
       "work"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]

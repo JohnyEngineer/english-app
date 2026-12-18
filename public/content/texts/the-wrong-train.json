@@ -24,8 +24,8 @@
       "para": 0
     },
     {
-      "en": "After an hour I started to feel strange, because I didn't recognize any of the stations.",
-      "ru": "Через час мне стало как-то не по себе, потому что я не узнавал ни одной станции.",
+      "en": "After an hour, something felt strange: I didn't recognize any of the stations.",
+      "ru": "Через час мне стало как-то не по себе: я не узнавал ни одной станции.",
       "para": 1
     },
     {
@@ -54,8 +54,8 @@
       "para": 2
     },
     {
-      "en": "Anyway, I waited for two hours, and finally I arrived at my cousin's house in the evening.",
-      "ru": "Короче, я прождал два часа и в конце концов вечером добрался до дома двоюродного брата.",
+      "en": "Anyway, I had to wait for two hours, and I finally arrived at my cousin's house in the evening.",
+      "ru": "В общем, мне пришлось ждать два часа, и только вечером я наконец добрался до дома брата.",
       "para": 2
     },
     {
@@ -65,7 +65,7 @@
     },
     {
       "en": "We laughed a lot, and I have never forgotten that trip.",
-      "ru": "Мы много смеялись, и ту поездку я никогда не забуду.",
+      "ru": "Мы много смеялись, и я до сих пор помню ту поездку.",
       "para": 2
     }
   ],
@@ -217,14 +217,14 @@
       "skill": "reading",
       "ruleKey": "the-wrong-train",
       "prompt": "Ответь на вопрос по тексту.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "choice",
-      "question": "Why did the narrator start to feel strange?",
+      "question": "Why did something feel strange to the narrator?",
       "options": [
-        "They didn't recognize the stations",
+        "He didn't recognize the stations",
         "The train was too fast",
-        "They were very hungry",
-        "They lost their ticket"
+        "He was very hungry",
+        "He lost his ticket"
       ],
       "answerIndex": 0
     },
@@ -234,11 +234,11 @@
       "skill": "reading",
       "ruleKey": "the-wrong-train",
       "prompt": "Ответь на вопрос по тексту.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "choice",
       "question": "Where was the train going?",
       "options": [
-        "To the narrator's cousin's town",
+        "To the town where the narrator's cousin lives",
         "To the coast",
         "Back to the first station",
         "To another country"
@@ -251,7 +251,7 @@
       "skill": "reading",
       "ruleKey": "the-wrong-train",
       "prompt": "Ответь на вопрос по тексту.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "gapFill",
       "sentence": "It turned out that the narrator had taken the ___ train.",
       "accepted": [
@@ -264,7 +264,7 @@
       "skill": "reading",
       "ruleKey": "the-wrong-train",
       "prompt": "Ответь на вопрос по тексту.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "choice",
       "question": "What did the woman do when the narrator was about to panic?",
       "options": [
@@ -285,7 +285,7 @@
       "cousin",
       "dinner"
     ],
-    "model": "Last summer I wanted to visit my cousin, but I took the wrong train. After an hour I realized it, and a woman told me the train was going to the coast. I was about to panic, but she told me not to worry. I got off at the next station and took a train back. I arrived in the evening, my cousin had cooked dinner, and we laughed about the story."
+    "model": "Last summer I wanted to visit my cousin, but I took the wrong train. After an hour I realized that something was wrong, and a woman told me the train was going to the coast. I was about to panic, but she told me not to worry. I got off at the next station and took a train back. I arrived in the evening, my cousin had cooked dinner, and we laughed about the story."
   },
-  "status": "draft"
+  "status": "reviewed"
 }

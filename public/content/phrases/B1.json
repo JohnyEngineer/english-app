@@ -13,7 +13,7 @@
     "topics": [
       "life-stories"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "anyway",
@@ -29,7 +29,7 @@
     "topics": [
       "life-stories"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "i-was-about-to",
@@ -45,7 +45,7 @@
     "topics": [
       "life-stories"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "the-funny-thing-is",
@@ -61,7 +61,7 @@
     "topics": [
       "life-stories"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "all-of-a-sudden",
@@ -77,7 +77,7 @@
     "topics": [
       "life-stories"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "make-a-decision",
@@ -94,7 +94,7 @@
     "topics": [
       "work"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "discuss-something",
@@ -111,7 +111,7 @@
     "topics": [
       "work"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "look-forward-to",
@@ -120,13 +120,13 @@
     "kind": "verbPreposition",
     "example": {
       "en": "I'm looking forward to seeing you.",
-      "ru": "Жду не дождусь встречи с тобой."
+      "ru": "С нетерпением жду встречи с тобой."
     },
     "level": "B1",
     "topics": [
       "plans"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "depend-on",
@@ -141,7 +141,7 @@
     "topics": [
       "weather"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "apologize-for",
@@ -156,7 +156,7 @@
     "topics": [
       "emotions"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "tired-of",
@@ -171,22 +171,22 @@
     "topics": [
       "emotions"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "pay-attention",
     "en": "pay attention",
-    "ru": "обращать внимание",
+    "ru": "обращать внимание (на что-то — to)",
     "kind": "collocation",
     "example": {
-      "en": "Please pay attention to the instructions.",
-      "ru": "Пожалуйста, обращайте внимание на инструкции."
+      "en": "Please pay attention to the details.",
+      "ru": "Пожалуйста, обращайте внимание на детали."
     },
     "level": "B1",
     "topics": [
       "education"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "speak-up",
@@ -201,7 +201,7 @@
     "topics": [
       "about-me"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "sleep-in",
@@ -216,6 +216,6 @@
     "topics": [
       "home"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]

@@ -5,7 +5,7 @@
     "skill": "grammar",
     "ruleKey": "be-present",
     "prompt": "Выбери правильный вариант.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "She ___ a teacher.",
     "options": [
@@ -22,7 +22,7 @@
     "skill": "grammar",
     "ruleKey": "there-is-are",
     "prompt": "Вставь пропущенное слово.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "gapFill",
     "sentence": "There ___ two apples on the table.",
     "accepted": [
@@ -35,7 +35,7 @@
     "skill": "grammar",
     "ruleKey": "do-questions",
     "prompt": "Выбери правильный вариант.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "___ you like pizza?",
     "options": [
@@ -52,9 +52,9 @@
     "skill": "vocabRecognition",
     "ruleKey": "apple",
     "prompt": "Выбери правильный перевод.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
-    "question": "What does \"apple\" mean?",
+    "question": "Что значит «apple»?",
     "options": [
       "яблоко",
       "дом",
@@ -69,9 +69,9 @@
     "skill": "vocabRecognition",
     "ruleKey": "window",
     "prompt": "Выбери правильный перевод.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
-    "question": "What does \"window\" mean?",
+    "question": "Что значит «window»?",
     "options": [
       "дверь",
       "стол",
@@ -86,9 +86,9 @@
     "skill": "vocabRecognition",
     "ruleKey": "hungry",
     "prompt": "Выбери правильный перевод.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
-    "question": "What does \"hungry\" mean?",
+    "question": "Что значит «hungry»?",
     "options": [
       "уставший",
       "голодный",
@@ -103,7 +103,7 @@
     "skill": "vocabProduction",
     "ruleKey": "apple",
     "prompt": "Переведи слово на английский.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "translate",
     "ru": "яблоко",
     "accepted": [
@@ -118,7 +118,7 @@
     "skill": "vocabProduction",
     "ruleKey": "friend",
     "prompt": "Переведи слово на английский.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "translate",
     "ru": "друг",
     "accepted": [
@@ -135,7 +135,7 @@
     "skill": "vocabProduction",
     "ruleKey": "water",
     "prompt": "Переведи слово на английский.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "translate",
     "ru": "вода",
     "accepted": [
@@ -149,16 +149,16 @@
     "skill": "collocations",
     "ruleKey": "have-breakfast",
     "prompt": "Выбери слово, которое подходит по смыслу.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "I ___ breakfast at eight.",
     "options": [
       "do",
-      "make",
       "have",
-      "take"
+      "take",
+      "go"
     ],
-    "answerIndex": 2
+    "answerIndex": 1
   },
   {
     "id": "bank-co-A1-2",
@@ -166,14 +166,14 @@
     "skill": "collocations",
     "ruleKey": "take-a-photo",
     "prompt": "Выбери слово, которое подходит по смыслу.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "Let me ___ a photo of you.",
     "options": [
       "do",
       "take",
       "make",
-      "get on"
+      "draw"
     ],
     "answerIndex": 1
   },
@@ -183,13 +183,13 @@
     "skill": "collocations",
     "ruleKey": "do-homework",
     "prompt": "Выбери слово, которое подходит по смыслу.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "I ___ my homework every evening.",
     "options": [
       "do",
       "make",
-      "have",
+      "take",
       "go"
     ],
     "answerIndex": 0
@@ -200,9 +200,9 @@
     "skill": "reading",
     "ruleKey": "reading-comprehension",
     "prompt": "Прочитай и ответь на вопрос.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
-    "question": "Tom has a dog. It is brown and very small.\nWhat colour is the dog?",
+    "question": "Tom has a dog. It is brown and very small.\nWhat color is the dog?",
     "options": [
       "Black",
       "White",
@@ -217,7 +217,7 @@
     "skill": "reading",
     "ruleKey": "reading-comprehension",
     "prompt": "Прочитай и ответь на вопрос.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "Anna gets up at seven. She eats breakfast and goes to work by bus.\nHow does Anna go to work?",
     "options": [
@@ -234,12 +234,11 @@
     "skill": "reading",
     "ruleKey": "reading-comprehension",
     "prompt": "Прочитай и ответь на вопрос.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "gapFill",
     "sentence": "My name is Lisa. I live in London. I have two cats.\nLisa has two ___.",
     "accepted": [
-      "cats",
-      "cat"
+      "cats"
     ]
   },
   {
@@ -248,7 +247,7 @@
     "skill": "listening",
     "ruleKey": "listening-dictation",
     "prompt": "Послушай и напиши то, что услышал.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "dictation",
     "en": "Open the window, please.",
     "accepted": [
@@ -262,7 +261,7 @@
     "skill": "listening",
     "ruleKey": "listening-dictation",
     "prompt": "Послушай и напиши то, что услышал.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "dictation",
     "en": "My name is Anna.",
     "accepted": [
@@ -275,7 +274,7 @@
     "skill": "listening",
     "ruleKey": "hot-hat",
     "prompt": "Послушай и выбери слово, которое прозвучало.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "minimalPair",
     "options": [
       "hot",
@@ -289,14 +288,14 @@
     "skill": "grammar",
     "ruleKey": "past-simple-regular-irregular",
     "prompt": "Выбери правильный вариант.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
-    "question": "I ___ to the cinema yesterday.",
+    "question": "I ___ to the movies yesterday.",
     "options": [
       "go",
       "went",
       "goed",
-      "was going"
+      "have gone"
     ],
     "answerIndex": 1
   },
@@ -306,7 +305,7 @@
     "skill": "grammar",
     "ruleKey": "comparatives",
     "prompt": "Вставь пропущенное слово.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "gapFill",
     "sentence": "My sister is ___ than me. (tall)",
     "accepted": [
@@ -320,7 +319,7 @@
     "skill": "grammar",
     "ruleKey": "some-any",
     "prompt": "Выбери правильный вариант.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "There isn't ___ milk in the fridge.",
     "options": [
@@ -337,9 +336,9 @@
     "skill": "vocabRecognition",
     "ruleKey": "borrow",
     "prompt": "Выбери правильный перевод.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
-    "question": "What does \"borrow\" mean?",
+    "question": "Что значит «borrow»?",
     "options": [
       "одолжить (взять у кого-то)",
       "потерять",
@@ -354,9 +353,9 @@
     "skill": "vocabRecognition",
     "ruleKey": "weather",
     "prompt": "Выбери правильный перевод.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
-    "question": "What does \"weather\" mean?",
+    "question": "Что значит «weather»?",
     "options": [
       "время",
       "погода",
@@ -371,9 +370,9 @@
     "skill": "vocabRecognition",
     "ruleKey": "tired",
     "prompt": "Выбери правильный перевод.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
-    "question": "What does \"tired\" mean?",
+    "question": "Что значит «tired»?",
     "options": [
       "весёлый",
       "голодный",
@@ -388,7 +387,7 @@
     "skill": "vocabProduction",
     "ruleKey": "forget",
     "prompt": "Переведи слово на английский.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "translate",
     "ru": "забывать",
     "accepted": [
@@ -402,7 +401,7 @@
     "skill": "vocabProduction",
     "ruleKey": "visit",
     "prompt": "Переведи слово на английский.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "translate",
     "ru": "навещать",
     "accepted": [
@@ -419,7 +418,7 @@
     "skill": "vocabProduction",
     "ruleKey": "decide",
     "prompt": "Переведи слово на английский.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "translate",
     "ru": "решать (принимать решение)",
     "accepted": [
@@ -435,9 +434,9 @@
     "skill": "collocations",
     "ruleKey": "make-a-mistake",
     "prompt": "Выбери слово, которое подходит по смыслу.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
-    "question": "I made a ___ in the test.",
+    "question": "I made a ___ on the test.",
     "options": [
       "mistake",
       "fault",
@@ -452,7 +451,7 @@
     "skill": "collocations",
     "ruleKey": "pay-attention",
     "prompt": "Выбери слово, которое подходит по смыслу.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "___ attention to the teacher, please.",
     "options": [
@@ -469,7 +468,7 @@
     "skill": "collocations",
     "ruleKey": "heavy-rain",
     "prompt": "Выбери слово, которое подходит по смыслу.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "There was ___ rain last night.",
     "options": [
@@ -486,7 +485,7 @@
     "skill": "reading",
     "ruleKey": "reading-comprehension",
     "prompt": "Прочитай и ответь на вопрос.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "Last Saturday Mark went shopping. He wanted a new jacket, but the shop was too expensive. Then he found a cheaper one in a small store.\nWhy did Mark go to a small store?",
     "options": [
@@ -503,9 +502,9 @@
     "skill": "reading",
     "ruleKey": "reading-comprehension",
     "prompt": "Прочитай и ответь на вопрос.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
-    "question": "I usually get up at six on weekdays, but on Sundays I sleep until nine. In the afternoon I visit my grandmother.\nWhen does the writer visit his grandmother?",
+    "question": "Tom usually gets up at six on weekdays, but on Sundays he sleeps until nine. In the afternoon he visits his grandmother.\nWhen does Tom visit his grandmother?",
     "options": [
       "On Sunday afternoons",
       "On weekday mornings",
@@ -520,7 +519,7 @@
     "skill": "reading",
     "ruleKey": "reading-comprehension",
     "prompt": "Прочитай и ответь на вопрос.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "gapFill",
     "sentence": "Sara is going to Spain next month. She wants to see the sea and eat good food.\nSara is going to Spain ___ month.",
     "accepted": [
@@ -533,7 +532,7 @@
     "skill": "listening",
     "ruleKey": "listening-dictation",
     "prompt": "Послушай и напиши то, что услышал.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "dictation",
     "en": "We usually have dinner at seven.",
     "accepted": [
@@ -546,12 +545,11 @@
     "skill": "listening",
     "ruleKey": "listening-dictation",
     "prompt": "Послушай и напиши то, что услышал.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "dictation",
     "en": "Can you help me with my bag?",
     "accepted": [
-      "Can you help me with my bag?",
-      "Could you help me with my bag?"
+      "Can you help me with my bag?"
     ]
   },
   {
@@ -560,7 +558,7 @@
     "skill": "listening",
     "ruleKey": "sit-seat",
     "prompt": "Послушай и выбери слово, которое прозвучало.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "minimalPair",
     "options": [
       "sit",
@@ -574,7 +572,7 @@
     "skill": "grammar",
     "ruleKey": "past-simple-vs-present-perfect",
     "prompt": "Выбери правильный вариант.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "I ___ here since 2019.",
     "options": [
@@ -591,14 +589,14 @@
     "skill": "grammar",
     "ruleKey": "first-conditional",
     "prompt": "Вставь пропущенное слово.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "gapFill",
     "sentence": "If it rains tomorrow, we ___ at home. (stay)",
     "accepted": [
       "will stay",
       "'ll stay",
       "’ll stay",
-      "will be"
+      "are going to stay"
     ],
     "hint": "stay"
   },
@@ -608,7 +606,7 @@
     "skill": "grammar",
     "ruleKey": "past-perfect",
     "prompt": "Выбери правильный вариант.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "When I got home, my sister ___ dinner.",
     "options": [
@@ -625,9 +623,9 @@
     "skill": "vocabRecognition",
     "ruleKey": "recognize",
     "prompt": "Выбери правильный перевод.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
-    "question": "What does \"recognize\" mean?",
+    "question": "Что значит «recognize»?",
     "options": [
       "узнавать",
       "забывать",
@@ -642,9 +640,9 @@
     "skill": "vocabRecognition",
     "ruleKey": "research",
     "prompt": "Выбери правильный перевод.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
-    "question": "What does \"research\" mean?",
+    "question": "Что значит «research»?",
     "options": [
       "ремонт",
       "исследование",
@@ -659,9 +657,9 @@
     "skill": "vocabRecognition",
     "ruleKey": "anyway",
     "prompt": "Выбери правильный перевод.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
-    "question": "What does \"anyway\" mean?",
+    "question": "Что значит «anyway»?",
     "options": [
       "где угодно",
       "иногда",
@@ -676,7 +674,7 @@
     "skill": "vocabProduction",
     "ruleKey": "recognize",
     "prompt": "Переведи слово на английский.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "translate",
     "ru": "узнавать (человека)",
     "accepted": [
@@ -692,7 +690,7 @@
     "skill": "vocabProduction",
     "ruleKey": "strange",
     "prompt": "Переведи слово на английский.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "translate",
     "ru": "странный",
     "accepted": [
@@ -709,7 +707,7 @@
     "skill": "vocabProduction",
     "ruleKey": "notice",
     "prompt": "Переведи слово на английский.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "translate",
     "ru": "замечать",
     "accepted": [
@@ -725,7 +723,7 @@
     "skill": "collocations",
     "ruleKey": "catch-a-cold",
     "prompt": "Выбери слово, которое подходит по смыслу.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "I think I'm going to ___ a cold.",
     "options": [
@@ -740,11 +738,11 @@
     "id": "bank-co-B1-2",
     "level": "B1",
     "skill": "collocations",
-    "ruleKey": "have-a-look",
+    "ruleKey": "take-a-look",
     "prompt": "Вставь пропущенное слово.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "gapFill",
-    "sentence": "Can I have a ___ at your phone?",
+    "sentence": "Can I take a ___ at your phone?",
     "accepted": [
       "look"
     ]
@@ -755,14 +753,14 @@
     "skill": "collocations",
     "ruleKey": "strong-coffee",
     "prompt": "Выбери слово, которое подходит по смыслу.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "I'd like a ___ coffee, please.",
     "options": [
       "hard",
       "heavy",
       "strong",
-      "big"
+      "powerful"
     ],
     "answerIndex": 2
   },
@@ -772,7 +770,7 @@
     "skill": "reading",
     "ruleKey": "reading-comprehension",
     "prompt": "Прочитай и ответь на вопрос.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "Emma used to live in a big city, but last year she moved to a village. At first she missed the cafés and the cinemas, but now she enjoys the quiet and has started growing vegetables.\nHow does Emma feel about her life now?",
     "options": [
@@ -789,7 +787,7 @@
     "skill": "reading",
     "ruleKey": "reading-comprehension",
     "prompt": "Прочитай и ответь на вопрос.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "The museum is open from nine to five, Tuesday to Sunday. Tickets cost ten dollars, but children under twelve go in for free. On Mondays the museum is closed.\nWhen can a family with a ten-year-old child visit without paying for the child?",
     "options": [
@@ -806,7 +804,7 @@
     "skill": "reading",
     "ruleKey": "reading-comprehension",
     "prompt": "Прочитай и ответь на вопрос.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "gapFill",
     "sentence": "I had never been to Japan before, so I was nervous at the airport. Luckily, a friendly man helped me find the right train.\nThe writer felt ___ at the airport.",
     "accepted": [
@@ -821,7 +819,7 @@
     "skill": "listening",
     "ruleKey": "listening-dictation",
     "prompt": "Послушай и напиши то, что услышал.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "dictation",
     "en": "I haven't seen her since last summer.",
     "accepted": [
@@ -835,7 +833,7 @@
     "skill": "listening",
     "ruleKey": "listening-dictation",
     "prompt": "Послушай и напиши то, что услышал.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "dictation",
     "en": "She asked me where I had bought the ticket.",
     "accepted": [
@@ -848,7 +846,7 @@
     "skill": "listening",
     "ruleKey": "cheap-chip",
     "prompt": "Послушай и выбери слово, которое прозвучало.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "minimalPair",
     "options": [
       "cheap",
@@ -862,7 +860,7 @@
     "skill": "grammar",
     "ruleKey": "second-conditional",
     "prompt": "Выбери правильный вариант.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "If I ___ more time, I would learn Italian.",
     "options": [
@@ -879,7 +877,7 @@
     "skill": "grammar",
     "ruleKey": "passive",
     "prompt": "Вставь пропущенное слово.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "gapFill",
     "sentence": "The report ___ by the manager yesterday. (write)",
     "accepted": [
@@ -893,7 +891,7 @@
     "skill": "grammar",
     "ruleKey": "verb-patterns",
     "prompt": "Выбери правильный вариант.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "She suggested ___ the meeting to Friday.",
     "options": [
@@ -910,9 +908,9 @@
     "skill": "vocabRecognition",
     "ruleKey": "colleague",
     "prompt": "Выбери правильный перевод.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
-    "question": "What does \"colleague\" mean?",
+    "question": "Что значит «colleague»?",
     "options": [
       "сосед",
       "коллега",
@@ -927,9 +925,9 @@
     "skill": "vocabRecognition",
     "ruleKey": "commute",
     "prompt": "Выбери правильный перевод.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
-    "question": "What does \"commute\" mean?",
+    "question": "Что значит «commute»?",
     "options": [
       "переезжать",
       "ездить на работу",
@@ -944,9 +942,9 @@
     "skill": "vocabRecognition",
     "ruleKey": "moreover",
     "prompt": "Выбери правильный перевод.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
-    "question": "What does \"moreover\" mean?",
+    "question": "Что значит «moreover»?",
     "options": [
       "поэтому",
       "однако",
@@ -961,7 +959,7 @@
     "skill": "vocabProduction",
     "ruleKey": "claim",
     "prompt": "Переведи слово на английский.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "translate",
     "ru": "утверждать; заявлять",
     "accepted": [
@@ -972,7 +970,9 @@
       "argue",
       "to argue",
       "allege",
-      "to allege"
+      "to allege",
+      "assert",
+      "to assert"
     ]
   },
   {
@@ -981,7 +981,7 @@
     "skill": "vocabProduction",
     "ruleKey": "employee",
     "prompt": "Переведи слово на английский.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "translate",
     "ru": "сотрудник (работник по найму)",
     "accepted": [
@@ -989,7 +989,8 @@
       "an employee",
       "the employee",
       "staff member",
-      "member of staff"
+      "member of staff",
+      "a staff member"
     ]
   },
   {
@@ -998,7 +999,7 @@
     "skill": "vocabProduction",
     "ruleKey": "flexibility",
     "prompt": "Переведи слово на английский.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "translate",
     "ru": "гибкость",
     "accepted": [
@@ -1011,7 +1012,7 @@
     "skill": "collocations",
     "ruleKey": "reach-a-decision",
     "prompt": "Выбери слово, которое подходит по смыслу.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "The committee finally ___ a decision.",
     "options": [
@@ -1028,7 +1029,7 @@
     "skill": "collocations",
     "ruleKey": "raise-awareness",
     "prompt": "Выбери слово, которое подходит по смыслу.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "The campaign aims to ___ awareness of the problem.",
     "options": [
@@ -1045,12 +1046,13 @@
     "skill": "collocations",
     "ruleKey": "meet-a-deadline",
     "prompt": "Вставь пропущенное слово.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "gapFill",
     "sentence": "We worked all night to ___ the deadline.",
     "accepted": [
       "meet",
-      "make"
+      "make",
+      "hit"
     ]
   },
   {
@@ -1059,11 +1061,11 @@
     "skill": "reading",
     "ruleKey": "reading-comprehension",
     "prompt": "Прочитай и ответь на вопрос.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
-    "question": "Critics claim that the new bus lanes have made traffic worse. The city council, however, says that journeys by bus are now 15 percent faster, and that the traffic problem is caused mainly by road works.\nWhat does the city council say about the bus lanes?",
+    "question": "Critics claim that the new bus lanes have made traffic worse. The city council, however, says that bus trips are now 15 percent faster, and that the traffic problem is caused mainly by road construction.\nWhat does the city council say about the bus lanes?",
     "options": [
-      "They have made bus journeys faster",
+      "They have made bus trips faster",
       "They have made traffic worse",
       "They are too expensive",
       "They should be removed"
@@ -1076,12 +1078,12 @@
     "skill": "reading",
     "ruleKey": "reading-comprehension",
     "prompt": "Прочитай и ответь на вопрос.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
-    "question": "Although she had little experience, Clara got the job. The manager later admitted that her enthusiasm had been more important to him than her CV.\nWhy did Clara get the job?",
+    "question": "Although she had little experience, Clara got the job. The manager later admitted that her enthusiasm had been more important to him than her résumé.\nWhy did Clara get the job?",
     "options": [
       "Her enthusiasm impressed the manager",
-      "She had a long CV",
+      "She had a lot of experience",
       "She knew the manager",
       "She asked for a low salary"
     ],
@@ -1093,7 +1095,7 @@
     "skill": "reading",
     "ruleKey": "reading-comprehension",
     "prompt": "Прочитай и ответь на вопрос.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "gapFill",
     "sentence": "The scientists were surprised by the results, which were completely different from what they had expected.\nThe results were different from the scientists' ___.",
     "accepted": [
@@ -1109,7 +1111,7 @@
     "skill": "listening",
     "ruleKey": "listening-dictation",
     "prompt": "Послушай и напиши то, что услышал.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "dictation",
     "en": "Despite the traffic, we arrived on time.",
     "accepted": [
@@ -1122,13 +1124,12 @@
     "skill": "listening",
     "ruleKey": "listening-dictation",
     "prompt": "Послушай и напиши то, что услышал.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "dictation",
     "en": "He would have called if he had known.",
     "accepted": [
       "He would have called if he had known.",
-      "He'd have called if he'd known.",
-      "He would have called if he knew."
+      "He'd have called if he'd known."
     ]
   },
   {
@@ -1137,7 +1138,7 @@
     "skill": "listening",
     "ruleKey": "thought-taught",
     "prompt": "Послушай и выбери слово, которое прозвучало.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "minimalPair",
     "options": [
       "thought",
@@ -1151,7 +1152,7 @@
     "skill": "grammar",
     "ruleKey": "third-conditional-inversion",
     "prompt": "Выбери правильный вариант.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "Had I known about the delay, I ___ earlier.",
     "options": [
@@ -1168,7 +1169,7 @@
     "skill": "grammar",
     "ruleKey": "inversion",
     "prompt": "Вставь пропущенное слово.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "gapFill",
     "sentence": "Rarely ___ we see such a beautiful view.",
     "accepted": [
@@ -1181,7 +1182,7 @@
     "skill": "grammar",
     "ruleKey": "wish-regret",
     "prompt": "Выбери правильный вариант.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "I wish I ___ so much last night.",
     "options": [
@@ -1198,9 +1199,9 @@
     "skill": "vocabRecognition",
     "ruleKey": "reluctant",
     "prompt": "Выбери правильный перевод.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
-    "question": "What does \"reluctant\" mean?",
+    "question": "Что значит «reluctant»?",
     "options": [
       "уверенный",
       "внимательный",
@@ -1215,9 +1216,9 @@
     "skill": "vocabRecognition",
     "ruleKey": "subtle",
     "prompt": "Выбери правильный перевод.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
-    "question": "What does \"subtle\" mean?",
+    "question": "Что значит «subtle»?",
     "options": [
       "тонкий, едва заметный",
       "громкий",
@@ -1232,9 +1233,9 @@
     "skill": "vocabRecognition",
     "ruleKey": "hectic",
     "prompt": "Выбери правильный перевод.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
-    "question": "What does \"hectic\" mean?",
+    "question": "Что значит «hectic»?",
     "options": [
       "тихий",
       "суматошный",
@@ -1249,7 +1250,7 @@
     "skill": "vocabProduction",
     "ruleKey": "cope-with",
     "prompt": "Переведи слово на английский.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "translate",
     "ru": "справляться с (трудностями)",
     "accepted": [
@@ -1269,7 +1270,7 @@
     "skill": "vocabProduction",
     "ruleKey": "drawback",
     "prompt": "Переведи слово на английский.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "translate",
     "ru": "недостаток (минус)",
     "accepted": [
@@ -1287,7 +1288,7 @@
     "skill": "vocabProduction",
     "ruleKey": "hectic",
     "prompt": "Переведи слово на английский.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "translate",
     "ru": "суматошный",
     "accepted": [
@@ -1303,7 +1304,7 @@
     "skill": "collocations",
     "ruleKey": "bear-in-mind",
     "prompt": "Вставь пропущенное слово.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "gapFill",
     "sentence": "Please ___ in mind that prices may change.",
     "accepted": [
@@ -1317,7 +1318,7 @@
     "skill": "collocations",
     "ruleKey": "sharp-rise",
     "prompt": "Выбери слово, которое подходит по смыслу.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "There was a sharp ___ in house prices last year.",
     "options": [
@@ -1334,13 +1335,13 @@
     "skill": "collocations",
     "ruleKey": "launch-a-product",
     "prompt": "Выбери слово, которое подходит по смыслу.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "The company will ___ a new product next month.",
     "options": [
       "launch",
       "throw",
-      "drop",
+      "start",
       "hold"
     ],
     "answerIndex": 0
@@ -1351,7 +1352,7 @@
     "skill": "reading",
     "ruleKey": "reading-comprehension",
     "prompt": "Прочитай и ответь на вопрос.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "While the proposal has its merits, it overlooks a fundamental problem: the funding it relies on has not yet been approved. Until that happens, any timetable is purely speculative.\nWhat is the writer's main criticism?",
     "options": [
@@ -1368,7 +1369,7 @@
     "skill": "reading",
     "ruleKey": "reading-comprehension",
     "prompt": "Прочитай и ответь на вопрос.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "Far from being a minor inconvenience, the delay cost the company several major clients, who turned to competitors offering more reliable service.\nWhat does the writer suggest about the delay?",
     "options": [
@@ -1385,7 +1386,7 @@
     "skill": "reading",
     "ruleKey": "reading-comprehension",
     "prompt": "Прочитай и ответь на вопрос.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "gapFill",
     "sentence": "Her book, though widely praised by critics, sold surprisingly few copies. The reviews were glowing; the sales, however, were disappointing.\nThe book was praised, but the sales were ___.",
     "accepted": [
@@ -1401,7 +1402,7 @@
     "skill": "listening",
     "ruleKey": "listening-dictation",
     "prompt": "Послушай и напиши то, что услышал.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "dictation",
     "en": "The committee postponed the decision until further notice.",
     "accepted": [
@@ -1414,7 +1415,7 @@
     "skill": "listening",
     "ruleKey": "listening-dictation",
     "prompt": "Послушай и напиши то, что услышал.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "dictation",
     "en": "Had she known, she would have acted differently.",
     "accepted": [
@@ -1428,7 +1429,7 @@
     "skill": "listening",
     "ruleKey": "accept-except",
     "prompt": "Послушай и выбери слово, которое прозвучало.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "minimalPair",
     "options": [
       "accept",
@@ -1442,9 +1443,9 @@
     "skill": "grammar",
     "ruleKey": "conditional-inversion",
     "prompt": "Выбери правильный вариант.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
-    "question": "Were it not for her support, the project ___.",
+    "question": "Had it not been for her support, the project ___ last year.",
     "options": [
       "would fail",
       "would have failed",
@@ -1459,7 +1460,7 @@
     "skill": "grammar",
     "ruleKey": "inversion",
     "prompt": "Вставь пропущенное слово.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "gapFill",
     "sentence": "So absorbed ___ she in the book that she missed her stop.",
     "accepted": [
@@ -1472,7 +1473,7 @@
     "skill": "grammar",
     "ruleKey": "correlative-inversion",
     "prompt": "Выбери правильный вариант.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "No sooner had we sat down ___ the music started.",
     "options": [
@@ -1489,9 +1490,9 @@
     "skill": "vocabRecognition",
     "ruleKey": "ephemeral",
     "prompt": "Выбери правильный перевод.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
-    "question": "What does \"ephemeral\" mean?",
+    "question": "Что значит «ephemeral»?",
     "options": [
       "огромный",
       "недолговечный",
@@ -1506,9 +1507,9 @@
     "skill": "vocabRecognition",
     "ruleKey": "ubiquitous",
     "prompt": "Выбери правильный перевод.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
-    "question": "What does \"ubiquitous\" mean?",
+    "question": "Что значит «ubiquitous»?",
     "options": [
       "редкий",
       "опасный",
@@ -1523,9 +1524,9 @@
     "skill": "vocabRecognition",
     "ruleKey": "meticulous",
     "prompt": "Выбери правильный перевод.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
-    "question": "What does \"meticulous\" mean?",
+    "question": "Что значит «meticulous»?",
     "options": [
       "небрежный",
       "добрый",
@@ -1540,7 +1541,7 @@
     "skill": "vocabProduction",
     "ruleKey": "ubiquitous",
     "prompt": "Переведи слово на английский.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "translate",
     "ru": "вездесущий",
     "accepted": [
@@ -1555,7 +1556,7 @@
     "skill": "vocabProduction",
     "ruleKey": "nuance",
     "prompt": "Переведи слово на английский.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "translate",
     "ru": "нюанс; тонкое различие",
     "accepted": [
@@ -1571,7 +1572,7 @@
     "skill": "vocabProduction",
     "ruleKey": "meticulous",
     "prompt": "Переведи слово на английский.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "translate",
     "ru": "скрупулёзный; дотошный",
     "accepted": [
@@ -1586,7 +1587,7 @@
     "skill": "collocations",
     "ruleKey": "vicious-circle",
     "prompt": "Выбери слово, которое подходит по смыслу.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "Poverty and poor education form a vicious ___.",
     "options": [
@@ -1603,7 +1604,7 @@
     "skill": "collocations",
     "ruleKey": "turn-a-blind-eye",
     "prompt": "Выбери слово, которое подходит по смыслу.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "The manager chose to turn a blind ___ to the problem.",
     "options": [
@@ -1620,9 +1621,9 @@
     "skill": "collocations",
     "ruleKey": "to-the-best-of-my-knowledge",
     "prompt": "Вставь пропущенное слово.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "gapFill",
-    "sentence": "To the best of my ___, the meeting has been cancelled.",
+    "sentence": "To the best of my ___, the meeting has been canceled.",
     "accepted": [
       "knowledge",
       "belief",
@@ -1635,7 +1636,7 @@
     "skill": "reading",
     "ruleKey": "reading-comprehension",
     "prompt": "Прочитай и ответь на вопрос.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "The minister's assurances, delivered with studied confidence, did little to calm an already restless public; if anything, the very insistence with which she denied any difficulty suggested that difficulties were precisely what she feared.\nWhat is implied about the minister?",
     "options": [
@@ -1652,7 +1653,7 @@
     "skill": "reading",
     "ruleKey": "reading-comprehension",
     "prompt": "Прочитай и ответь на вопрос.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "choice",
     "question": "Notwithstanding the author's professed neutrality, the choice of adjectives betrays a quiet sympathy for the old regime.\nWhat does the writer conclude about the author?",
     "options": [
@@ -1669,12 +1670,11 @@
     "skill": "reading",
     "ruleKey": "reading-comprehension",
     "prompt": "Прочитай и ответь на вопрос.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "gapFill",
     "sentence": "The negotiations, protracted and acrimonious, ended only when both sides agreed to make concessions.\nThe negotiations ended when both sides agreed to make ___.",
     "accepted": [
       "concessions",
-      "concession",
       "compromises"
     ]
   },
@@ -1684,7 +1684,7 @@
     "skill": "listening",
     "ruleKey": "listening-dictation",
     "prompt": "Послушай и напиши то, что услышал.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "dictation",
     "en": "Her influence was, paradoxically, both ubiquitous and hard to pin down.",
     "accepted": [
@@ -1697,7 +1697,7 @@
     "skill": "listening",
     "ruleKey": "listening-dictation",
     "prompt": "Послушай и напиши то, что услышал.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "dictation",
     "en": "Notwithstanding the setbacks, the team remained resolute.",
     "accepted": [
@@ -1710,7 +1710,7 @@
     "skill": "listening",
     "ruleKey": "thorough-through",
     "prompt": "Послушай и выбери слово, которое прозвучало.",
-    "status": "draft",
+    "status": "reviewed",
     "type": "minimalPair",
     "options": [
       "thorough",

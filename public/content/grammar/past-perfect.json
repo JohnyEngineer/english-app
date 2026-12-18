@@ -34,8 +34,8 @@
       "ru": "Когда мы пришли, фильм уже начался."
     },
     {
-      "en": "I was late because I had left my phone at home.",
-      "ru": "Я опоздал, потому что оставил телефон дома."
+      "en": "I was late because I had missed the bus.",
+      "ru": "Я опоздал, потому что не успел на автобус."
     },
     {
       "en": "It turned out that I had taken the wrong train.",
@@ -58,7 +58,7 @@
       "skill": "grammar",
       "ruleKey": "past-perfect",
       "prompt": "Вставь пропущенное слово.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "gapFill",
       "sentence": "When we arrived, the film ___ already started.",
       "accepted": [
@@ -71,14 +71,14 @@
       "skill": "grammar",
       "ruleKey": "past-perfect",
       "prompt": "Выбери правильный вариант.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "choice",
-      "question": "I was late because I ___ my phone at home.",
+      "question": "When I got to the airport, I realized I ___ my passport at home.",
       "options": [
-        "left",
-        "had left",
         "have left",
-        "was leaving"
+        "had left",
+        "am leaving",
+        "leave"
       ],
       "answerIndex": 1
     },
@@ -88,7 +88,7 @@
       "skill": "grammar",
       "ruleKey": "past-perfect",
       "prompt": "Собери предложение из слов.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "reorder",
       "tokens": [
         "She",
@@ -101,7 +101,9 @@
       ],
       "accepted": [
         "She had already left when I called.",
-        "She had left already when I called."
+        "She had left already when I called.",
+        "When I called, she had already left.",
+        "When I called, she had left already."
       ]
     },
     {
@@ -110,13 +112,14 @@
       "skill": "grammar",
       "ruleKey": "past-perfect",
       "prompt": "Найди слово с ошибкой.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "findError",
-      "sentence": "By the time we got there, the shop already closed.",
-      "errorTokenIndex": 9,
+      "sentence": "By the time we got there, the shop has already closed.",
+      "errorTokenIndex": 8,
       "accepted": [
         "By the time we got there, the shop had already closed.",
-        "By the time we got there, the shop had closed already."
+        "By the time we got there, the shop had closed already.",
+        "By the time we got there, the shop was already closed."
       ]
     },
     {
@@ -125,7 +128,7 @@
       "skill": "grammar",
       "ruleKey": "past-perfect",
       "prompt": "Переведи на английский.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "translate",
       "ru": "Когда я пришёл, она уже ушла.",
       "accepted": [
@@ -140,7 +143,16 @@
         "When I got there, she'd already left.",
         "She'd already left when I came.",
         "She'd already left when I arrived.",
-        "She'd already left when I got there."
+        "She'd already left when I got there.",
+        "When I came, she had already gone.",
+        "When I arrived, she had already gone.",
+        "When I got there, she had already gone.",
+        "When I came, she'd already gone.",
+        "When I arrived, she'd already gone.",
+        "When I got there, she'd already gone.",
+        "She had already gone when I arrived.",
+        "She had already gone when I came.",
+        "She had already gone when I got there."
       ]
     },
     {
@@ -149,7 +161,7 @@
       "skill": "grammar",
       "ruleKey": "past-perfect",
       "prompt": "Перепиши предложение.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "transform",
       "source": "I finished my homework. Then I watched TV.",
       "instruction": "Объедини в одно предложение со словом after (Past Perfect).",
@@ -166,7 +178,7 @@
       "skill": "grammar",
       "ruleKey": "past-perfect",
       "prompt": "Послушай и напиши.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "dictation",
       "en": "I had never seen snow before.",
       "accepted": [
@@ -180,7 +192,7 @@
       "skill": "grammar",
       "ruleKey": "past-perfect",
       "prompt": "Скажи вслух по-английски.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "speakPhrase",
       "ru": "Я понял, что забыл ключи.",
       "accepted": [
@@ -189,7 +201,9 @@
         "I realized I'd forgotten my keys.",
         "I realized that I'd forgotten my keys.",
         "I realized I had left my keys at home.",
-        "I realized I'd left my keys at home."
+        "I realized I'd left my keys at home.",
+        "I realized that I had left my keys at home.",
+        "I realized that I'd left my keys at home."
       ]
     },
     {
@@ -198,7 +212,7 @@
       "skill": "grammar",
       "ruleKey": "past-perfect",
       "prompt": "Послушай и повтори вслух.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "shadow",
       "en": "It turned out that I had taken the wrong train.",
       "accepted": [
@@ -212,12 +226,12 @@
       "skill": "grammar",
       "ruleKey": "past-perfect",
       "prompt": "Расставь предложения по порядку.",
-      "status": "draft",
+      "status": "reviewed",
       "type": "paragraphOrder",
       "sentences": [
         "By the time I reached the station, my train had already left.",
         "I woke up very late that morning.",
-        "My alarm clock had not rung."
+        "My alarm hadn't gone off."
       ],
       "correctOrder": [
         1,
@@ -226,5 +240,5 @@
       ]
     }
   ],
-  "status": "draft"
+  "status": "reviewed"
 }

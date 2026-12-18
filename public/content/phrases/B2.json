@@ -13,7 +13,7 @@
     "topics": [
       "life-stories"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "out-of-nowhere",
@@ -22,14 +22,14 @@
     "kind": "formula",
     "group": "story-telling",
     "example": {
-      "en": "A dog ran out of nowhere.",
-      "ru": "Откуда ни возьмись выбежала собака."
+      "en": "Out of nowhere, a dog ran onto the road.",
+      "ru": "Откуда ни возьмись на дорогу выбежала собака."
     },
     "level": "B2",
     "topics": [
       "life-stories"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "to-make-matters-worse",
@@ -45,7 +45,7 @@
     "topics": [
       "life-stories"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "before-i-knew-it",
@@ -61,6 +61,6 @@
     "topics": [
       "life-stories"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]

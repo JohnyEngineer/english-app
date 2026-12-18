@@ -37,7 +37,7 @@
     "register": "neutral",
     "level": "B1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "coast",
@@ -74,7 +74,7 @@
     "topics": [
       "travel"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "recognize",
@@ -111,7 +111,7 @@
     "register": "neutral",
     "level": "B1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "panic",
@@ -154,7 +154,7 @@
     "topics": [
       "emotions"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "anyway",
@@ -191,7 +191,7 @@
     "topics": [
       "life-stories"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "surprised",
@@ -231,7 +231,7 @@
       "emotions"
     ],
     "pitfall": "surprised at/by, а не «surprised of».",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "turn-out",
@@ -270,7 +270,7 @@
     "topics": [
       "life-stories"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "opinion",
@@ -296,8 +296,8 @@
     ],
     "family": [
       {
-        "en": "opine",
-        "pos": "verb"
+        "en": "opinionated",
+        "pos": "adjective"
       }
     ],
     "forms": [
@@ -308,7 +308,7 @@
     "topics": [
       "politics"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "research",
@@ -345,7 +345,7 @@
       "education"
     ],
     "pitfall": "research — неисчисляемое: «some research», а не «researches».",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "used-to",
@@ -379,7 +379,7 @@
     "level": "B1",
     "topics": [],
     "pitfall": "used to + глагол (раньше делал) — не путать с «be used to + -ing» (привык).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "rest",
@@ -421,7 +421,7 @@
     "topics": [
       "health"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "clear",
@@ -437,9 +437,9 @@
       }
     ],
     "collocations": [
-      "clear idea",
+      "a clear idea",
       "make it clear",
-      "clear sky"
+      "a clear sky"
     ],
     "examples": [
       {
@@ -464,7 +464,7 @@
     "register": "neutral",
     "level": "B1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "mixed",
@@ -506,7 +506,7 @@
     "topics": [
       "emotions"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "balance",
@@ -525,8 +525,8 @@
     ],
     "examples": [
       {
-        "en": "I try to keep a balance between work and life.",
-        "ru": "Я пытаюсь соблюдать баланс между работой и жизнью."
+        "en": "I try to keep a good work-life balance.",
+        "ru": "Я стараюсь сохранять баланс между работой и личной жизнью."
       }
     ],
     "family": [
@@ -547,7 +547,7 @@
     "topics": [
       "work"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "notice",
@@ -588,7 +588,7 @@
     "register": "neutral",
     "level": "B1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "yet",
@@ -624,6 +624,6 @@
     "register": "formal",
     "level": "B1",
     "topics": [],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]
