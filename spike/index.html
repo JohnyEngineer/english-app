@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Проверка iPhone</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Проверка">
+<meta name="theme-color" content="#1e64c8">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  body { font: 16px/1.4 -apple-system, system-ui, sans-serif; margin: 0; padding: 12px; padding-top: max(12px, env(safe-area-inset-top)); background: #f2f4f8; color: #111; }
+  h1 { font-size: 22px; margin: 4px 0 12px; }
+  section { background: #fff; border-radius: 12px; padding: 12px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+  h2 { font-size: 17px; margin: 0 0 8px; }
+  button, select { font: inherit; padding: 8px 12px; margin: 3px 3px 3px 0; border-radius: 8px; border: 1px solid #1e64c8; background: #fff; color: #1e64c8; }
+  button.primary { background: #1e64c8; color: #fff; }
+  .status { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 13px; color: #fff; background: #888; }
+  .status.ok { background: #1a9a4a; } .status.fail { background: #cc2b2b; } .status.na { background: #888; }
+  .out { white-space: pre-wrap; word-break: break-word; font-size: 14px; color: #333; margin: 6px 0; }
+  .hint { font-size: 13px; color: #666; }
+  textarea { width: 100%; box-sizing: border-box; height: 180px; font: 13px monospace; }
+  audio { width: 100%; margin-top: 6px; }
+  .row { margin: 6px 0; }
+</style>
+</head>
+<body>
+<h1>Проверка iPhone</h1>
+<p class="hint">Пройдите разделы сверху вниз, в конце нажмите «Скопировать отчёт» и вставьте текст в чат.</p>
+
+<section id="s-env">
+  <h2>1. Окружение <span class="status na" id="st-env">n/a</span></h2>
+  <div class="out" id="out-env"></div>
+  <div class="hint" id="install-hint"></div>
+</section>
+
+<section id="s-voices">
+  <h2>2. Голоса озвучки <span class="status na" id="st-tts.voices">n/a</span></h2>
+  <div class="out" id="out-voices">Загрузка списка голосов…</div>
+</section>
+
+<section id="s-speak">
+  <h2>3. Озвучка акцентами <span class="status na" id="st-tts.speak">n/a</span></h2>
+  <div class="row">Скорость:
+    <select id="rate">
+      <option value="0.75">0.75</option>
+      <option value="1" selected>1</option>
+      <option value="1.25">1.25</option>
+    </select>
+  </div>
+  <div class="hint">Фраза: «I was about to leave when it started raining.» Нажмите «Сказать», затем оцените.</div>
+  <div id="speak-list"></div>
+  <div class="out" id="out-speak"></div>
+</section>
+
+<section id="s-asr">
+  <h2>4. Распознавание речи <span class="status na" id="st-asr">n/a</span></h2>
+  <div class="hint">Нажмите кнопку и произнесите фразу по-английски. Третью скажите именно с ошибкой.</div>
+  <div id="asr-list"></div>
+  <div class="out" id="out-asr"></div>
+</section>
+
+<section id="s-rec">
+  <h2>5. Запись голоса <span class="status na" id="st-rec">n/a</span></h2>
+  <button id="rec-btn" class="primary">Записать 5 секунд</button>
+  <div class="out" id="out-rec"></div>
+  <audio id="rec-audio" controls hidden></audio>
+</section>
+
+<section id="s-storage">
+  <h2>6. Хранилище <span class="status na" id="st-storage">n/a</span></h2>
+  <div class="out" id="out-storage">Проверка…</div>
+  <div class="hint">Закройте страницу (или иконку) и откройте снова: «Первое открытие» должно остаться прежним.</div>
+</section>
+
+<section id="s-install">
+  <h2>Как установить на главный экран</h2>
+  <div class="out">1. Откройте эту страницу в Safari.
+2. Нажмите «Поделиться» (квадрат со стрелкой).
+3. Выберите «На экран Домой» и нажмите «Добавить».
+4. Откройте приложение с иконки «Проверка» и снова пройдите проверки (раздел 1 должен показать режим приложения: да).</div>
+</section>
+
+<section id="s-report">
+  <h2>Отчёт</h2>
+  <button id="copy-btn" class="primary">Скопировать отчёт</button>
+  <div class="out" id="out-copy"></div>
+  <textarea id="report-ta" readonly hidden></textarea>
+</section>
+
+<script>
+'use strict';
+
+var KEYS = ['env', 'tts.voices', 'tts.speak', 'asr', 'rec', 'storage'];
+var results = {};
+
+function setResult(key, status, detail) {
+  results[key] = { status: status, detail: detail };
+  var el = document.getElementById('st-' + key);
+  if (el) {
+    el.textContent = status;
+    el.className = 'status ' + (status === 'n/a' ? 'na' : status);
+  }
+}
+
+function $(id) { return document.getElementById(id); }
+function oneLine(s) { return String(s).replace(/\s*\n\s*/g, ' | '); }
+
+function buildReport() {
+  return KEYS.map(function (k) {
+    var r = results[k] || { status: 'n/a', detail: 'не проверено' };
+    return k + ': ' + r.status + ' — ' + oneLine(r.detail);
+  }).join('\n');
+}
+
+/* ---------- 1. env ---------- */
+function checkEnv() {
+  var standalone = false;
+  try { standalone = window.matchMedia('(display-mode: standalone)').matches; } catch (e) {}
+  var navStandalone = (typeof navigator.standalone === 'undefined') ? 'undefined' : String(navigator.standalone);
+  var isApp = standalone || navigator.standalone === true;
+  var secure = window.isSecureContext;
+  var detail = 'UA=' + navigator.userAgent +
+    '; display-mode:standalone=' + standalone +
+    '; navigator.standalone=' + navStandalone +
+    '; режим приложения=' + (isApp ? 'да' : 'нет') +
+    '; HTTPS/secure=' + secure;
+  $('out-env').textContent =
+    'Браузер: ' + navigator.userAgent + '\n' +
+    'Режим приложения (с иконки): ' + (isApp ? 'да' : 'нет') + '\n' +
+    'display-mode: standalone = ' + standalone + '; navigator.standalone = ' + navStandalone + '\n' +
+    'Безопасный контекст (HTTPS): ' + (secure ? 'да' : 'нет');
+  if (!isApp) {
+    $('install-hint').textContent = 'Страница открыта не с иконки. Чтобы установить: Поделиться → «На экран Домой», затем откройте с иконки и повторите проверку.';
+  }
+  setResult('env', secure ? 'ok' : 'fail', detail);
+}
+
+/* ---------- 2. tts.voices ---------- */
+var enVoices = [];
+
+function listVoices() {
+  var all = [];
+  try { all = window.speechSynthesis.getVoices() || []; } catch (e) {}
+  enVoices = all.filter(function (v) { return /^en([-_]|$)/i.test(v.lang); });
+  return all.length;
+}
+
+function renderVoices(total) {
+  if (!enVoices.length) {
+    $('out-voices').textContent = 'Английских голосов нет (всего голосов: ' + total + ').';
+    setResult('tts.voices', 'fail', 'английских голосов нет; всего голосов: ' + total);
+    return;
+  }
+  var lines = enVoices.map(function (v) {
+    return v.name + ' (' + v.lang + ', ' + (v.localService ? 'локальный' : 'сетевой') + ')';
+  });
+  $('out-voices').textContent = 'Английских голосов: ' + enVoices.length + '\n' + lines.join('\n');
+  setResult('tts.voices', 'ok', enVoices.length + ' шт.: ' + lines.join('; '));
+}
+
+function checkVoices() {
+  if (!('speechSynthesis' in window)) {
+    $('out-voices').textContent = 'Озвучка (speechSynthesis) не поддерживается.';
+    setResult('tts.voices', 'fail', 'speechSynthesis не поддерживается');
+    return;
+  }
+  var done = false;
+  function finish() {
+    if (done) return;
+    done = true;
+    renderVoices(listVoices());
+  }
+  if (listVoices() > 0) { finish(); return; }
+  window.speechSynthesis.addEventListener('voiceschanged', function () {
+    if (listVoices() > 0) finish(); else if (!done) { /* ждём таймаут */ }
+  });
+  setTimeout(finish, 3000);
+}
+
+/* ---------- 3. tts.speak ---------- */
+var ACCENTS = ['en-US', 'en-GB', 'en-AU', 'en-IE', 'en-ZA', 'en-IN'];
+var PHRASE = 'I was about to leave when it started raining.';
+var speakRatings = {};
+
+function pickVoice(lang) {
+  var all = [];
+  try { all = window.speechSynthesis.getVoices() || []; } catch (e) {}
+  var norm = function (l) { return l.replace('_', '-').toLowerCase(); };
+  for (var i = 0; i < all.length; i++) if (norm(all[i].lang) === lang.toLowerCase()) return all[i];
+  return null;
+}
+
+function updateSpeakResult() {
+  var parts = [], bad = 0, good = 0;
+  ACCENTS.forEach(function (a) {
+    var r = speakRatings[a];
+    if (r) { parts.push(a + '=' + r); if (r.indexOf('плохо') === 0) bad++; else good++; }
+  });
+  $('out-speak').textContent = parts.join('\n');
+  if (!parts.length) { setResult('tts.speak', 'n/a', 'не проверено'); return; }
+  setResult('tts.speak', bad ? 'fail' : 'ok', parts.join('; '));
+}
+
+function buildSpeakUI() {
+  var box = $('speak-list');
+  ACCENTS.forEach(function (lang) {
+    var row = document.createElement('div');
+    row.className = 'row';
+    var label = document.createElement('b');
+    label.textContent = lang + ' ';
+    var say = document.createElement('button');
+    say.textContent = 'Сказать';
+    var good = document.createElement('button');
+    good.textContent = 'Слышно нормально';
+    var bad = document.createElement('button');
+    bad.textContent = 'Плохо';
+    var rate = function () { return $('rate').value; };
+    say.onclick = function () {
+      if (!('speechSynthesis' in window)) { $('out-speak').textContent = 'Озвучка не поддерживается.'; setResult('tts.speak', 'fail', 'speechSynthesis не поддерживается'); return; }
+      try {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(PHRASE);
+        u.lang = lang;
+        u.rate = Number(rate());
+        var v = pickVoice(lang);
+        if (v) u.voice = v;
+        u.onerror = function (ev) { $('out-speak').textContent = 'Ошибка озвучки (' + lang + '): ' + (ev.error || 'неизвестно'); };
+        window.speechSynthesis.speak(u);
+        if (!v) $('out-speak').textContent = 'Для ' + lang + ' нет отдельного голоса — используется голос по умолчанию.';
+      } catch (e) {
+        $('out-speak').textContent = 'Ошибка озвучки: ' + e;
+      }
+    };
+    good.onclick = function () { speakRatings[lang] = 'нормально (скорость ' + rate() + ')'; updateSpeakResult(); };
+    bad.onclick = function () { speakRatings[lang] = 'плохо (скорость ' + rate() + ')'; updateSpeakResult(); };
+    row.appendChild(label); row.appendChild(say); row.appendChild(good); row.appendChild(bad);
+    box.appendChild(row);
+  });
+}
+
+/* ---------- 4. asr ---------- */
+var ASR_TASKS = [
+  { id: 'a1', text: 'I made a decision yesterday', note: '' },
+  { id: 'a2', text: 'She has been working here since May', note: '' },
+  { id: 'a3', text: 'He go to work every day', note: ' (с ошибкой, как написано)' }
+];
+var asrData = {};
+var asrBusy = false;
+
+var ASR_ERRORS = {
+  'not-allowed': 'Доступ к микрофону или распознаванию запрещён. Разрешите в Настройки → Safari → Микрофон (и Настройки → Конфиденциальность → Распознавание речи).',
+  'service-not-allowed': 'Служба распознавания речи отключена. Включите Диктовку: Настройки → Основные → Клавиатура → Включение диктовки.',
+  'no-speech': 'Речь не услышана. Попробуйте ещё раз, говорите ближе к микрофону.',
+  'network': 'Ошибка сети: распознавание требует интернета.',
+  'audio-capture': 'Микрофон не найден или недоступен.',
+  'aborted': 'Распознавание прервано.',
+  'language-not-supported': 'Язык не поддерживается.'
+};
+
+function updateAsrResult() {
+  var lines = [], got = 0, errs = 0;
+  ASR_TASKS.forEach(function (t) {
+    var d = asrData[t.id];
+    if (!d) return;
+    if (d.error) { errs++; lines.push(t.text + ' → ошибка ' + d.error); return; }
+    got++;
+    var s = t.text + ' → ' + d.alts.map(function (a) { return '"' + a.t + '" (' + a.c + ')'; }).join(' / ');
+    if (t.id === 'a3') s += ' ; исправил go→goes: ' + (d.corrected ? 'да' : 'нет');
+    lines.push(s);
+  });
+  $('out-asr').textContent = lines.join('\n');
+  if (!lines.length) { setResult('asr', 'n/a', 'не проверено'); return; }
+  setResult('asr', got > 0 ? 'ok' : 'fail', lines.join('; '));
+}
+
+function runAsr(task, btn) {
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { return; }
+  if (asrBusy) return;
+  asrBusy = true;
+  var rec;
+  try {
+    rec = new SR();
+    rec.lang = 'en-US';
+    rec.maxAlternatives = 3;
+    rec.interimResults = false;
+    rec.continuous = false;
+  } catch (e) {
+    asrBusy = false;
+    asrData[task.id] = { error: 'конструктор: ' + e };
+    $('out-asr').textContent = 'Не удалось создать распознаватель: ' + e;
+    updateAsrResult();
+    return;
+  }
+  var gotResult = false;
+  btn.textContent = 'Слушаю…';
+  rec.onresult = function (ev) {
+    gotResult = true;
+    var res = ev.results[0], alts = [];
+    for (var i = 0; i < res.length; i++) alts.push({ t: res[i].transcript, c: (res[i].confidence || 0).toFixed(2) });
+    var d = { alts: alts };
+    if (task.id === 'a3') d.corrected = alts.some(function (a) { return /\bgoes\b/i.test(a.t); });
+    asrData[task.id] = d;
+    updateAsrResult();
+  };
+  rec.onerror = function (ev) {
+    gotResult = true;
+    var code = ev.error || 'unknown';
+    asrData[task.id] = { error: code };
+    updateAsrResult();
+    $('out-asr').textContent += '\n' + (ASR_ERRORS[code] || ('Ошибка распознавания: ' + code));
+  };
+  rec.onend = function () {
+    asrBusy = false;
+    btn.textContent = 'Сказать: ' + task.text;
+    if (!gotResult) {
+      asrData[task.id] = { error: 'нет результата' };
+      updateAsrResult();
+      $('out-asr').textContent += '\nРезультата нет. Попробуйте ещё раз.';
+    }
+  };
+  try { rec.start(); } catch (e) {
+    asrBusy = false;
+    btn.textContent = 'Сказать: ' + task.text;
+    asrData[task.id] = { error: 'start: ' + e };
+    updateAsrResult();
+  }
+}
+
+function buildAsrUI() {
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    $('asr-list').textContent = 'Распознавание речи (webkitSpeechRecognition) не поддерживается в этом браузере.';
+    setResult('asr', 'fail', 'webkitSpeechRecognition не поддерживается');
+    return;
+  }
+  ASR_TASKS.forEach(function (t) {
+    var row = document.createElement('div');
+    row.className = 'row';
+    var b = document.createElement('button');
+    b.textContent = 'Сказать: ' + t.text;
+    b.onclick = function () { runAsr(t, b); };
+    row.appendChild(b);
+    if (t.note) { var n = document.createElement('span'); n.className = 'hint'; n.textContent = t.note; row.appendChild(n); }
+    $('asr-list').appendChild(row);
+  });
+}
+
+/* ---------- 5. rec ---------- */
+function pickMime() {
+  if (typeof MediaRecorder === 'undefined') return null;
+  var cands = ['audio/mp4', 'audio/webm'];
+  for (var i = 0; i < cands.length; i++) {
+    try { if (MediaRecorder.isTypeSupported(cands[i])) return cands[i]; } catch (e) {}
+  }
+  return '';
+}
+
+function initRec() {
+  var btn = $('rec-btn');
+  if (typeof MediaRecorder === 'undefined' || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    btn.disabled = true;
+    $('out-rec').textContent = 'Запись (MediaRecorder / getUserMedia) не поддерживается.';
+    setResult('rec', 'fail', 'MediaRecorder или getUserMedia не поддерживается');
+    return;
+  }
+  btn.onclick = function () {
+    btn.disabled = true;
+    $('out-rec').textContent = 'Запрашиваю микрофон…';
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      var mime = pickMime();
+      var mr;
+      try { mr = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
+      catch (e) {
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        btn.disabled = false;
+        $('out-rec').textContent = 'Не удалось начать запись: ' + e;
+        setResult('rec', 'fail', 'MediaRecorder ошибка: ' + e);
+        return;
+      }
+      var chunks = [];
+      mr.ondataavailable = function (ev) { if (ev.data && ev.data.size) chunks.push(ev.data); };
+      mr.onerror = function (ev) { $('out-rec').textContent = 'Ошибка записи: ' + (ev.error || ev); };
+      mr.onstop = function () {
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        btn.disabled = false;
+        var type = mr.mimeType || mime || 'audio/mp4';
+        var blob = new Blob(chunks, { type: type });
+        var a = $('rec-audio');
+        a.src = URL.createObjectURL(blob);
+        a.hidden = false;
+        var d = 'mimeType=' + type + '; размер=' + blob.size + ' байт';
+        $('out-rec').textContent = 'Готово. ' + d + '\nНажмите play и проверьте, что слышен ваш голос.';
+        setResult('rec', blob.size > 0 ? 'ok' : 'fail', d);
+      };
+      mr.start();
+      var left = 5;
+      $('out-rec').textContent = 'Идёт запись… ' + left + ' с (mime: ' + (mime || 'по умолчанию') + ')';
+      var timer = setInterval(function () {
+        left--;
+        if (left > 0) { $('out-rec').textContent = 'Идёт запись… ' + left + ' с'; }
+        else { clearInterval(timer); if (mr.state !== 'inactive') mr.stop(); }
+      }, 1000);
+    }).catch(function (err) {
+      btn.disabled = false;
+      var name = err && err.name ? err.name : String(err);
+      var msg = (name === 'NotAllowedError' || name === 'SecurityError')
+        ? 'Доступ к микрофону запрещён. Разрешите в Настройки → Safari → Микрофон и перезагрузите страницу.'
+        : (name === 'NotFoundError' ? 'Микрофон не найден.' : 'Не удалось получить микрофон: ' + name);
+      $('out-rec').textContent = msg;
+      setResult('rec', 'fail', 'getUserMedia: ' + name);
+    });
+  };
+}
+
+/* ---------- 6. storage ---------- */
+function openDb() {
+  return new Promise(function (resolve, reject) {
+    var req = indexedDB.open('spike-db', 1);
+    req.onupgradeneeded = function () { req.result.createObjectStore('kv'); };
+    req.onsuccess = function () { resolve(req.result); };
+    req.onerror = function () { reject(req.error); };
+  });
+}
+
+function idbGetSet(db) {
+  return new Promise(function (resolve, reject) {
+    var tx = db.transaction('kv', 'readwrite');
+    var store = tx.objectStore('kv');
+    var g = store.get('firstSeenAt');
+    g.onsuccess = function () {
+      if (g.result) { resolve({ value: g.result, fresh: false }); return; }
+      var now = new Date().toISOString();
+      store.put(now, 'firstSeenAt');
+      tx.oncomplete = function () { resolve({ value: now, fresh: true }); };
+    };
+    tx.onerror = function () { reject(tx.error); };
+  });
+}
+
+function checkStorage() {
+  var lines = [], det = [], failed = false;
+  var chain = Promise.resolve();
+
+  chain = chain.then(function () {
+    if (!window.indexedDB) { failed = true; lines.push('IndexedDB: не поддерживается'); det.push('IndexedDB не поддерживается'); return; }
+    return openDb().then(idbGetSet).then(function (r) {
+      lines.push('Первое открытие: ' + r.value + (r.fresh ? ' (только что записано)' : ' (сохранено с прошлого раза)'));
+      det.push('firstSeenAt=' + r.value + ' ' + (r.fresh ? 'новая запись' : 'сохранилась с прошлого раза'));
+    }).catch(function (e) { failed = true; lines.push('IndexedDB ошибка: ' + e); det.push('IndexedDB ошибка: ' + e); });
+  });
+
+  chain = chain.then(function () {
+    if (!navigator.storage || !navigator.storage.persist) { lines.push('storage.persist: не поддерживается'); det.push('persist не поддерживается'); return; }
+    return navigator.storage.persisted().then(function (before) {
+      return navigator.storage.persist().then(function (granted) {
+        lines.push('persisted до: ' + before + '; persist() вернул: ' + granted);
+        det.push('persisted до=' + before + ', persist()=' + granted);
+      });
+    }).catch(function (e) { lines.push('persist ошибка: ' + e); det.push('persist ошибка: ' + e); });
+  });
+
+  chain = chain.then(function () {
+    if (!navigator.storage || !navigator.storage.estimate) { lines.push('storage.estimate: не поддерживается'); det.push('estimate не поддерживается'); return; }
+    return navigator.storage.estimate().then(function (est) {
+      var mb = function (n) { return (n / 1048576).toFixed(1) + ' МБ'; };
+      lines.push('Использовано: ' + mb(est.usage || 0) + ' из ' + mb(est.quota || 0));
+      det.push('usage=' + mb(est.usage || 0) + ', quota=' + mb(est.quota || 0));
+    }).catch(function (e) { lines.push('estimate ошибка: ' + e); det.push('estimate ошибка: ' + e); });
+  });
+
+  chain.then(function () {
+    $('out-storage').textContent = lines.join('\n');
+    setResult('storage', failed ? 'fail' : 'ok', det.join('; '));
+  });
+}
+
+/* ---------- отчёт ---------- */
+function initReport() {
+  $('copy-btn').onclick = function () {
+    var text = buildReport();
+    var ta = $('report-ta');
+    function fallback(why) {
+      ta.value = text;
+      ta.hidden = false;
+      ta.focus();
+      ta.select();
+      $('out-copy').textContent = 'Не удалось скопировать автоматически' + (why ? ' (' + why + ')' : '') + '. Выделите текст ниже и скопируйте вручную.';
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          ta.value = text;
+          ta.hidden = true;
+          $('out-copy').textContent = 'Отчёт скопирован. Вставьте его в чат.';
+        }).catch(function (e) { fallback(e && e.name); });
+      } else {
+        fallback('Clipboard API недоступен');
+      }
+    } catch (e) { fallback(e && e.name); }
+  };
+}
+
+/* ---------- старт ---------- */
+function safe(fn) { try { fn(); } catch (e) { console.error(e); } }
+
+safe(checkEnv);
+safe(checkVoices);
+safe(buildSpeakUI);
+safe(buildAsrUI);
+safe(initRec);
+safe(checkStorage);
+safe(initReport);
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function (e) { console.warn('SW:', e); });
+  });
+}
+</script>
+</body>
+</html>
