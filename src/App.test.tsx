@@ -1,8 +1,15 @@
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { vi } from 'vitest'
 import App from './App'
 import { db } from './db/db'
 import { saveProfile, type Profile } from './db/kv'
+
+// раздел «Грамматика» читает индекс материала; сеть в тесте недоступна
+vi.mock('./content/loader', async () => ({
+  ...(await vi.importActual<typeof import('./content/loader')>('./content/loader')),
+  loadIndex: async () => ({ version: 1, topics: [], units: [], texts: [], grammar: [] }),
+}))
 
 const profile: Profile = {
   goal: 'travel',
