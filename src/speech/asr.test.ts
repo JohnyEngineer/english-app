@@ -108,7 +108,7 @@ describe('recognizeOnce', () => {
     await assertion
     await p.catch((e) => {
       expect(e).toBeInstanceOf(AsrError)
-      expect(e.userMessage).toBe('Не получилось распознать — попробуй ещё раз')
+      expect(e.userMessage).toBe('Не получилось распознать — попробуй ещё раз.')
     })
     expect(starts).toHaveLength(2)
   })
@@ -129,12 +129,12 @@ describe('recognizeOnce', () => {
   })
 
   it.each([
-    ['not-allowed', 'not-allowed', 'Разреши доступ к микрофону в настройках Safari'],
-    ['service-not-allowed', 'not-allowed', 'Разреши доступ к микрофону в настройках Safari'],
-    ['no-speech', 'no-speech', 'Ничего не услышал — попробуй ещё раз'],
-    ['network', 'network', 'Распознавание речи требует интернета'],
-    ['language-not-supported', 'other', 'Не получилось распознать — попробуй ещё раз'],
-    ['audio-capture', 'other', 'Не получилось распознать — попробуй ещё раз'],
+    ['not-allowed', 'not-allowed', 'Разреши доступ к микрофону в настройках Safari.'],
+    ['service-not-allowed', 'not-allowed', 'Разреши доступ к микрофону в настройках Safari.'],
+    ['no-speech', 'no-speech', 'Ничего не слышно — попробуй ещё раз.'],
+    ['network', 'network', 'Для распознавания речи нужен интернет. Проверь подключение.'],
+    ['language-not-supported', 'other', 'Не получилось распознать — попробуй ещё раз.'],
+    ['audio-capture', 'other', 'Не получилось распознать — попробуй ещё раз.'],
   ])('maps %s to code %s', async (err, code, msg) => {
     const { recognizeOnce } = await load()
     scripts.push({ error: err })
@@ -159,7 +159,7 @@ describe('recognizeOnce', () => {
     const { recognizeOnce } = await load()
     await expect(recognizeOnce()).rejects.toMatchObject({
       code: 'unsupported',
-      userMessage: 'Распознавание речи не поддерживается на этом устройстве',
+      userMessage: 'Распознавание речи не поддерживается на этом устройстве.',
     })
   })
 

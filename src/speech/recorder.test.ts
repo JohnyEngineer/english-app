@@ -90,7 +90,7 @@ describe('startRecording', () => {
     )
     const { startRecording } = await import('./recorder')
     await expect(startRecording()).rejects.toMatchObject({
-      userMessage: 'Разреши доступ к микрофону в настройках Safari',
+      userMessage: 'Разреши доступ к микрофону в настройках Safari.',
     })
   })
 })
@@ -121,7 +121,7 @@ describe('startRecording failure handling', () => {
     FakeMediaRecorder.last!.state = 'inactive'
     await expect(rec.stop()).rejects.toMatchObject({
       name: 'RecorderError',
-      userMessage: 'Запись прервалась — попробуй ещё раз',
+      userMessage: 'Запись прервалась — попробуй ещё раз.',
     })
     expect(stopTrack).toHaveBeenCalledTimes(1)
   })

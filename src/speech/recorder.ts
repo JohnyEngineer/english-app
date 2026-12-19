@@ -18,12 +18,12 @@ export function pickMimeType(isSupported: (t: string) => boolean): string | unde
 
 export async function startRecording(): Promise<{ mimeType: string; stop(): Promise<Blob> }> {
   if (isAsrActive()) {
-    throw new RecorderError('Подожди, пока закончится распознавание речи, и попробуй ещё раз')
+    throw new RecorderError('Подожди, пока закончится распознавание речи, и попробуй ещё раз.')
   }
   const MR = (globalThis as { MediaRecorder?: typeof MediaRecorder }).MediaRecorder
   const devices = typeof navigator !== 'undefined' ? navigator.mediaDevices : undefined
   if (!MR || !devices?.getUserMedia) {
-    throw new RecorderError('Запись голоса не поддерживается на этом устройстве')
+    throw new RecorderError('Запись голоса не поддерживается на этом устройстве.')
   }
   let stream: MediaStream
   try {
@@ -31,7 +31,7 @@ export async function startRecording(): Promise<{ mimeType: string; stop(): Prom
   } catch (e) {
     const denied = e instanceof Error && (e.name === 'NotAllowedError' || e.name === 'SecurityError')
     throw new RecorderError(
-      denied ? 'Разреши доступ к микрофону в настройках Safari' : 'Не удалось включить микрофон — попробуй ещё раз',
+      denied ? 'Разреши доступ к микрофону в настройках Safari.' : 'Не удалось включить микрофон — попробуй ещё раз.',
     )
   }
   let released = false
@@ -48,7 +48,7 @@ export async function startRecording(): Promise<{ mimeType: string; stop(): Prom
     recorder.ondataavailable = (e) => {
       if (e.data && e.data.size > 0) chunks.push(e.data)
     }
-    const interrupted = () => new RecorderError('Запись прервалась — попробуй ещё раз')
+    const interrupted = () => new RecorderError('Запись прервалась — попробуй ещё раз.')
     let failed = false
     let pendingReject: ((e: RecorderError) => void) | undefined
     let stopPromise: Promise<Blob> | undefined
@@ -80,7 +80,7 @@ export async function startRecording(): Promise<{ mimeType: string; stop(): Prom
     }
   } catch {
     release()
-    throw new RecorderError('Не удалось начать запись — попробуй ещё раз')
+    throw new RecorderError('Не удалось начать запись — попробуй ещё раз.')
   }
 }
 
