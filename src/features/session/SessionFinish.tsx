@@ -3,7 +3,7 @@ import { db } from '../../db/db'
 import { streak } from '../../practice/streak'
 import { ButtonLink } from '../../ui/Button'
 import { CheckIcon } from '../../ui/icons'
-import { plural } from '../cards/cardText'
+import { plural } from '../../lib/plural'
 
 /** Экран после занятия: серия дней и путь на главную. */
 export function SessionFinish({ date }: { date: string }) {

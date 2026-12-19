@@ -9,8 +9,8 @@ import { Badge } from '../../ui/Badge'
 import { Card } from '../../ui/Card'
 import { LevelBars } from '../../ui/LevelBars'
 import { ListGroup, ListRow } from '../../ui/List'
-import { plural } from '../cards/cardText'
-import { statusOf } from '../words/WordsScreen'
+import { plural } from '../../lib/plural'
+import { statusOf } from '../../srs/itemStatus'
 import './progress.css'
 
 const CALENDAR_DAYS = 30

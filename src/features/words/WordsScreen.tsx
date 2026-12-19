@@ -5,6 +5,7 @@ import { db, type CardRow } from '../../db/db'
 import { levelFor } from '../../level/material'
 import { useProfile } from '../../profile'
 import { introduceItem, setKnown } from '../../srs/cards'
+import { statusOf, type ItemStatus } from '../../srs/itemStatus'
 import { Badge } from '../../ui/Badge'
 import { Button } from '../../ui/Button'
 import { ListGroup, ListRow } from '../../ui/List'
@@ -16,20 +17,10 @@ import { QuickSort } from '../cards/QuickSort'
 import { WordDetails } from '../cards/WordDetails'
 import '../cards/cards.css'
 
-/** Выученным считается элемент, у которого стабильность карточки не меньше 21 дня или он отмечен как известный. */
-export const LEARNED_STABILITY_DAYS = 21
 /** Сколько результатов показывается сразу. */
 const PAGE = 100
 /** Сколько слов в одной быстрой сортировке. */
 export const QUICK_SORT_SIZE = 20
-
-type Status = 'new' | 'learning' | 'learned'
-
-export function statusOf(cards: CardRow[] | undefined): Status {
-  if (!cards || cards.length === 0) return 'new'
-  const learned = cards.some((c) => c.known || c.fsrs.stability >= LEARNED_STABILITY_DAYS)
-  return learned ? 'learned' : 'learning'
-}
 
 const norm = (s: string) => s.toLowerCase().replaceAll('ё', 'е').trim()
 
@@ -37,7 +28,7 @@ function matches(item: Item, q: string): boolean {
   return norm(item.en).includes(q) || norm(ruText(item)).includes(q)
 }
 
-function StatusBadge({ status }: { status: Status }) {
+function StatusBadge({ status }: { status: ItemStatus }) {
   return status === 'learned' ? <Badge tone="done">Выучено</Badge> : <Badge tone={status} />
 }
 

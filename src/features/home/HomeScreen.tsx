@@ -16,7 +16,7 @@ import { Card } from '../../ui/Card'
 import { CheckIcon, PlayIcon } from '../../ui/icons'
 import { ListGroup, ListRow } from '../../ui/List'
 import { Tile } from '../../ui/Tile'
-import { plural } from '../cards/cardText'
+import { plural } from '../../lib/plural'
 import { blockMinutes, blockTitle } from '../session/blockInfo'
 import './home.css'
 
