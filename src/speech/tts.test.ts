@@ -174,4 +174,10 @@ describe('pickableVoices', () => {
     expect(pickableVoices([sam, zar, eloq])).toEqual([sam])
     expect(pickableVoices([sam, zar, eloq], zar.voiceURI)).toEqual([sam, zar])
   })
+  it('recognizes localized names and eloquence voices without an Apple voiceURI (desktop Safari/Chrome)', () => {
+    const dan = v('Дэниэл', 'en-GB', 'Дэниэл')
+    const odd = ['Бах', 'Виолончель', 'Воббл', 'Колокольчик', 'Прыг-скок', 'Триноид', 'Шутник', 'Eddy (английский (Великобритания))', 'Grandma (English (United States))']
+      .map((n) => v(n, 'en-US', n))
+    expect(pickableVoices([dan, ...odd])).toEqual([dan])
+  })
 })

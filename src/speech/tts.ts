@@ -20,7 +20,12 @@ const NOVELTY = [
   'плохие новости', 'хорошие новости', 'пузырьки', 'колокола', 'колокольчики', 'виолончели',
   'орган', 'шепот', 'шёпот', 'бух', 'бэ', 'альберт', 'фред', 'джуниор', 'ральф', 'тринойды',
   'зарвокс', 'шут', 'суперзвезда', 'качели', 'бе-е-е',
+  // так их называют Safari и Chrome на Mac с русским интерфейсом
+  'бах', 'виолончель', 'воббл', 'колокольчик', 'кэти', 'прыг-скок', 'триноид', 'шутник',
 ]
+
+// голоса Eloquence: на iPhone узнаются по voiceURI, на Mac — по имени («Eddy (английский (Великобритания))»)
+const ELOQUENCE = ['eddy', 'flo', 'grandma', 'grandpa', 'reed', 'rocko', 'sandy', 'shelley']
 
 function normLang(lang: string): string {
   return lang.replace('_', '-').toLowerCase()
@@ -33,7 +38,9 @@ function isNovelty(v: SpeechSynthesisVoice): boolean {
     ? uri.slice('com.apple.speech.synthesis.voice.'.length)
     : ''
   const name = (v.name ?? '').toLowerCase()
-  return NOVELTY.some((n) => name === n || (tail !== '' && tail === n.replace(/ /g, '')))
+  const base = name.split(' (')[0].trim()
+  if (ELOQUENCE.includes(base)) return true
+  return NOVELTY.some((n) => name === n || base === n || (tail !== '' && tail === n.replace(/ /g, '')))
 }
 
 /** Голоса для выбора в настройках: без «шуточных» голосов iOS; уже выбранный голос остаётся в списке. */
