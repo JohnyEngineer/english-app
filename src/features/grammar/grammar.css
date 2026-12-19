@@ -1,0 +1,80 @@
+/* Грамматика. Раскладка экранов; только токены из src/ui/theme.css. */
+.grammar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+.grammar-level {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+.grammar-level-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.grammar-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.grammar-badges {
+  display: flex;
+  gap: var(--s-2);
+}
+.grammar-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.grammar-table-wrap {
+  overflow-x: auto;
+}
+.grammar-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  font-size: var(--t-sm);
+  line-height: var(--lh-sm);
+}
+.grammar-table th,
+.grammar-table td {
+  padding: var(--s-2) var(--s-3);
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.grammar-table th {
+  color: var(--ink-2);
+  font-weight: 650;
+}
+.grammar-examples,
+.grammar-pitfalls {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.grammar-pitfalls {
+  padding-left: var(--s-4);
+  list-style: disc;
+}
+.grammar-example {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+.grammar-en {
+  display: block;
+  font-size: var(--t-read);
+  line-height: var(--lh-cap);
+}
+.grammar-ru {
+  display: block;
+  margin-top: var(--s-1);
+}

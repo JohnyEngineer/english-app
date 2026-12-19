@@ -1,5 +1,7 @@
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { ReviewScreen } from './features/cards/ReviewScreen'
+import { GrammarList } from './features/grammar/GrammarList'
+import { GrammarTopicScreen } from './features/grammar/GrammarTopicScreen'
 import { HomeScreen } from './features/home/HomeScreen'
 import { LevelTest } from './features/onboarding/LevelTest'
 import { Onboarding } from './features/onboarding/Onboarding'
@@ -37,8 +39,8 @@ export function AppRoutes() {
         <Route path="words" element={<WordsScreen />} />
         <Route path="topics" element={<P.Topics />} />
         <Route path="topics/:unitId" element={<P.Unit />} />
-        <Route path="grammar" element={<P.Grammar />} />
-        <Route path="grammar/:id" element={<P.GrammarTopic />} />
+        <Route path="grammar" element={<GrammarList />} />
+        <Route path="grammar/:id" element={<GrammarTopicScreen />} />
         <Route path="reading" element={<P.Reading />} />
         <Route path="reading/:id" element={<P.ReadingText />} />
         <Route path="progress" element={<P.Progress />} />
