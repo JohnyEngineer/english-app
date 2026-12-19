@@ -33,11 +33,57 @@ export function markedAnswer(matched: string, diff: readonly DiffToken[]): React
   })
 }
 
-export function MineDiff({ result }: { result: CheckResult }) {
+const take = (raw: readonly string[], at: number, text: string): string | undefined => {
+  const r = raw[at]
+  if (r === undefined) return undefined
+  const w = words(r)
+  return w.length === 1 && w[0] === text ? r : undefined
+}
+
+/**
+ * Правки для показа: слова ученика — так, как он их написал (заглавные, знаки), пропущенные — как в эталоне.
+ * `diff` сравнивает нормализованные слова; где сопоставить с исходным текстом нельзя (сокращения и т. п.),
+ * дальше остаются нормализованные слова.
+ */
+export function displayDiff(diff: readonly DiffToken[], answer: string, matched: string): DiffToken[] {
+  const a = answer.split(/\s+/).filter(Boolean)
+  const e = matched.split(/\s+/).filter(Boolean)
+  let i = 0
+  let j = 0
+  let okA = true
+  let okE = true
+  return diff.map((t) => {
+    let shown = t.text
+    // сторона эталона: same, missing и wrong (wrong стоит на месте слова эталона)
+    if (t.kind !== 'extra') {
+      if (t.kind === 'wrong') j++
+      else {
+        const r = okE ? take(e, j, t.text) : undefined
+        if (r === undefined) okE = false
+        else {
+          j++
+          if (t.kind === 'missing') shown = r.replace(/[.,!?;:…]+$/u, '')
+        }
+      }
+    }
+    // сторона ученика: same, extra, wrong
+    if (t.kind !== 'missing') {
+      const r = okA ? take(a, i, t.text) : undefined
+      if (r === undefined) okA = false
+      else {
+        i++
+        shown = r
+      }
+    }
+    return shown === t.text ? t : { ...t, text: shown }
+  })
+}
+
+export function MineDiff({ result, answer }: { result: CheckResult; answer: string }) {
   return (
     <>
       <span className="caption">Твой ответ</span>
-      <DiffText tokens={result.diff} outcome={result.outcome} />
+      <DiffText tokens={displayDiff(result.diff, answer, result.matched)} outcome={result.outcome} />
     </>
   )
 }
@@ -52,7 +98,7 @@ export function checkVerdict(
   if (r.note) v.note = r.note
   if (r.outcome !== 'correct') {
     v.correct = opts.correct ? opts.correct(r.matched) : markedAnswer(r.matched, r.diff)
-    v.mine = opts.mine ?? <MineDiff result={r} />
+    v.mine = opts.mine ?? <MineDiff result={r} answer={answer} />
   }
   return v
 }

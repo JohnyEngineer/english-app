@@ -16,13 +16,18 @@ const RATINGS: { label: string; outcome: CheckOutcome }[] = [
   { label: 'Не получилось', outcome: 'wrong' },
 ]
 
-type Props = { accepted: string[]; api: FrameApi }
+type Props = {
+  accepted: string[]
+  api: FrameApi
+  /** У родителя своя кнопка «Ответить текстом» — при ошибке не дублируем её кнопкой «Напечатать вместо этого». */
+  noTypeSwitch?: boolean
+}
 
 /**
  * Ответ голосом для speakPhrase и shadow: распознавание (если включено и поддерживается),
  * при ошибке — повтор, ввод текстом или самооценка; самооценка доступна и после распознавания.
  */
-export function SpeechAnswer({ accepted, api }: Props) {
+export function SpeechAnswer({ accepted, api, noTypeSwitch }: Props) {
   const settings = useExerciseSettings()
   const [mode, setMode] = useState<Mode>()
   const [phase, setPhase] = useState<'idle' | 'listening'>('idle')
@@ -64,7 +69,7 @@ export function SpeechAnswer({ accepted, api }: Props) {
                 Ещё варианты распознавания: <span className="en" lang="en">{r.others.join(' · ')}</span>
               </p>
             )}
-            {r.outcome !== 'correct' && <MineDiff result={r} />}
+            {r.outcome !== 'correct' && <MineDiff result={r} answer={r.recognized} />}
           </>
         ),
       })
@@ -144,7 +149,7 @@ export function SpeechAnswer({ accepted, api }: Props) {
           <Button block disabled={phase === 'listening' || isAsrActive()} onClick={() => void listen()}>
             {phase === 'listening' ? 'Слушаю…' : error ? 'Попробовать ещё раз' : 'Говорить'}
           </Button>
-          {error && (
+          {error && !noTypeSwitch && (
             <Button block variant="secondary" disabled={phase === 'listening'} onClick={() => setMode('type')}>
               Напечатать вместо этого
             </Button>

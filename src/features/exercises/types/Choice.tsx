@@ -12,12 +12,16 @@ export function Choice({ exercise, ...shared }: Props) {
       exercise={exercise}
       {...shared}
       canCheck={sel !== null}
-      check={() => ({
-        outcome: sel === exercise.answerIndex ? 'correct' : 'wrong',
-        answer: exercise.options[sel ?? 0],
-        correct: exercise.options[exercise.answerIndex],
-        noOverride: true,
-      })}
+      check={() => {
+        const right = sel === exercise.answerIndex
+        // при верном ответе выбранный вариант уже отмечен галочкой — эталон не повторяем
+        return {
+          outcome: right ? 'correct' : 'wrong',
+          answer: exercise.options[sel ?? 0],
+          ...(right ? {} : { correct: exercise.options[exercise.answerIndex] }),
+          noOverride: true,
+        }
+      }}
     >
       {({ locked }) => (
         <>

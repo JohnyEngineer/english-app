@@ -17,6 +17,8 @@ export function OptionList({ options, selected, onSelect, locked, answerIndex, l
   return (
     <div className="ex-options" role="group" aria-label={label}>
       {options.map((o, i) => {
+        // русский вариант («без артикля») — шрифтом интерфейса, а не антиквой
+        const en = english && !/[а-яё]/i.test(o)
         const state =
           locked && answerIndex !== undefined ? (i === answerIndex ? 'right' : i === selected ? 'wrong' : undefined) : undefined
         return (
@@ -29,7 +31,7 @@ export function OptionList({ options, selected, onSelect, locked, answerIndex, l
             data-state={state}
             onClick={() => onSelect(i)}
           >
-            <span className={english ? 'en' : undefined} lang={english ? 'en' : undefined}>
+            <span className={en ? 'en' : undefined} lang={en ? 'en' : undefined}>
               {o}
             </span>
             {state === 'right' && <CheckIcon size={18} />}

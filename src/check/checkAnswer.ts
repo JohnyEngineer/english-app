@@ -46,7 +46,7 @@ function compare(
       if (sameWords([...longer.slice(0, i), ...longer.slice(i + 1)], shorter)) {
         return {
           outcome: 'almost',
-          note: missing ? `Пропущен артикль «${longer[i]}»` : `Лишний артикль «${longer[i]}»`,
+          note: missing ? `Пропущен артикль «${longer[i]}».` : `Лишний артикль «${longer[i]}».`,
         }
       }
     }

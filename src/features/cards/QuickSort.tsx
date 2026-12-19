@@ -79,7 +79,7 @@ function QuickItem({ item, onNext }: { item: Item; onNext: () => void }) {
         <p className="ex-prompt">Напиши или скажи по-английски.</p>
         <p className="ex-ru" lang="ru">{ruText(item)}</p>
         {mode === 'voice' ? (
-          <SpeechAnswer accepted={accepted} api={api} />
+          <SpeechAnswer accepted={accepted} api={api} noTypeSwitch />
         ) : (
           <form className="ex-body" onSubmit={check}>
             <TextAnswer value={typed} onChange={setTyped} locked={api.locked} autoFocus />

@@ -60,10 +60,10 @@ describe('checkAnswer', () => {
   it('detects article slips', () => {
     const r = checkAnswer('I made decision', ['I made a decision'])
     expect(r.outcome).toBe('almost')
-    expect(r.note).toBe('Пропущен артикль «a»')
+    expect(r.note).toBe('Пропущен артикль «a».')
     const extra = checkAnswer('I made the a decision', ['I made a decision'])
     expect(extra.outcome).toBe('almost')
-    expect(extra.note).toBe('Лишний артикль «the»')
+    expect(extra.note).toBe('Лишний артикль «the».')
     expect(checkAnswer('I did a decision', ['I made a decision']).outcome).toBe('wrong')
     expect(checkAnswer('I made decision', ['I took a decision']).outcome).toBe('wrong')
   })

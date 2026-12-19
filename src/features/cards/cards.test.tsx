@@ -49,6 +49,7 @@ vi.mock('../../content/loader', async () => {
 })
 
 import { collocationGap, intervalLabel, ruText } from './cardText'
+import { AsrError } from '../../speech/asr'
 import { QuickSort } from './QuickSort'
 import { ReviewCard } from './ReviewCard'
 import { ReviewScreen } from './ReviewScreen'
@@ -399,6 +400,23 @@ describe('QuickSort', () => {
     await user.click(await screen.findByRole('button', { name: 'Дальше' }))
     await waitFor(() => expect(onDone).toHaveBeenCalled())
     expect((await db.reviewLogs.toArray()).map((l) => l.rating)).toEqual([4, 4])
+  })
+})
+
+describe('QuickSort: recognition error', () => {
+  it('offers one way to switch to typing, and it opens the text field', async () => {
+    asr.supported = true
+    asr.recognize.mockRejectedValue(new AsrError('not-allowed'))
+    const user = userEvent.setup()
+    render(<QuickSort items={[table]} onDone={vi.fn()} />)
+    await user.click(screen.getByRole('button', { name: 'Ответить голосом' }))
+    await user.click(await screen.findByRole('button', { name: 'Говорить' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Разреши доступ к микрофону')
+    const typing = screen.getAllByRole('button', { name: /Ответить текстом|Напечатать вместо этого/ })
+    expect(typing).toHaveLength(1)
+    await user.click(typing[0])
+    expect(screen.getByLabelText('Твой ответ')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Ответить голосом' })).toBeInTheDocument()
   })
 })
 

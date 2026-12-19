@@ -131,6 +131,16 @@ describe('translate', () => {
     expect(screen.getByRole('button', { name: 'Мой ответ тоже верный' })).toBeInTheDocument()
   })
 
+  it('«Твой ответ» shows the words as typed (capital I, punctuation), not normalized', async () => {
+    const { user } = setup(translate)
+    await user.type(screen.getByLabelText('Твой ответ'), 'I live in small town.')
+    await user.click(screen.getByRole('button', { name: 'Проверить' }))
+    const mine = document.querySelector('.ex-mine .diff') as HTMLElement
+    expect(mine.textContent).toContain('I live in')
+    expect(mine.textContent).toContain('town.')
+    expect(mine.textContent).not.toContain('i live')
+  })
+
   it('wrong answer → override reports outcome override with the typed answer', async () => {
     const { onDone, user } = setup(translate)
     await user.type(screen.getByLabelText('Твой ответ'), 'I stay in a little village')
@@ -149,6 +159,15 @@ describe('translate', () => {
     expect(input).toHaveAttribute('autocapitalize', 'off')
     expect(input).toHaveAttribute('autocorrect', 'off')
     expect(input).toHaveAttribute('spellcheck', 'false')
+  })
+})
+
+describe('scroll', () => {
+  it('each new exercise starts at the top of the screen', () => {
+    const { rerender } = render(<ExerciseView exercise={translate} onDone={vi.fn()} persist={false} />)
+    vi.mocked(window.scrollTo).mockClear()
+    rerender(<ExerciseView exercise={gapFill} onDone={vi.fn()} persist={false} />)
+    expect(window.scrollTo).toHaveBeenCalledWith(0, 0)
   })
 })
 
@@ -202,8 +221,16 @@ describe('choice', () => {
     const { onDone, user } = setup(choice)
     await user.click(screen.getByRole('button', { name: 'The' }))
     await user.click(screen.getByRole('button', { name: 'Проверить' }))
+    // выбранный вариант уже отмечен галочкой — «Правильный ответ» не повторяем
+    expect(screen.getByRole('status')).not.toHaveTextContent('Правильный ответ')
     await user.click(screen.getByRole('button', { name: 'Дальше' }))
     expect(onDone).toHaveBeenCalledWith(expect.objectContaining({ outcome: 'correct', answer: 'The' }))
+  })
+
+  it('a Russian option («без артикля») is set in the UI font, English ones in serif', () => {
+    setup(ex({ id: 'ch2', type: 'choice', prompt: 'Выбери.', question: '___ sun.', options: ['The', '(без артикля)'], answerIndex: 0 }))
+    expect(screen.getByText('The')).toHaveAttribute('lang', 'en')
+    expect(screen.getByText('(без артикля)')).not.toHaveAttribute('lang')
   })
 
   it('wrong option → wrong, no override button', async () => {
@@ -211,6 +238,7 @@ describe('choice', () => {
     await user.click(screen.getByRole('button', { name: 'An' }))
     await user.click(screen.getByRole('button', { name: 'Проверить' }))
     expect(screen.getByRole('status')).toHaveTextContent('Неверно')
+    expect(screen.getByRole('status')).toHaveTextContent('Правильный ответ')
     expect(screen.queryByRole('button', { name: 'Мой ответ тоже верный' })).not.toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Дальше' }))
     expect(onDone).toHaveBeenCalledWith(expect.objectContaining({ outcome: 'wrong' }))

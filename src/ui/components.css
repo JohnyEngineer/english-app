@@ -232,6 +232,11 @@
   font-size: var(--t-h3);
   line-height: 2; /* место над строкой для вставленного слова */
 }
+/* вставленное слово стоит над строкой: первой строке нужно место, чтобы не наехать на подпись сверху */
+.diff:has(.diff-ins) {
+  display: inline-block;
+  padding-top: var(--s-4);
+}
 .diff-ins {
   position: relative;
   display: inline-block;
