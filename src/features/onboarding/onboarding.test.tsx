@@ -7,6 +7,7 @@ import type { Exercise } from '../../content/schema'
 import { db } from '../../db/db'
 import { getProfile, getSettings, getTestHistory, saveProfile, type Profile } from '../../db/kv'
 import { ProfileContext } from '../../profile'
+import { ErrorBoundary } from '../../ui/ErrorBoundary'
 
 vi.mock('../../speech/tts', () => ({
   speak: async () => {},
@@ -16,12 +17,15 @@ vi.mock('../../speech/tts', () => ({
   pickVoice: () => undefined,
 }))
 
-const content = vi.hoisted(() => ({ bank: [] as unknown[] }))
+const content = vi.hoisted(() => ({ bank: [] as unknown[], bankFails: false }))
 vi.mock('../../content/loader', async () => {
   const actual = await vi.importActual<typeof import('../../content/loader')>('../../content/loader')
   return {
     ...actual,
-    loadTestBank: async () => content.bank,
+    loadTestBank: async () => {
+      if (content.bankFails) throw new actual.ContentError('fetch test/bank.json failed')
+      return content.bank
+    },
     loadIndex: async () => ({
       version: 1, topics: [], texts: [], units: [],
       grammar: [{ id: 'past-perfect', title: 'Past Perfect', level: 'B1', order: 35 }],
@@ -82,6 +86,7 @@ const profile = (over: Partial<Profile> = {}): Profile => ({
 beforeEach(async () => {
   await Promise.all(db.tables.map((t) => t.clear()))
   content.bank = grammarBank()
+  content.bankFails = false
 })
 
 describe('profile from test result', () => {
@@ -168,6 +173,18 @@ describe('TestRunner', () => {
     await screen.findByText(/^q-/)
     expect(questionLevel()).toBe('A2')
     expect(((await db.kv.get('test:inProgress'))?.value as { run: { turn: number } }).run.turn).toBe(0)
+  })
+
+  it('a bank that fails to load shows «Проверь интернет»', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    content.bankFails = true
+    render(
+      <ErrorBoundary>
+        <TestRunner mode="placement" onFinish={vi.fn()} rnd={rnd} />
+      </ErrorBoundary>,
+    )
+    expect(await screen.findByRole('alert')).toHaveTextContent('Проверь интернет')
+    vi.mocked(console.error).mockRestore()
   })
 
   it('finishes at once with an empty bank', async () => {

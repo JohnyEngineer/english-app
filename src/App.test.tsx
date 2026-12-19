@@ -70,3 +70,15 @@ describe('App shell', () => {
     await waitFor(() => expect(screen.getByRole('heading', { name: 'Привет!' })).toBeInTheDocument())
   })
 })
+
+describe('App start failure', () => {
+  it('a failed profile read shows an error with «Перезагрузить» instead of endless loading', async () => {
+    const get = vi.spyOn(db.kv, 'get').mockRejectedValue(new Error('IndexedDB unavailable'))
+    render(<App />)
+    const alert = await screen.findByRole('alert')
+    expect(alert).toHaveTextContent('Что-то пошло не так. Твой прогресс сохранён.')
+    expect(within(alert).getByRole('button', { name: 'Перезагрузить' })).toBeInTheDocument()
+    expect(screen.queryByText('Загрузка…')).not.toBeInTheDocument()
+    get.mockRestore()
+  })
+})

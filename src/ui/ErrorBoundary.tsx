@@ -23,17 +23,26 @@ export class ErrorBoundary extends Component<Props, State> {
     if (!error) return this.props.children
     const message = error instanceof ContentError ? error.userMessage : GENERIC_ERROR
     return (
-      <div role="alert" className="error-box">
-        <p className="error-box-text">{message}</p>
-        <Button block onClick={() => window.location.reload()}>
-          Перезагрузить
-        </Button>
+      <ErrorBox message={message}>
         {this.props.onClose && (
           <Button block variant="secondary" onClick={this.props.onClose}>
             {this.props.closeLabel ?? 'Закрыть'}
           </Button>
         )}
-      </div>
+      </ErrorBox>
     )
   }
+}
+
+/** Сообщение об ошибке с кнопкой «Перезагрузить» (и дополнительными действиями ниже). */
+export function ErrorBox({ message = GENERIC_ERROR, children }: { message?: string; children?: ReactNode }) {
+  return (
+    <div role="alert" className="error-box">
+      <p className="error-box-text">{message}</p>
+      <Button block onClick={() => window.location.reload()}>
+        Перезагрузить
+      </Button>
+      {children}
+    </div>
+  )
 }

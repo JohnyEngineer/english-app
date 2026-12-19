@@ -33,7 +33,7 @@ const isCorrect = (o: ExerciseDoneResult['outcome']) => o === 'correct' || o ===
 export function TestRunner({ mode, start, onFinish, rnd }: Props) {
   const [phase, setPhase] = useState<'loading' | 'resume' | 'running' | 'done'>('loading')
   const [current, setCurrent] = useState<Current>()
-  const [error, setError] = useState(false)
+  const [error, setError] = useState<unknown>()
   const bankRef = useRef<Exercise[]>([])
   const savedRef = useRef<Saved | undefined>(undefined)
   const finishRef = useRef(onFinish)
@@ -87,8 +87,8 @@ export function TestRunner({ mode, start, onFinish, rnd }: Props) {
           return
         }
         await advance(fresh())
-      } catch {
-        if (alive) setError(true)
+      } catch (e: unknown) {
+        if (alive) setError(e ?? new Error('test bank failed'))
       }
     })()
     return () => {
@@ -97,7 +97,8 @@ export function TestRunner({ mode, start, onFinish, rnd }: Props) {
     // загрузка один раз на экран
   }, [])
 
-  if (error) throw new Error('test bank failed')
+  // ContentError доходит до ErrorBoundary как есть: пользователь видит «Проверь интернет»
+  if (error) throw error
 
   if (phase === 'loading' || phase === 'done') return <p role="status">{phase === 'done' ? 'Считаем результат…' : 'Загрузка…'}</p>
 
