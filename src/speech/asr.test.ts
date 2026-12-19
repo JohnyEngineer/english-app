@@ -210,3 +210,24 @@ describe('recognizeOnce', () => {
     expect(isAsrActive()).toBe(false)
   })
 })
+
+describe('waitForMicGap', () => {
+  it('resolves at once before any recognition, and 1 s after the last one ended', async () => {
+    const { recognizeOnce, waitForMicGap } = await load()
+    let first = false
+    void waitForMicGap().then(() => (first = true))
+    await vi.advanceTimersByTimeAsync(0)
+    expect(first).toBe(true)
+
+    scripts = [{ alts: ['hello'] }]
+    const p = recognizeOnce()
+    await vi.advanceTimersByTimeAsync(10)
+    await p
+    let gap = false
+    void waitForMicGap().then(() => (gap = true))
+    await vi.advanceTimersByTimeAsync(999)
+    expect(gap).toBe(false)
+    await vi.advanceTimersByTimeAsync(1)
+    expect(gap).toBe(true)
+  })
+})

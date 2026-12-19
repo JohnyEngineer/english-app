@@ -1,5 +1,5 @@
 import type { AppDb, RecordingRow } from '../db/db'
-import { isAsrActive } from './asr'
+import { isAsrActive, waitForMicGap } from './asr'
 
 export class RecorderError extends Error {
   userMessage: string
@@ -30,6 +30,8 @@ export async function startRecording(): Promise<{
   if (!MR || !devices?.getUserMedia) {
     throw new RecorderError('Запись голоса не поддерживается на этом устройстве.')
   }
+  // микрофон освобождается не сразу после распознавания: иначе запись выходит пустой (спайк)
+  await waitForMicGap()
   let stream: MediaStream
   try {
     stream = await devices.getUserMedia({ audio: true })

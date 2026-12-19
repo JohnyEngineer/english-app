@@ -72,6 +72,15 @@ function mapError(code: string): AsrErrorCode {
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 
+/**
+ * Ждёт, пока с конца последнего распознавания пройдёт ≥ 1 с: раньше микрофон на iPhone ещё занят
+ * (новое распознавание падает с 'aborted', запись получается пустой — спайк).
+ */
+export async function waitForMicGap(): Promise<void> {
+  const wait = lastEndAt + MIN_GAP_MS - Date.now()
+  if (wait > 0) await sleep(wait)
+}
+
 function attempt(Ctor: RecognitionCtor, lang: string, maxAlternatives: number): Promise<string[]> {
   return new Promise((resolve, reject) => {
     const rec = new Ctor()
@@ -128,8 +137,7 @@ export async function recognizeOnce(o: { lang?: string; maxAlternatives?: number
   const max = o.maxAlternatives ?? 3
   active = true
   try {
-    const wait = lastEndAt + MIN_GAP_MS - Date.now()
-    if (wait > 0) await sleep(wait)
+    await waitForMicGap()
     try {
       return await attempt(Ctor, lang, max)
     } catch (e) {

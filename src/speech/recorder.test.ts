@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { AppDb } from '../db/db'
 
 afterEach(() => vi.unstubAllGlobals())
@@ -53,6 +53,27 @@ describe('pickMimeType', () => {
 })
 
 describe('startRecording', () => {
+  it('waits for the 1 s gap after the last recognition before taking the microphone (spike)', async () => {
+    vi.resetModules()
+    installMedia()
+    let release = () => {}
+    vi.doMock('./asr', () => ({
+      isAsrActive: () => false,
+      waitForMicGap: () => new Promise<void>((r) => (release = r)),
+    }))
+    onTestFinished(() => {
+      vi.doUnmock('./asr')
+    })
+    const { startRecording } = await import('./recorder')
+    const started = startRecording()
+    await new Promise((r) => setTimeout(r, 0))
+    expect(navigator.mediaDevices.getUserMedia).not.toHaveBeenCalled()
+    release()
+    const rec = await started
+    expect(navigator.mediaDevices.getUserMedia).toHaveBeenCalledTimes(1)
+    await rec.stop()
+  })
+
   it('records with start(1000), releases tracks on stop and returns a blob', async () => {
     vi.resetModules()
     installMedia()
