@@ -20,7 +20,7 @@ type Props = {
   onDone: () => void
 }
 
-/** Быстрая сортировка: русское слово → английское текстом или голосом; каждый ответ сразу пишется в карточки. */
+/** Быстрая сортировка: русское слово → английское текстом или голосом; ответ пишется в карточки по «Дальше». */
 export function QuickSort({ items, onDone }: Props) {
   const [index, setIndex] = useState(0)
   if (items.length === 0) return <p>Нет слов для сортировки.</p>
@@ -38,24 +38,29 @@ function QuickItem({ item, onNext }: { item: Item; onNext: () => void }) {
   const [mode, setMode] = useState<'type' | 'voice'>('type')
   const [typed, setTyped] = useState('')
   const [saveFailed, setSaveFailed] = useState(false)
-  const [last, setLast] = useState<{ correct: boolean; elapsedMs: number }>()
+  const [busy, setBusy] = useState(false)
+  // защёлка: двойной тап не пишет оценку дважды и не вызывает onNext дважды
+  const latch = useRef(false)
+  const { verdict, api, elapsedMs } = useAnswer()
 
-  // «Дальше» ждёт запись, чтобы следующее слово не обогнало её
-  const saving = useRef<Promise<void>>(Promise.resolve())
-  const save = (r: { correct: boolean; elapsedMs: number }) => {
+  // Оценка пишется один раз, по «Дальше», по последнему вердикту (после распознавания ученик мог оценить себя сам).
+  const proceed = async (save = true) => {
+    if (!verdict || latch.current) return
+    latch.current = true
+    setBusy(true)
     setSaveFailed(false)
-    saving.current = applyQuickSort(db, item, itemTypeOf(item), r, new Date()).catch(() => setSaveFailed(true))
-    return saving.current
-  }
-  const proceed = async () => {
-    await saving.current
+    if (save) {
+      try {
+        await applyQuickSort(db, item, itemTypeOf(item), { correct: verdict.outcome === 'correct', elapsedMs: elapsedMs() }, new Date())
+      } catch {
+        latch.current = false
+        setBusy(false)
+        setSaveFailed(true)
+        return
+      }
+    }
     onNext()
   }
-  const { verdict, api } = useAnswer((v, elapsedMs) => {
-    const r = { correct: v.outcome === 'correct', elapsedMs }
-    setLast(r)
-    void save(r)
-  })
 
   const accepted = [item.en]
   const check = (e: FormEvent) => {
@@ -107,20 +112,20 @@ function QuickItem({ item, onNext }: { item: Item; onNext: () => void }) {
       {verdict && (
         <div className="rc-dock">
           <ResultPanel outcome={verdict.outcome} note={verdict.note} correct={verdict.outcome === 'correct' ? undefined : (verdict.correct ?? item.en)}>
-            {saveFailed && last ? (
+            {saveFailed ? (
               <>
                 <p role="alert" className="ex-error">
                   Не удалось сохранить ответ — нажми «Повторить» или продолжи без сохранения.
                 </p>
-                <Button block autoFocus onClick={() => void save(last)}>
+                <Button block autoFocus disabled={busy} onClick={() => void proceed()}>
                   Повторить
                 </Button>
-                <Button block variant="secondary" onClick={onNext}>
+                <Button block variant="secondary" disabled={busy} onClick={() => void proceed(false)}>
                   Дальше без сохранения
                 </Button>
               </>
             ) : (
-              <Button block autoFocus onClick={() => void proceed()}>
+              <Button block autoFocus disabled={busy} onClick={() => void proceed()}>
                 Дальше
               </Button>
             )}

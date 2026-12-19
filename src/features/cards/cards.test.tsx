@@ -22,6 +22,22 @@ vi.mock('../../speech/asr', async () => {
   return { ...actual, isAsrSupported: () => asr.supported, recognizeOnce: asr.recognize }
 })
 
+const quick = vi.hoisted(() => ({ fail: 0, calls: 0 }))
+vi.mock('../../srs/cards', async () => {
+  const actual = await vi.importActual<typeof import('../../srs/cards')>('../../srs/cards')
+  return {
+    ...actual,
+    applyQuickSort: async (...a: Parameters<typeof actual.applyQuickSort>) => {
+      quick.calls++
+      if (quick.fail > 0) {
+        quick.fail--
+        throw new Error('quota')
+      }
+      return actual.applyQuickSort(...a)
+    },
+  }
+})
+
 const content = vi.hoisted(() => ({ words: [] as unknown[], phrases: [] as unknown[] }))
 vi.mock('../../content/loader', async () => {
   const actual = await vi.importActual<typeof import('../../content/loader')>('../../content/loader')
@@ -86,6 +102,8 @@ async function cardOf(item: Word | Phrase, kind: string, userLevel: 'A1' | 'B1' 
 beforeEach(async () => {
   await Promise.all(db.tables.map((t) => t.clear()))
   speakMock.mockClear()
+  quick.fail = 0
+  quick.calls = 0
   asr.supported = false
   asr.recognize.mockReset()
   content.words = [decide, decision, table]
@@ -223,7 +241,7 @@ describe('ReviewCard: recall', () => {
     await user.type(screen.getByLabelText('Твой ответ'), 'decide')
     await user.click(screen.getByRole('button', { name: 'Проверить' }))
     await user.click(screen.getByRole('button', { name: 'Знаю отлично' }))
-    await waitFor(() => expect(onDone).toHaveBeenCalledWith(4))
+    await waitFor(() => expect(onDone).toHaveBeenCalledWith(4, { known: true }))
     const cards = await db.cards.where('itemId').equals('decide').toArray()
     expect(cards.length).toBe(3)
     expect(cards.every((c) => c.known && c.suspended)).toBe(true)
@@ -242,6 +260,25 @@ describe('ReviewCard: recall', () => {
     expect(onDone).not.toHaveBeenCalled()
     await user.click(screen.getByRole('button', { name: 'Дальше без сохранения' }))
     expect(onDone).toHaveBeenCalledWith(3)
+  })
+})
+
+describe('ReviewCard: retry after a failed save', () => {
+  it('keeps the «Мой ответ тоже верный» candidate report', async () => {
+    const card = await cardOf(decide, 'recall')
+    const onDone = vi.fn()
+    const user = userEvent.setup()
+    await db.cards.delete(card.id)
+    render(<ReviewCard card={card} item={decide} onDone={onDone} />)
+    await user.type(screen.getByLabelText('Твой ответ'), 'resolve')
+    await user.click(screen.getByRole('button', { name: 'Проверить' }))
+    await user.click(screen.getByRole('button', { name: 'Мой ответ тоже верный' }))
+    await screen.findByRole('alert')
+    expect(await db.reports.count()).toBe(0)
+    await db.cards.put(card)
+    await user.click(screen.getByRole('button', { name: 'Повторить' }))
+    await waitFor(() => expect(onDone).toHaveBeenCalledWith(3))
+    expect(await db.reports.toArray()).toMatchObject([{ kind: 'acceptedCandidate', itemId: 'decide', text: 'resolve' }])
   })
 })
 
@@ -314,7 +351,7 @@ describe('ReviewCard: recognize', () => {
     render(<ReviewCard card={card} item={decision} onDone={onDone} />)
     await user.click(screen.getByRole('button', { name: 'Показать' }))
     await user.click(screen.getByRole('button', { name: 'Знаю отлично' }))
-    await waitFor(() => expect(onDone).toHaveBeenCalledWith(4))
+    await waitFor(() => expect(onDone).toHaveBeenCalledWith(4, { known: true }))
     expect(await db.cards.get('decision:recognize')).toMatchObject({ known: true, suspended: true })
   })
 })
@@ -365,6 +402,67 @@ describe('QuickSort', () => {
   })
 })
 
+describe('QuickSort: saving', () => {
+  it('a second verdict (self-rating after recognition) decides what is stored', async () => {
+    asr.supported = true
+    asr.recognize.mockResolvedValue(['chair'])
+    const onDone = vi.fn()
+    const user = userEvent.setup()
+    render(<QuickSort items={[table]} onDone={onDone} />)
+    await user.click(screen.getByRole('button', { name: 'Ответить голосом' }))
+    await user.click(await screen.findByRole('button', { name: 'Говорить' }))
+    expect(await screen.findByRole('status')).toHaveTextContent('Неверно')
+    await user.click(screen.getByRole('button', { name: 'Оценить самостоятельно' }))
+    await user.click(await screen.findByRole('button', { name: 'Получилось так же' }))
+    expect(screen.getByRole('status')).toHaveTextContent('Верно')
+    await user.click(screen.getByRole('button', { name: 'Дальше' }))
+    await waitFor(() => expect(onDone).toHaveBeenCalledTimes(1))
+    expect(quick.calls).toBe(1)
+    expect((await db.reviewLogs.toArray()).map((l) => l.rating)).toEqual([4, 4])
+  })
+
+  it('a failed save blocks «Дальше» until retry; double tap on «Повторить» writes once', async () => {
+    quick.fail = 1
+    const onDone = vi.fn()
+    const user = userEvent.setup()
+    render(<QuickSort items={[table]} onDone={onDone} />)
+    await user.type(screen.getByLabelText('Твой ответ'), 'table')
+    await user.click(screen.getByRole('button', { name: 'Проверить' }))
+    await user.click(screen.getByRole('button', { name: 'Дальше' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Не удалось сохранить')
+    expect(onDone).not.toHaveBeenCalled()
+    expect(await db.reviewLogs.count()).toBe(0)
+    await user.dblClick(screen.getByRole('button', { name: 'Повторить' }))
+    await waitFor(() => expect(onDone).toHaveBeenCalledTimes(1))
+    expect(quick.calls).toBe(2)
+    expect(await db.reviewLogs.count()).toBe(2)
+  })
+
+  it('«Дальше без сохранения» continues without a write', async () => {
+    quick.fail = 1
+    const onDone = vi.fn()
+    const user = userEvent.setup()
+    render(<QuickSort items={[table]} onDone={onDone} />)
+    await user.click(screen.getByRole('button', { name: 'Не знаю' }))
+    await user.click(screen.getByRole('button', { name: 'Дальше' }))
+    await user.click(await screen.findByRole('button', { name: 'Дальше без сохранения' }))
+    expect(onDone).toHaveBeenCalledTimes(1)
+    expect(await db.reviewLogs.count()).toBe(0)
+  })
+
+  it('double tap on «Дальше» writes once and calls onDone once', async () => {
+    const onDone = vi.fn()
+    const user = userEvent.setup()
+    render(<QuickSort items={[table]} onDone={onDone} />)
+    await user.type(screen.getByLabelText('Твой ответ'), 'table')
+    await user.click(screen.getByRole('button', { name: 'Проверить' }))
+    await user.dblClick(screen.getByRole('button', { name: 'Дальше' }))
+    await waitFor(() => expect(onDone).toHaveBeenCalledTimes(1))
+    expect(quick.calls).toBe(1)
+    expect(await db.reviewLogs.count()).toBe(2)
+  })
+})
+
 describe('ReviewScreen', () => {
   const renderScreen = () =>
     render(
@@ -381,6 +479,22 @@ describe('ReviewScreen', () => {
     await user.click(screen.getByRole('button', { name: 'Показать' }))
     await user.click(screen.getByRole('button', { name: /^Хорошо/ }))
     expect(await screen.findByText(/Повторение закончено/)).toBeInTheDocument()
+  })
+
+  it('«Знаю отлично» drops the rest of that item\'s cards from the run', async () => {
+    const recall = await cardOf(decide, 'recall')
+    const speak = await cardOf(decide, 'speak')
+    await db.cards.update(recall.id, { due: Date.now() - 5000 })
+    await db.cards.update(speak.id, { due: Date.now() - 4000 })
+    await db.cards.where('kind').equals('collocation').delete()
+    const user = userEvent.setup()
+    renderScreen()
+    expect(await screen.findByText('Повторение, 1 из 2')).toBeInTheDocument()
+    await user.type(screen.getByLabelText('Твой ответ'), 'decide')
+    await user.click(screen.getByRole('button', { name: 'Проверить' }))
+    await user.click(screen.getByRole('button', { name: 'Знаю отлично' }))
+    expect(await screen.findByText(/Повторение закончено/)).toBeInTheDocument()
+    expect(await db.reviewLogs.count()).toBe(0)
   })
 
   it('says what will appear here when nothing is due', async () => {

@@ -21,13 +21,14 @@ type Props = {
   card: CardRow
   item: Item
   /**
-   * Вызывается один раз, после записи оценки в базу. «Знаю отлично» отдаёт 4:
-   * карточки приостановлены, оценка не записывается.
+   * Вызывается один раз, после записи оценки в базу. «Знаю отлично» отдаёт 4 и `{ known: true }`:
+   * карточки элемента приостановлены, оценка не записывается.
    */
-  onDone: (rating: Rating) => void
+  onDone: (rating: Rating, info?: { known?: true }) => void
 }
 
-type Pending = { rating: Rating; known: boolean }
+type Opts = { save?: boolean; candidate?: string }
+type Pending = { rating: Rating; known: boolean; opts?: Opts }
 
 /** Одна карточка повторения: узнавание, вспоминание, речь или сочетание. */
 export function ReviewCard(props: Props) {
@@ -41,7 +42,7 @@ function useFinish({ card, item, onDone }: Props) {
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState<Pending>()
 
-  const finish = async (p: Pending, opts: { save?: boolean; candidate?: string } = {}) => {
+  const finish = async (p: Pending, opts: Opts = p.opts ?? {}) => {
     // защёлка: двойной тап не записывает оценку дважды
     if (done.current) return
     done.current = true
@@ -54,7 +55,7 @@ function useFinish({ card, item, onDone }: Props) {
       } catch {
         done.current = false
         setBusy(false)
-        setFailed(p)
+        setFailed({ ...p, opts })
         return
       }
       if (opts.candidate !== undefined) {
@@ -64,7 +65,8 @@ function useFinish({ card, item, onDone }: Props) {
           .catch(() => {})
       }
     }
-    onDone(p.rating)
+    if (p.known) onDone(p.rating, { known: true })
+    else onDone(p.rating)
   }
   return { finish, busy, failed }
 }

@@ -19,6 +19,7 @@ export function ReviewScreen() {
   const navigate = useNavigate()
   const [entries, setEntries] = useState<Entry[]>()
   const [index, setIndex] = useState(0)
+  const [knownIds, setKnownIds] = useState<Set<string>>(new Set())
   const [error, setError] = useState<unknown>()
 
   useEffect(() => {
@@ -48,6 +49,15 @@ export function ReviewScreen() {
   if (error) throw error
   if (!entries) return <p role="status">Загрузка…</p>
 
+  // после «Знаю отлично» остальные карточки этого элемента пропускаются, где бы они ни стояли в очереди
+  const finishCard = (known: boolean) => {
+    const skip = new Set(knownIds)
+    if (known) skip.add(entries[index].card.itemId)
+    setKnownIds(skip)
+    let n = index + 1
+    while (n < entries.length && (skip.has(entries[n].card.itemId) || entries[n].card.suspended)) n++
+    setIndex(n)
+  }
   const current = entries[index]
   return (
     <div className="rc">
@@ -56,7 +66,7 @@ export function ReviewScreen() {
         title={current ? `Повторение, ${index + 1} из ${entries.length}` : 'Повторение'}
       />
       {current ? (
-        <ReviewCard card={current.card} item={current.item} onDone={() => setIndex((i) => i + 1)} />
+        <ReviewCard card={current.card} item={current.item} onDone={(_, info) => finishCard(info?.known === true)} />
       ) : (
         <div className="rc-empty">
           {entries.length === 0 ? (
