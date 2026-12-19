@@ -28,7 +28,7 @@ beforeEach(async () => {
 describe('App shell', () => {
   it('without a profile redirects to onboarding', async () => {
     render(<App />)
-    expect(await screen.findByRole('heading', { name: 'Знакомство' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Привет!' })).toBeInTheDocument()
     expect(window.location.hash).toBe('#/onboarding')
   })
 
@@ -58,6 +58,6 @@ describe('App shell', () => {
     await saveProfile(db, profile)
     window.location.hash = '#/onboarding'
     render(<App />)
-    await waitFor(() => expect(screen.getByRole('heading', { name: 'Знакомство' })).toBeInTheDocument())
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Привет!' })).toBeInTheDocument())
   })
 })

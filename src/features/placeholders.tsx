@@ -5,7 +5,6 @@ const stub = (title: string) => () => (
   </section>
 )
 
-export const Onboarding = stub('Знакомство')
 export const Home = stub('Главная')
 export const Session = stub('Занятие')
 export const Topics = stub('Темы')
@@ -16,4 +15,3 @@ export const Reading = stub('Чтение')
 export const ReadingText = stub('Текст')
 export const Progress = stub('Прогресс')
 export const Settings = stub('Настройки')
-export const LevelTest = stub('Контрольный тест')

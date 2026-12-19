@@ -1,5 +1,7 @@
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { ReviewScreen } from './features/cards/ReviewScreen'
+import { LevelTest } from './features/onboarding/LevelTest'
+import { Onboarding } from './features/onboarding/Onboarding'
 import * as P from './features/placeholders'
 import { WordsScreen } from './features/words/WordsScreen'
 import { useProfile } from './profile'
@@ -21,7 +23,7 @@ export function AppRoutes() {
         element={
           <ErrorBoundary>
             <main className="page">
-              <P.Onboarding />
+              <Onboarding />
             </main>
           </ErrorBoundary>
         }
@@ -39,7 +41,7 @@ export function AppRoutes() {
         <Route path="reading/:id" element={<P.ReadingText />} />
         <Route path="progress" element={<P.Progress />} />
         <Route path="settings" element={<P.Settings />} />
-        <Route path="test" element={<P.LevelTest />} />
+        <Route path="test" element={<LevelTest />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
