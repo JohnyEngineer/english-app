@@ -1,0 +1,234 @@
+/* Карточки и слова. Только токены из src/ui/theme.css. */
+.wd {
+  display: flex;
+  flex-direction: column;
+}
+.wd-head {
+  padding: var(--s-4) 0 var(--s-5);
+}
+.wd-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+.wd-word {
+  font-size: var(--t-word);
+  line-height: var(--lh-word);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.wd-head .hint {
+  margin-top: var(--s-2);
+}
+.wd-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  margin-top: var(--s-3);
+}
+.wd-ipa {
+  font-size: var(--t-body);
+  color: var(--ink-2);
+}
+.wd-tr {
+  margin-bottom: var(--s-5);
+  font-size: var(--t-h3);
+  line-height: 1.35;
+  font-weight: 600;
+}
+.wd-tr-list {
+  margin: 0 0 var(--s-5);
+  padding: 0;
+  list-style: none;
+}
+.wd-tr-list .wd-tr {
+  margin-bottom: var(--s-1);
+}
+.wd-sense {
+  font-weight: 400;
+  color: var(--ink-2);
+}
+.wd-sec {
+  padding: var(--s-4) 0;
+  box-shadow: inset 0 1px 0 var(--line);
+}
+.wd-sec-h {
+  margin-bottom: var(--s-2);
+  font-size: var(--t-cap);
+  line-height: var(--lh-cap);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.wd-coll {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wd-coll li {
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-xs);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: var(--t-body);
+}
+.wd-ex {
+  margin-bottom: var(--s-3);
+}
+.wd-ex:last-child {
+  margin-bottom: 0;
+}
+.wd-ex .en {
+  display: block;
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+}
+.wd-ex-ru {
+  display: block;
+  font-size: var(--t-sm);
+  line-height: var(--lh-sm);
+  color: var(--ink-2);
+}
+.wd-family {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--s-2);
+}
+.wd-family > div {
+  display: flex;
+  flex-direction: column;
+}
+.wd-family .en {
+  font-size: var(--t-body);
+  font-weight: 600;
+}
+.wd-arrow {
+  flex: none;
+  margin-top: var(--s-2);
+  color: var(--ink-2);
+}
+.wd-forms {
+  padding-bottom: var(--s-4);
+}
+.wd-forms .en {
+  font-size: var(--t-sm);
+}
+.wd-pitfall {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+.wd-pitfall s {
+  color: var(--wrong);
+  text-decoration-thickness: 2px;
+}
+.wd-pitfall-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  color: var(--ok);
+  font-weight: 650;
+}
+
+/* Лицо карточки и нижняя панель */
+.rc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+.rc-front {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+.rc-gap {
+  font-size: var(--t-h2);
+  line-height: var(--lh-h2);
+  font-weight: 600;
+}
+.rc-dock {
+  position: sticky;
+  bottom: calc(env(safe-area-inset-bottom) + var(--nav-h) + var(--s-1));
+  margin: 0 calc(-1 * var(--pad-screen));
+}
+.rc-rate {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--pad-screen) var(--s-3);
+  background: var(--surface);
+  box-shadow: 0 -1px 0 var(--line);
+}
+.rc-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.rc-actions .btn-block + .btn-block {
+  margin-top: 0;
+}
+.rc-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+.rc-empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding-top: var(--s-6);
+}
+
+/* Слова */
+.words {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+.words-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  line-height: var(--lh-sm);
+}
+.words-search {
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--s-2) var(--s-4);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+}
+.words-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.words-item .en {
+  font-size: var(--t-body);
+  font-weight: 600;
+}
+.words-ru {
+  font-size: var(--t-sm);
+  font-weight: 400;
+  color: var(--ink-2);
+}
+.words-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}

@@ -677,3 +677,43 @@ div.row {
     transform: scaleX(0);
   }
 }
+
+/* ---------- RatingButtons ---------- */
+.rates {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s-2);
+}
+.rate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-lg);
+  padding: var(--s-1);
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: var(--t-sm);
+  font-weight: 650;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform var(--d-fast) var(--ease);
+}
+.rate:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.rate:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.rate-again {
+  color: var(--wrong);
+}
+.rate-hint {
+  margin-top: 1px;
+  font-size: var(--t-cap);
+  font-weight: 400;
+  color: var(--ink-2);
+}

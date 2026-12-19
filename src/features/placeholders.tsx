@@ -8,8 +8,6 @@ const stub = (title: string) => () => (
 export const Onboarding = stub('Знакомство')
 export const Home = stub('Главная')
 export const Session = stub('Занятие')
-export const Review = stub('Повторение')
-export const Words = stub('Слова')
 export const Topics = stub('Темы')
 export const Unit = stub('Тема')
 export const Grammar = stub('Грамматика')

@@ -5,7 +5,7 @@ import { resolve } from 'node:path'
 // jsdom не применяет CSS, поэтому зоны нажатия проверяем по самому файлу стилей:
 // у правил для нажимаемых элементов высота не меньше 44 px (или токен --tap / --tap-lg / --nav-h).
 const css = readFileSync(resolve(process.cwd(), 'src/ui/components.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
-const INTERACTIVE = /(^|[\s>+~,(])(button|a)(?=$|[\s.:[,>+~)])|\.(btn|icon-btn|row|tile)\b/
+const INTERACTIVE = /(^|[\s>+~,(])(button|a)(?=$|[\s.:[,>+~)])|\.(btn|icon-btn|row|tile|rate)\b/
 const OK_VARS = new Set(['--tap', '--tap-lg', '--nav-h'])
 
 function tooSmall(value: string): boolean {

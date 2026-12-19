@@ -1,5 +1,7 @@
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { ReviewScreen } from './features/cards/ReviewScreen'
 import * as P from './features/placeholders'
+import { WordsScreen } from './features/words/WordsScreen'
 import { useProfile } from './profile'
 import { Layout } from './ui/Layout'
 import { ErrorBoundary } from './ui/ErrorBoundary'
@@ -27,8 +29,8 @@ export function AppRoutes() {
       <Route element={<RequireProfile />}>
         <Route index element={<P.Home />} />
         <Route path="session" element={<P.Session />} />
-        <Route path="review" element={<P.Review />} />
-        <Route path="words" element={<P.Words />} />
+        <Route path="review" element={<ReviewScreen />} />
+        <Route path="words" element={<WordsScreen />} />
         <Route path="topics" element={<P.Topics />} />
         <Route path="topics/:unitId" element={<P.Unit />} />
         <Route path="grammar" element={<P.Grammar />} />
