@@ -64,7 +64,7 @@
       "prompt": "Вставь глагол в нужной форме.",
       "status": "reviewed",
       "type": "gapFill",
-      "sentence": "I ___ (see) that film last week.",
+      "sentence": "I ___ that film last week.",
       "accepted": [
         "saw"
       ],

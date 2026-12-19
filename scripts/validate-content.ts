@@ -178,6 +178,8 @@ export function validateContent(dir: string): ValidationResult {
     switch (ex.type) {
       case 'gapFill':
         if (!ex.sentence.includes('___')) bad('в sentence нет пропуска ___')
+        // подсказку экран показывает сам — в тексте предложения она повторилась бы дважды
+        if (ex.hint && ex.sentence.includes(`(${ex.hint})`)) bad(`подсказка «${ex.hint}» повторена в sentence`)
         break
       case 'choice':
         if (ex.answerIndex >= ex.options.length) bad(`answerIndex ${ex.answerIndex} вне options (${ex.options.length})`)

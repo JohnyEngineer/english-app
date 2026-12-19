@@ -106,6 +106,7 @@ describe('validateContent', () => {
 
   it.each([
     ['gapFill without ___', [ex({ type: 'gapFill', sentence: 'no gap', accepted: ['a'] })]],
+    ['gapFill hint repeated in sentence', [ex({ type: 'gapFill', sentence: 'I ___ there. (go)', accepted: ['went'], hint: 'go' })]],
     ['choice answerIndex out of range', [ex({ type: 'choice', question: 'q', options: ['a', 'b'], answerIndex: 2 })]],
     ['paragraphOrder not a permutation', [ex({ type: 'paragraphOrder', sentences: ['a', 'b', 'c'], correctOrder: [0, 1, 1] })]],
     ['findError token out of range', [ex({ type: 'findError', sentence: 'He go home', errorTokenIndex: 3, accepted: ['goes'] })]],
