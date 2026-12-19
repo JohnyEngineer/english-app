@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { ACCENT_ORDER, assignVoices, cancelSpeech, listEnglishVoices, pickVoice, speak } from './tts'
+import { ACCENT_ORDER, assignVoices, cancelSpeech, listEnglishVoices, pickableVoices, pickVoice, speak } from './tts'
 
 function v(name: string, lang: string, voiceURI = name, localService = true): SpeechSynthesisVoice {
   return { name, lang, voiceURI, localService, default: false } as SpeechSynthesisVoice
@@ -163,5 +163,15 @@ describe('speak / cancelSpeech', () => {
     vi.stubGlobal('speechSynthesis', synth)
     cancelSpeech()
     expect(synth.cancel).toHaveBeenCalled()
+  })
+})
+
+describe('pickableVoices', () => {
+  it('drops novelty and eloquence voices but keeps the one already chosen', () => {
+    const sam = v('Samantha', 'en-US', 'com.apple.voice.compact.en-US.Samantha')
+    const zar = v('Zarvox', 'en-US', 'com.apple.speech.synthesis.voice.Zarvox')
+    const eloq = v('Eddy', 'en-GB', 'com.apple.eloquence.en-GB.Eddy')
+    expect(pickableVoices([sam, zar, eloq])).toEqual([sam])
+    expect(pickableVoices([sam, zar, eloq], zar.voiceURI)).toEqual([sam, zar])
   })
 })

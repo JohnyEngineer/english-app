@@ -13,6 +13,9 @@
 .settings-group p {
   margin: 0;
 }
+.settings-group .settings-sub {
+  margin-top: var(--s-2);
+}
 .settings-field {
   display: flex;
   flex-direction: column;

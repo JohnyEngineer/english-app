@@ -60,6 +60,9 @@ export function ResetSection() {
         <Button block variant="danger" disabled={!ready} onClick={() => void wipe()}>
           Удалить всё
         </Button>
+        <Button block variant="ghost" onClick={close}>
+          Не удалять
+        </Button>
       </Sheet>
     </section>
   )

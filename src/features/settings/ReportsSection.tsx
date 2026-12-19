@@ -32,7 +32,7 @@ export function ReportsSection() {
   return (
     <section className="settings-group" aria-labelledby="settings-reports">
       <h2 id="settings-reports">Жалобы и варианты ответов</h2>
-      <p className="muted">Сюда попадает всё, о чём ты сообщал в заданиях. Скопируй и отправь, чтобы материал стал лучше.</p>
+      <p className="muted">Здесь собраны твои сообщения об ошибках в заданиях и ответы, отмеченные как верные. Скопируй и отправь их, чтобы материал стал лучше.</p>
       <Button block variant="secondary" onClick={() => void copy()}>
         Скопировать жалобы и варианты ответов
       </Button>

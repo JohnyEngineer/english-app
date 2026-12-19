@@ -12,11 +12,10 @@ const tts = vi.hoisted(() => ({
   speak: vi.fn(async () => {}),
   voices: [] as unknown[],
 }))
-vi.mock('../../speech/tts', () => ({
-  speak: tts.speak,
-  listEnglishVoices: async () => tts.voices,
-  pickVoice: () => undefined,
-}))
+vi.mock('../../speech/tts', async () => {
+  const actual = await vi.importActual<typeof import('../../speech/tts')>('../../speech/tts')
+  return { ...actual, speak: tts.speak, listEnglishVoices: async () => tts.voices, pickVoice: () => undefined }
+})
 
 import { SettingsScreen } from './SettingsScreen'
 
@@ -82,6 +81,24 @@ describe('SettingsScreen', () => {
       expect(s.ttsRate).toBe(0.75)
       expect(s.asrMode).toBe('selfCheck')
     })
+  })
+
+  it('у переключателей говорения видны подписи', async () => {
+    renderSettings()
+    expect(await screen.findByText('Проверка речи')).toBeVisible()
+    expect(screen.getByText('Сколько записей хранить')).toBeVisible()
+  })
+
+  it('в списке голосов нет «шуточных» голосов iOS', async () => {
+    tts.voices = [
+      { name: 'Samantha', lang: 'en-US', voiceURI: 'com.apple.voice.compact.en-US.Samantha' },
+      { name: 'Zarvox', lang: 'en-US', voiceURI: 'com.apple.speech.synthesis.voice.Zarvox' },
+      { name: 'Пузырьки', lang: 'en-US', voiceURI: 'com.apple.speech.synthesis.voice.Bubbles' },
+      { name: 'Grandma', lang: 'en-GB', voiceURI: 'com.apple.eloquence.en-GB.Grandma' },
+    ]
+    renderSettings()
+    await screen.findByRole('option', { name: 'Samantha (en-US)' })
+    expect(screen.queryByRole('option', { name: /Zarvox|Пузырьки|Grandma/ })).not.toBeInTheDocument()
   })
 
   it('голос выбирается и прослушивается с текущей скоростью', async () => {
@@ -270,6 +287,14 @@ describe('SettingsScreen', () => {
       expect(await db.answers.count()).toBe(1)
       expect(await getProfile(db)).toBeDefined()
       expect(reload).not.toHaveBeenCalled()
+    })
+
+    it('«Не удалять» закрывает окно, данные на месте', async () => {
+      const user = userEvent.setup()
+      const dialog = await open(user)
+      await user.click(within(dialog).getByRole('button', { name: 'Не удалять' }))
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+      expect(await db.answers.count()).toBe(1)
     })
 
     it('со словом «удалить» база очищается, профиль перечитывается', async () => {

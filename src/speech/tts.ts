@@ -36,6 +36,11 @@ function isNovelty(v: SpeechSynthesisVoice): boolean {
   return NOVELTY.some((n) => name === n || (tail !== '' && tail === n.replace(/ /g, '')))
 }
 
+/** Голоса для выбора в настройках: без «шуточных» голосов iOS; уже выбранный голос остаётся в списке. */
+export function pickableVoices(voices: SpeechSynthesisVoice[], chosenURI?: string): SpeechSynthesisVoice[] {
+  return voices.filter((v) => !isNovelty(v) || v.voiceURI === chosenURI)
+}
+
 export function pickVoice(voices: SpeechSynthesisVoice[], accent: Accent): SpeechSynthesisVoice | undefined {
   const target = accent.toLowerCase()
   const ofAccent = voices.filter((v) => normLang(v.lang) === target)

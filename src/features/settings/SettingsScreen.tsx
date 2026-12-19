@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { db } from '../../db/db'
 import { getSettings, saveSettings, type Settings } from '../../db/kv'
-import { listEnglishVoices, pickVoice, speak } from '../../speech/tts'
+import { listEnglishVoices, pickableVoices, pickVoice, speak } from '../../speech/tts'
 import { Button } from '../../ui/Button'
 import { SegmentedControl } from '../../ui/SegmentedControl'
 import { BackupSection } from './BackupSection'
@@ -80,7 +80,7 @@ export function SettingsScreen() {
             onChange={(e) => change({ voiceURI: e.target.value || undefined })}
           >
             <option value="">Автоматически</option>
-            {voices.map((v) => (
+            {pickableVoices(voices, settings.voiceURI).map((v) => (
               <option key={v.voiceURI} value={v.voiceURI}>
                 {`${v.name} (${v.lang})`}
               </option>
@@ -95,6 +95,8 @@ export function SettingsScreen() {
 
       <section className="settings-group" aria-labelledby="settings-speech">
         <h2 id="settings-speech">Говорение</h2>
+        {/* видимая подпись; для диктора имя группы задаёт label */}
+        <p className="settings-sub" aria-hidden="true">Проверка речи</p>
         <SegmentedControl
           label="Проверка речи"
           options={[
@@ -105,6 +107,7 @@ export function SettingsScreen() {
           onChange={(v) => change({ asrMode: v })}
         />
         <p className="caption">Вручную: ты слушаешь свою запись и оцениваешь её без распознавания речи.</p>
+        <p className="settings-sub" aria-hidden="true">Сколько записей хранить</p>
         <SegmentedControl
           label="Сколько записей хранить"
           options={[
