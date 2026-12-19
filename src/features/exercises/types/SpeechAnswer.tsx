@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { checkAnswer, type CheckOutcome } from '../../../check/checkAnswer'
-import { AsrError, isAsrSupported, recognizeOnce } from '../../../speech/asr'
+import { AsrError, isAsrActive, isAsrSupported, recognizeOnce } from '../../../speech/asr'
 import { checkSpoken } from '../../../speech/checkSpoken'
 import { Button } from '../../../ui/Button'
 import { useExerciseSettings } from '../exerciseHooks'
@@ -11,9 +11,9 @@ import { TextAnswer } from './TextAnswer'
 type Mode = 'asr' | 'type' | 'self'
 
 const RATINGS: { label: string; outcome: CheckOutcome }[] = [
-  { label: 'Сказал так же', outcome: 'correct' },
+  { label: 'Получилось так же', outcome: 'correct' },
   { label: 'Почти', outcome: 'almost' },
-  { label: 'Не смог', outcome: 'wrong' },
+  { label: 'Не получилось', outcome: 'wrong' },
 ]
 
 type Props = { accepted: string[]; api: FrameApi }
@@ -30,15 +30,27 @@ export function SpeechAnswer({ accepted, api }: Props) {
   const [typed, setTyped] = useState('')
   const [revealed, setRevealed] = useState(false)
   const [rated, setRated] = useState(false)
+  // поколение распознавания: результат устаревшего запуска (режим сменился, экран закрыт) игнорируется
+  const gen = useRef(0)
+  useEffect(() => {
+    const g = gen
+    return () => {
+      g.current = -1
+    }
+  }, [])
 
   if (!settings) return null
   const current: Mode = mode ?? (settings.asrMode === 'auto' && isAsrSupported() ? 'asr' : 'self')
 
   const listen = async () => {
+    if (isAsrActive()) return
+    const mine = ++gen.current
     setError(undefined)
     setPhase('listening')
+    api.markAnswered()
     try {
       const alternatives = await recognizeOnce({ maxAlternatives: 3 })
+      if (gen.current !== mine) return
       // оценивается только первый вариант; остальные — для показа
       const r = checkSpoken(alternatives, accepted)
       const v = checkVerdict(r, r.recognized, {
@@ -65,9 +77,10 @@ export function SpeechAnswer({ accepted, api }: Props) {
       }
       api.submit(v)
     } catch (e) {
+      if (gen.current !== mine) return
       setError((e instanceof AsrError ? e : new AsrError('other')).userMessage)
     } finally {
-      setPhase('idle')
+      if (gen.current === mine) setPhase('idle')
     }
   }
 
@@ -82,7 +95,7 @@ export function SpeechAnswer({ accepted, api }: Props) {
   if (current === 'type') {
     return (
       <>
-        <TextAnswer value={typed} onChange={setTyped} locked={api.locked} />
+        <TextAnswer value={typed} onChange={setTyped} locked={api.locked} autoFocus />
         {!api.locked && (
           <Button block disabled={typed.trim() === ''} onClick={checkTyped}>
             Проверить
@@ -97,7 +110,13 @@ export function SpeechAnswer({ accepted, api }: Props) {
       <div className="ex-self">
         <p>Скажи вслух, потом сверься с ответом.</p>
         {!revealed && (
-          <Button block onClick={() => setRevealed(true)}>
+          <Button
+            block
+            onClick={() => {
+              api.markAnswered()
+              setRevealed(true)
+            }}
+          >
             Показать ответ
           </Button>
         )}
@@ -122,11 +141,11 @@ export function SpeechAnswer({ accepted, api }: Props) {
       {!api.locked && (
         <>
           {error && <p role="alert" className="ex-error">{error}</p>}
-          <Button block disabled={phase === 'listening'} onClick={() => void listen()}>
+          <Button block disabled={phase === 'listening' || isAsrActive()} onClick={() => void listen()}>
             {phase === 'listening' ? 'Слушаю…' : error ? 'Попробовать ещё раз' : 'Говорить'}
           </Button>
           {error && (
-            <Button block variant="secondary" onClick={() => setMode('type')}>
+            <Button block variant="secondary" disabled={phase === 'listening'} onClick={() => setMode('type')}>
               Напечатать вместо этого
             </Button>
           )}
@@ -135,7 +154,9 @@ export function SpeechAnswer({ accepted, api }: Props) {
       <Button
         block
         variant="ghost"
+        disabled={phase === 'listening'}
         onClick={() => {
+          gen.current++
           setRevealed(true)
           setRated(false)
           setMode('self')

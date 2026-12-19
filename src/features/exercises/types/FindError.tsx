@@ -19,7 +19,7 @@ export function FindError({ exercise, ...shared }: Props) {
       check={() => ({
         outcome: sel === exercise.errorTokenIndex ? 'correct' : 'wrong',
         answer: tokens[sel ?? 0],
-        note: `Ошибка в слове «${bad}».`,
+        note: `Ошибка здесь: «${bad}».`,
         correct: exercise.accepted[0],
       })}
     >

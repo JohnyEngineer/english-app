@@ -69,10 +69,10 @@ const selfCheck = ex({
   model: 'I got up early.', checklist: ['Past Simple', 'Time words', 'Linking word', 'Punctuation', 'Greeting'],
 })
 
-function setup(exercise: Exercise, props: { timed?: boolean; onReport?: (t: string) => void } = {}) {
+function setup(exercise: Exercise, props: { timed?: boolean; persist?: boolean; onReport?: (t: string) => void } = {}) {
   const onDone = vi.fn<(r: ExerciseResult) => void>()
   const user = userEvent.setup()
-  render(<ExerciseView exercise={exercise} onDone={onDone} {...props} />)
+  render(<ExerciseView exercise={exercise} onDone={onDone} persist={false} {...props} />)
   return { onDone, user }
 }
 
@@ -81,6 +81,8 @@ beforeEach(async () => {
   asr.recognize.mockReset()
   speakMock.mockClear()
   await db.reports.clear()
+  await db.answers.clear()
+  await db.mistakes.clear()
   await db.kv.clear()
 })
 
@@ -322,22 +324,22 @@ describe('minimalPair', () => {
 })
 
 describe('speakPhrase without ASR (jsdom)', () => {
-  it('falls back to self-rating: «Не смог» → wrong', async () => {
+  it('falls back to self-rating: «Не получилось» → wrong', async () => {
     const { onDone, user } = setup(speakPhrase)
     expect(await screen.findByText('Закрой окно.')).toBeInTheDocument()
     await user.click(await screen.findByRole('button', { name: 'Показать ответ' }))
     expect(screen.queryByRole('button', { name: 'Говорить' })).not.toBeInTheDocument()
     expect(screen.getByText('Close the window, please.')).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Не смог' }))
+    await user.click(screen.getByRole('button', { name: 'Не получилось' }))
     await user.click(screen.getByRole('button', { name: 'Дальше' }))
     expect(onDone).toHaveBeenCalledWith(expect.objectContaining({ outcome: 'wrong' }))
   })
 
-  it('«Сказал так же» → correct, «Почти» → almost', async () => {
+  it('«Получилось так же» → correct, «Почти» → almost', async () => {
     const a = setup(speakPhrase)
     await screen.findByRole('button', { name: 'Показать ответ' })
     await a.user.click(screen.getByRole('button', { name: 'Показать ответ' }))
-    await a.user.click(screen.getByRole('button', { name: 'Сказал так же' }))
+    await a.user.click(screen.getByRole('button', { name: 'Получилось так же' }))
     await a.user.click(screen.getByRole('button', { name: 'Дальше' }))
     expect(a.onDone).toHaveBeenCalledWith(expect.objectContaining({ outcome: 'correct' }))
   })
@@ -416,7 +418,7 @@ describe('speakPhrase with ASR', () => {
     await user.click(await screen.findByRole('button', { name: 'Говорить' }))
     await screen.findByRole('status')
     await user.click(screen.getByRole('button', { name: 'Оценить самостоятельно' }))
-    await user.click(screen.getByRole('button', { name: 'Сказал так же' }))
+    await user.click(screen.getByRole('button', { name: 'Получилось так же' }))
     await user.click(screen.getByRole('button', { name: 'Дальше' }))
     expect(onDone).toHaveBeenCalledWith(expect.objectContaining({ outcome: 'correct' }))
   })
@@ -438,7 +440,7 @@ describe('shadow', () => {
     await user.click(screen.getByRole('button', { name: 'Послушать' }))
     await waitFor(() => expect(speakMock).toHaveBeenCalled())
     await user.click(await screen.findByRole('button', { name: 'Показать ответ' }))
-    await user.click(screen.getByRole('button', { name: 'Сказал так же' }))
+    await user.click(screen.getByRole('button', { name: 'Получилось так же' }))
     await user.click(screen.getByRole('button', { name: 'Дальше' }))
     expect(onDone).toHaveBeenCalledWith(expect.objectContaining({ outcome: 'correct' }))
   })
@@ -535,5 +537,152 @@ describe('timed mode', () => {
   it('no timer by default', () => {
     setup(choice)
     expect(screen.queryByRole('timer')).not.toBeInTheDocument()
+  })
+})
+
+describe('persistence and double tap', () => {
+  it('correct → an answers row is written before onDone', async () => {
+    const { onDone, user } = setup(choice, { persist: true })
+    await user.click(screen.getByRole('button', { name: 'The' }))
+    await user.click(screen.getByRole('button', { name: 'Проверить' }))
+    await user.click(screen.getByRole('button', { name: 'Дальше' }))
+    await waitFor(() => expect(onDone).toHaveBeenCalledTimes(1))
+    const rows = await db.answers.toArray()
+    expect(rows).toHaveLength(1)
+    expect(rows[0]).toMatchObject({ exerciseId: 'ch', correct: true })
+  })
+
+  it('wrong → a mistakes row', async () => {
+    const { onDone, user } = setup(choice, { persist: true })
+    await user.click(screen.getByRole('button', { name: 'An' }))
+    await user.click(screen.getByRole('button', { name: 'Проверить' }))
+    await user.click(screen.getByRole('button', { name: 'Дальше' }))
+    await waitFor(() => expect(onDone).toHaveBeenCalled())
+    expect(await db.mistakes.count()).toBe(1)
+  })
+
+  it('override → acceptedCandidate report with the typed answer', async () => {
+    const { onDone, user } = setup(translate, { persist: true })
+    await user.type(screen.getByLabelText('Твой ответ'), 'I stay in a little village')
+    await user.click(screen.getByRole('button', { name: 'Проверить' }))
+    await user.click(screen.getByRole('button', { name: 'Мой ответ тоже верный' }))
+    await waitFor(() => expect(onDone).toHaveBeenCalledWith(expect.objectContaining({ outcome: 'override' })))
+    expect(await db.reports.toArray()).toEqual([
+      expect.objectContaining({ kind: 'acceptedCandidate', itemId: 'tr', text: 'I stay in a little village' }),
+    ])
+  })
+
+  it('persist=false writes nothing', async () => {
+    const { onDone, user } = setup(choice)
+    await user.click(screen.getByRole('button', { name: 'The' }))
+    await user.click(screen.getByRole('button', { name: 'Проверить' }))
+    await user.click(screen.getByRole('button', { name: 'Дальше' }))
+    expect(onDone).toHaveBeenCalledTimes(1)
+    expect(await db.answers.count()).toBe(0)
+  })
+
+  it('double tap and Дальше + override → exactly one onDone and one row', async () => {
+    const { onDone, user } = setup(translate, { persist: true })
+    await user.type(screen.getByLabelText('Твой ответ'), 'wrong answer')
+    await user.click(screen.getByRole('button', { name: 'Проверить' }))
+    const next = screen.getByRole('button', { name: 'Дальше' })
+    const override = screen.getByRole('button', { name: 'Мой ответ тоже верный' })
+    await user.dblClick(next)
+    await user.click(override)
+    await waitFor(() => expect(onDone).toHaveBeenCalled())
+    await new Promise((r) => setTimeout(r, 50))
+    expect(onDone).toHaveBeenCalledTimes(1)
+    expect(await db.answers.count()).toBe(1)
+  })
+})
+
+describe('timed speech', () => {
+  const rateSelf = async (user: ReturnType<typeof userEvent.setup>, now: ReturnType<typeof vi.spyOn>, showAt: number, rateAt: number) => {
+    await user.click(await screen.findByRole('button', { name: 'Показать ответ' }))
+    void showAt
+    now.mockReturnValue(rateAt)
+    await user.click(screen.getByRole('button', { name: 'Получилось так же' }))
+  }
+
+  it('self-rating: the clock stops at «Показать ответ», not at the rating tap', async () => {
+    const now = vi.spyOn(Date, 'now')
+    now.mockReturnValue(1_000)
+    const { onDone, user } = setup(speakPhrase, { timed: true })
+    await screen.findByRole('button', { name: 'Показать ответ' })
+    now.mockReturnValue(2_000)
+    await user.click(screen.getByRole('button', { name: 'Показать ответ' }))
+    now.mockReturnValue(9_000)
+    await user.click(screen.getByRole('button', { name: 'Получилось так же' }))
+    await user.click(screen.getByRole('button', { name: 'Дальше' }))
+    expect(onDone).toHaveBeenCalledWith(expect.objectContaining({ slow: false, elapsedMs: 1_000 }))
+    now.mockRestore()
+  })
+
+  it('self-rating after 5 s is slow', async () => {
+    const now = vi.spyOn(Date, 'now')
+    now.mockReturnValue(1_000)
+    const { onDone, user } = setup(speakPhrase, { timed: true })
+    await screen.findByRole('button', { name: 'Показать ответ' })
+    now.mockReturnValue(6_000)
+    await rateSelf(user, now, 6_000, 6_500)
+    await user.click(screen.getByRole('button', { name: 'Дальше' }))
+    expect(onDone).toHaveBeenCalledWith(expect.objectContaining({ slow: true }))
+    now.mockRestore()
+  })
+
+  it('ASR: the clock stops when recognition starts', async () => {
+    asr.supported = true
+    const now = vi.spyOn(Date, 'now')
+    now.mockReturnValue(1_000)
+    asr.recognize.mockImplementation(async () => {
+      now.mockReturnValue(20_000)
+      return ['close the window please']
+    })
+    const { onDone, user } = setup(speakPhrase, { timed: true })
+    await screen.findByRole('button', { name: 'Говорить' })
+    now.mockReturnValue(2_000)
+    await user.click(screen.getByRole('button', { name: 'Говорить' }))
+    await screen.findByRole('status')
+    await user.click(screen.getByRole('button', { name: 'Дальше' }))
+    expect(onDone).toHaveBeenCalledWith(expect.objectContaining({ slow: false, elapsedMs: 1_000 }))
+    now.mockRestore()
+  })
+})
+
+describe('recognition lifecycle', () => {
+  beforeEach(() => {
+    asr.supported = true
+  })
+
+  it('mode-switch buttons are disabled while listening', async () => {
+    asr.recognize.mockReturnValue(new Promise(() => {}))
+    const { user } = setup(speakPhrase)
+    await user.click(await screen.findByRole('button', { name: 'Говорить' }))
+    expect(screen.getByRole('button', { name: 'Оценить самостоятельно' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Слушаю…' })).toBeDisabled()
+  })
+
+  it('a result arriving after unmount does nothing', async () => {
+    let resolve!: (v: string[]) => void
+    asr.recognize.mockReturnValue(new Promise<string[]>((r) => (resolve = r)))
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const onDone = vi.fn()
+    const user = userEvent.setup()
+    const { unmount } = render(<ExerciseView exercise={speakPhrase} onDone={onDone} persist={false} />)
+    await user.click(await screen.findByRole('button', { name: 'Говорить' }))
+    unmount()
+    resolve(['close the window please'])
+    await new Promise((r) => setTimeout(r, 20))
+    expect(onDone).not.toHaveBeenCalled()
+    expect(err).not.toHaveBeenCalled()
+    err.mockRestore()
+  })
+
+  it('«Напечатать вместо этого» moves focus to the field', async () => {
+    asr.recognize.mockRejectedValue(new AsrError('network'))
+    const { user } = setup(speakPhrase)
+    await user.click(await screen.findByRole('button', { name: 'Говорить' }))
+    await user.click(await screen.findByRole('button', { name: 'Напечатать вместо этого' }))
+    expect(screen.getByLabelText('Твой ответ')).toHaveFocus()
   })
 })

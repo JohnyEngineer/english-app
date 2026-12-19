@@ -3,10 +3,11 @@ type Props = {
   onChange: (v: string) => void
   locked: boolean
   label?: string
+  autoFocus?: boolean
 }
 
 /** Поле ответа текстом. Без автоисправлений iOS; Enter проверяет ответ, Shift+Enter — новая строка. */
-export function TextAnswer({ value, onChange, locked, label = 'Твой ответ' }: Props) {
+export function TextAnswer({ value, onChange, locked, label = 'Твой ответ', autoFocus }: Props) {
   return (
     <label className="ex-field">
       <span className="caption">{label}</span>
@@ -14,6 +15,7 @@ export function TextAnswer({ value, onChange, locked, label = 'Твой отве
         className="ex-input en"
         lang="en"
         rows={2}
+        autoFocus={autoFocus}
         value={value}
         readOnly={locked}
         onChange={(e) => onChange(e.target.value)}

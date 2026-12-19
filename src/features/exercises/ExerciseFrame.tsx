@@ -1,10 +1,10 @@
-import { useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import type { Exercise } from '../../content/schema'
 import { db } from '../../db/db'
-import type { ExerciseResult } from '../../practice/applyResult'
+import { applyExerciseResult, type ExerciseResult } from '../../practice/applyResult'
 import { Badge } from '../../ui/Badge'
 import { Button } from '../../ui/Button'
-import { ResultPanel } from '../../ui/ResultPanel'
+import { OUTCOME_TEXT, ResultPanel } from '../../ui/ResultPanel'
 import { Timer } from '../../ui/Timer'
 import { ReportSheet } from './ReportSheet'
 import type { Verdict } from './verdict'
@@ -21,7 +21,10 @@ export type ExerciseDoneResult = ExerciseResult & {
 /** Пропсы, общие для всех типов упражнений. */
 export type FrameShared = {
   timed?: boolean
+  /** Вызывается один раз, после записи результата (если `persist`). */
   onDone: (r: ExerciseDoneResult) => void
+  /** Записать результат в базу (`applyExerciseResult`) перед `onDone`. Тест уровня передаёт false. По умолчанию true. */
+  persist?: boolean
   /** Своё сохранение жалобы; по умолчанию — строка `contentError` в `reports`. */
   onReport?: (text: string) => void | Promise<void>
 }
@@ -31,6 +34,8 @@ export type FrameApi = {
   locked: boolean
   /** Показать результат (можно вызвать повторно, пока не нажато «Дальше»). */
   submit: (v: Verdict) => void
+  /** Остановить отсчёт времени ответа (речь: ответ дан, когда ученик заговорил, а не когда оценил себя). */
+  markAnswered: () => void
 }
 
 type Props = FrameShared & {
@@ -46,7 +51,7 @@ type Props = FrameShared & {
 
 /** Общий каркас упражнения: задание, «Проверить», панель результата, «Дальше», жалоба. */
 export function ExerciseFrame({
-  exercise, timed, onDone, onReport, canCheck = true, check, allowOverride, children,
+  exercise, timed, onDone, onReport, persist = true, canCheck = true, check, allowOverride, children,
 }: Props) {
   const [verdict, setVerdict] = useState<Verdict>()
   const [reportOpen, setReportOpen] = useState(false)
@@ -54,21 +59,28 @@ export function ExerciseFrame({
   const startedAt = useRef(Date.now())
   const elapsedMs = useRef<number | undefined>(undefined)
 
-  const submit = (v: Verdict) => {
+  const doneRef = useRef(false)
+  const [finished, setFinished] = useState(false)
+  const verdictId = useId()
+
+  const markAnswered = () => {
     elapsedMs.current ??= Date.now() - startedAt.current
+  }
+
+  const submit = (v: Verdict) => {
+    markAnswered()
     setVerdict(v)
   }
 
-  const finish = (outcome: ExerciseResult['outcome']) => {
-    if (!verdict) return
+  const finish = async (outcome: ExerciseResult['outcome']) => {
+    // защёлка: двойной тап или «Дальше» + «Мой ответ тоже верный» не дублируют запись
+    if (!verdict || doneRef.current) return
+    doneRef.current = true
+    setFinished(true)
     const elapsed = elapsedMs.current ?? 0
-    onDone({
-      exerciseId: exercise.id,
-      outcome,
-      elapsedMs: elapsed,
-      answer: verdict.answer,
-      ...(timed ? { slow: elapsed > TIMED_MS } : {}),
-    })
+    const result: ExerciseResult = { exerciseId: exercise.id, outcome, elapsedMs: elapsed, answer: verdict.answer }
+    if (persist) await applyExerciseResult(db, exercise, result, Date.now())
+    onDone({ ...result, ...(timed ? { slow: elapsed > TIMED_MS } : {}) })
   }
 
   const sendReport = async (text: string) => {
@@ -98,7 +110,7 @@ export function ExerciseFrame({
       <form className="ex-body" onSubmit={onSubmit}>
         {timed && !verdict && <Timer seconds={TIMED_MS / 1000} onEnd={noop} />}
         <p className="ex-prompt">{exercise.prompt}</p>
-        {children({ locked: verdict !== undefined, submit })}
+        {children({ locked: verdict !== undefined, submit, markAnswered })}
         {verdict?.mine && <div className="ex-mine">{verdict.mine}</div>}
         {check && !verdict && (
           <Button type="submit" block disabled={!canCheck}>
@@ -115,11 +127,14 @@ export function ExerciseFrame({
                 <Badge tone="neutral">Медленно</Badge>
               </p>
             )}
-            <Button block autoFocus onClick={() => finish(verdict.outcome)}>
+            <span id={verdictId} className="vh">
+              {OUTCOME_TEXT[verdict.outcome]}. {verdict.note}
+            </span>
+            <Button block autoFocus disabled={finished} aria-describedby={verdictId} onClick={() => void finish(verdict.outcome)}>
               Дальше
             </Button>
             {offerOverride && (
-              <Button block variant="secondary" onClick={() => finish('override')}>
+              <Button block variant="secondary" disabled={finished} onClick={() => void finish('override')}>
                 Мой ответ тоже верный
               </Button>
             )}

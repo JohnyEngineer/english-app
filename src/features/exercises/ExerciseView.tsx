@@ -19,7 +19,7 @@ type Props = FrameShared & { exercise: Exercise }
 
 /**
  * Одно упражнение любого из 12 типов. Результат уходит в `onDone`; запись в базу —
- * на стороне вызывающего (`applyExerciseResult`). `timed` — режим «на скорость»: таймер 3 с.
+ * `applyExerciseResult` перед `onDone` (`persist={false}` отключает, для теста уровня). `timed` — режим «на скорость»: таймер 3 с.
  */
 export function ExerciseView({ exercise, ...shared }: Props) {
   // key: при смене задания состояние предыдущего не переносится
