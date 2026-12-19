@@ -16,7 +16,12 @@ export function pickMimeType(isSupported: (t: string) => boolean): string | unde
   return MIME_CANDIDATES.find((t) => isSupported(t))
 }
 
-export async function startRecording(): Promise<{ mimeType: string; stop(): Promise<Blob> }> {
+export async function startRecording(): Promise<{
+  mimeType: string
+  stop(): Promise<Blob>
+  /** Вызывается, если запись оборвалась сама (до `stop`). */
+  onError(cb: (e: RecorderError) => void): void
+}> {
   if (isAsrActive()) {
     throw new RecorderError('Подожди, пока закончится распознавание речи, и попробуй ещё раз.')
   }
@@ -51,15 +56,20 @@ export async function startRecording(): Promise<{ mimeType: string; stop(): Prom
     const interrupted = () => new RecorderError('Запись прервалась — попробуй ещё раз.')
     let failed = false
     let pendingReject: ((e: RecorderError) => void) | undefined
+    let errorListener: ((e: RecorderError) => void) | undefined
     let stopPromise: Promise<Blob> | undefined
     recorder.onerror = () => {
       failed = true
       release()
       pendingReject?.(interrupted())
+      errorListener?.(interrupted())
     }
     recorder.start(1000)
     return {
       mimeType,
+      onError: (cb) => {
+        errorListener = cb
+      },
       stop: () => {
         stopPromise ??= new Promise<Blob>((resolve, reject) => {
           if (failed) return reject(interrupted())

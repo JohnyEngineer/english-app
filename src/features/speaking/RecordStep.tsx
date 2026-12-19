@@ -23,8 +23,9 @@ export function RecordStep({ kind, refId, onFinish }: Props) {
     const take = await rec.end()
     if (take) {
       onFinish({ ...take, saved: await persistTake(kind, refId, take) })
+    } else {
+      setBusy(false)
     }
-    setBusy(false)
   }
 
   return (
@@ -41,8 +42,10 @@ export function RecordStep({ kind, refId, onFinish }: Props) {
           <Button variant="secondary" block onClick={() => onFinish(null)}>Продолжить без записи</Button>
         </>
       )}
-      {rec.recording ? (
-        <Button block disabled={busy} onClick={() => void stop()}>Остановить запись</Button>
+      {busy ? (
+        <Button block disabled>Сохраняем запись…</Button>
+      ) : rec.recording ? (
+        <Button block onClick={() => void stop()}>Остановить запись</Button>
       ) : (
         <Button block variant={rec.error ? 'ghost' : 'primary'} onClick={() => void rec.begin()}>
           {rec.error ? 'Попробовать ещё раз' : 'Начать запись'}

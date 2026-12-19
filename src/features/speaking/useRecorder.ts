@@ -43,6 +43,14 @@ export function useRecorder() {
         return false
       }
       handle.current = h
+      h.onError?.((e) => {
+        if (handle.current !== h) return
+        handle.current = null
+        if (alive.current) {
+          setRecording(false)
+          setError(message(e))
+        }
+      })
       setRecording(true)
       return true
     } catch (e) {

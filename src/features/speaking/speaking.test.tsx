@@ -8,6 +8,7 @@ const rec = vi.hoisted(() => ({
   starts: 0,
   stops: 0,
   fail: undefined as string | undefined,
+  onError: undefined as undefined | ((e: Error & { userMessage: string }) => void),
   saved: [] as { kind: string; refId: string; mimeType: string; keep: number; size: number }[],
 }))
 
@@ -26,6 +27,9 @@ vi.mock('../../speech/recorder', () => {
       rec.starts++
       return {
         mimeType: 'audio/mp4',
+        onError: (cb: (e: Error & { userMessage: string }) => void) => {
+          rec.onError = cb
+        },
         stop: async () => {
           rec.stops++
           return new Blob(['x'.repeat(rec.stops)], { type: 'audio/mp4' })
@@ -48,13 +52,16 @@ const phrase = {
   id: 'p-by-the-way', en: 'by the way', ru: 'кстати', kind: 'formula',
   example: { en: 'By the way, I am late.', ru: 'Кстати, я опаздываю.' }, level: 'A2', topics: [], status: 'reviewed',
 } as Phrase
+const turned = { ...phrase, id: 'p-turned', en: 'it turned out that …', ru: 'оказалось, что' } as Phrase
+const check = { ...phrase, id: 'p-check', en: 'could we get the check, please?', ru: 'можно счёт' } as Phrase
 vi.mock('../../content/loader', async () => {
   const actual = await vi.importActual<typeof import('../../content/loader')>('../../content/loader')
-  return { ...actual, loadAllPhrases: async () => [phrase] }
+  return { ...actual, loadAllPhrases: async () => [phrase, turned, check] }
 })
 
 import { Discussion } from './Discussion'
 import { FourThreeTwo, ROUNDS } from './FourThreeTwo'
+import { CardPhrases } from './CardPhrases'
 import { Retell } from './Retell'
 
 const task = { question: 'Tell me about your day.', model: 'I woke up early.', usefulPhrases: ['by the way', 'you know'] }
@@ -64,6 +71,7 @@ beforeEach(() => {
   rec.stops = 0
   rec.fail = undefined
   rec.saved = []
+  rec.onError = undefined
   URL.createObjectURL = vi.fn(() => 'blob:x')
   URL.revokeObjectURL = vi.fn()
 })
@@ -150,6 +158,19 @@ describe('FourThreeTwo', () => {
   })
 })
 
+describe('CardPhrases matching', () => {
+  it('matches ignoring case, punctuation and ellipses; free collocations get no button', async () => {
+    const user = userEvent.setup()
+    render(<CardPhrases phrases={['It turned out that …', 'Could we get the check', 'make a decision']} />)
+    expect(await screen.findByRole('button', { name: 'В карточки: Could we get the check' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /make a decision/ })).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'В карточки: It turned out that …' }))
+    await screen.findByRole('button', { name: 'В карточках: It turned out that …' })
+    expect(await db.cards.where('itemId').equals('p-turned').count()).toBeGreaterThan(0)
+    expect(await db.cards.where('itemId').equals('p-check').count()).toBe(0)
+  })
+})
+
 describe('Retell', () => {
   it('keywords → record → listen → model', async () => {
     const user = userEvent.setup()
@@ -174,6 +195,21 @@ describe('Retell', () => {
     await user.click(screen.getByRole('button', { name: 'Продолжить без записи' }))
     expect(screen.getByText('Model text.')).toBeInTheDocument()
     expect(rec.saved).toHaveLength(0)
+  })
+})
+
+describe('mid-recording failure', () => {
+  it('shows the message at once and offers to continue without a recording', async () => {
+    const user = userEvent.setup()
+    render(<Retell keywords={[]} model="Model text." refId="t1" onDone={() => {}} />)
+    await user.click(screen.getByRole('button', { name: 'Начать запись' }))
+    await screen.findByText('Идёт запись')
+    const { RecorderError } = await import('../../speech/recorder')
+    act(() => rec.onError?.(new RecorderError('Запись прервалась — попробуй ещё раз.')))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Запись прервалась')
+    expect(screen.queryByText('Идёт запись')).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Продолжить без записи' }))
+    expect(screen.getByText('Model text.')).toBeInTheDocument()
   })
 })
 
