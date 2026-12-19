@@ -145,7 +145,7 @@ describe('Sheet', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
-  it('moves focus into the sheet and returns it on close', () => {
+  it('moves focus into the sheet, makes the page behind inert, and restores both on close', () => {
     function Toggle() {
       const [open, setOpen] = useState(false)
       return (
@@ -164,7 +164,10 @@ describe('Sheet', () => {
     opener.focus()
     fireEvent.click(opener)
     expect(screen.getByRole('dialog')).toHaveFocus()
+    expect(opener.closest('[inert]')).not.toBeNull()
+    expect(screen.getByRole('dialog').closest('[inert]')).toBeNull()
     fireEvent.keyDown(document, { key: 'Escape' })
+    expect(opener.closest('[inert]')).toBeNull()
     expect(opener).toHaveFocus()
   })
 })
