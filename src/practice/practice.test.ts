@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { createDb, type AppDb } from '../db/db'
 import type { Exercise } from '../content/schema'
-import { addMistake, pendingMistakes, pickExerciseForMistake, recordMistakeSuccess } from './mistakes'
+import { addMistake, pendingMistakes, pickExerciseForMistake, recordMistakeSuccess, resetMistake } from './mistakes'
 import { applyExerciseResult } from './applyResult'
 import { streak } from './streak'
 
@@ -39,6 +39,16 @@ describe('mistakes queue', () => {
     expect(m).toMatchObject({ addedAt: 100, lastWrongAt: 200, successDays: [] })
     await recordMistakeSuccess(db, 'e1', '2026-12-19')
     expect((await db.mistakes.get('e1'))?.successDays.length).toBe(1)
+  })
+  it('resetMistake drops the success days, refreshes lastWrongAt and keeps addedAt and ruleKey', async () => {
+    await addMistake(db, 'e1', 'r1', 100)
+    await recordMistakeSuccess(db, 'e1', '2026-12-18')
+    await resetMistake(db, 'e1', 300)
+    expect(await db.mistakes.get('e1')).toEqual({ id: 'e1', ruleKey: 'r1', addedAt: 100, lastWrongAt: 300, successDays: [] })
+  })
+  it('resetMistake for an unknown id is a no-op', async () => {
+    await resetMistake(db, 'nope', 300)
+    expect(await db.mistakes.count()).toBe(0)
   })
   it('success for an unknown id is a no-op', async () => {
     await recordMistakeSuccess(db, 'nope', '2026-12-18')

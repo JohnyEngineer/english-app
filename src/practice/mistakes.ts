@@ -22,6 +22,15 @@ export async function recordMistakeSuccess(db: AppDb, id: string, day: string): 
   else await db.mistakes.put({ ...m, successDays: days })
 }
 
+/**
+ * A wrong answer that re-asks an existing mistake (by another exercise): progress starts over,
+ * `addedAt` and `ruleKey` stay. Unknown id — no-op.
+ */
+export async function resetMistake(db: AppDb, id: string, now: number): Promise<void> {
+  const m = await db.mistakes.get(id)
+  if (m) await db.mistakes.put({ ...m, lastWrongAt: now, successDays: [] })
+}
+
 /** Oldest mistakes first. */
 export function pendingMistakes(db: AppDb, limit: number): Promise<MistakeRow[]> {
   return db.mistakes.orderBy('lastWrongAt').limit(limit).toArray()

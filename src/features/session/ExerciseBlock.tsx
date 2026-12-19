@@ -1,8 +1,9 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import type { Exercise } from '../../content/schema'
 import { db } from '../../db/db'
 import { dayKey } from '../../db/dayKey'
-import { recordMistakeSuccess } from '../../practice/mistakes'
+import { recordMistakeSuccess, resetMistake } from '../../practice/mistakes'
+import { Button } from '../../ui/Button'
 import { ExerciseView, type ExerciseDoneResult } from '../exercises/ExerciseView'
 import type { StepProps } from './stepProps'
 
@@ -20,6 +21,9 @@ const isCorrect = (o: ExerciseDoneResult['outcome']) => o === 'correct' || o ===
 
 /** Упражнения блока по одному. Упражнение, которого нет в плане, пропускается. */
 export function ExerciseBlock({ ids, mistakeIds = [], exercises, caption, timed, item, onStep }: Props) {
+  // запись по ошибке, которая не удалась: «Повторить» или дальше без неё
+  const [failed, setFailed] = useState<() => Promise<void>>()
+  const [busy, setBusy] = useState(false)
   const byId = new Map(exercises.map((e) => [e.id, e]))
   const nextFrom = (from: number) => {
     let n = from
@@ -36,19 +40,53 @@ export function ExerciseBlock({ ids, mistakeIds = [], exercises, caption, timed,
   if (finished) return null
   const exercise = byId.get(ids[current])!
 
-  const done = async (r: ExerciseDoneResult) => {
-    // applyExerciseResult засчитывает только само упражнение; заменитель засчитывается и ошибке, которую он переспрашивает
-    if (current < mistakeIds.length && isCorrect(r.outcome)) {
-      await recordMistakeSuccess(db, mistakeIds[current], dayKey(new Date())).catch(() => {})
-    }
+  const goNext = () => {
+    setFailed(undefined)
     const n = nextFrom(current + 1)
     onStep(n >= ids.length ? 'done' : n)
+  }
+
+  const saveThenNext = async (write: () => Promise<void>) => {
+    setBusy(true)
+    try {
+      await write()
+    } catch {
+      setBusy(false)
+      setFailed(() => write)
+      return
+    }
+    setBusy(false)
+    goNext()
+  }
+
+  const done = (r: ExerciseDoneResult) => {
+    // applyExerciseResult засчитывает только само упражнение; заменитель отвечает и за ошибку, которую переспрашивает:
+    // верно — зачёт дня, неверно — прогресс ошибки начинается заново (снимается после двух верных дней подряд)
+    if (current >= mistakeIds.length) return goNext()
+    const mistakeId = mistakeIds[current]
+    const now = new Date()
+    void saveThenNext(() =>
+      isCorrect(r.outcome) ? recordMistakeSuccess(db, mistakeId, dayKey(now)) : resetMistake(db, mistakeId, now.getTime()),
+    )
   }
 
   return (
     <>
       <p className="caption muted">{caption(current + 1, ids.length)}</p>
-      <ExerciseView exercise={exercise} timed={timed} onDone={(r) => void done(r)} />
+      <ExerciseView exercise={exercise} timed={timed} onDone={done} />
+      {failed && (
+        <div className="ss-save-failed">
+          <p role="alert" className="ex-error">
+            Не удалось сохранить ответ — нажми «Повторить» или продолжи без сохранения.
+          </p>
+          <Button block autoFocus disabled={busy} onClick={() => void saveThenNext(failed)}>
+            Повторить
+          </Button>
+          <Button block variant="secondary" disabled={busy} onClick={goNext}>
+            Дальше без сохранения
+          </Button>
+        </div>
+      )}
     </>
   )
 }

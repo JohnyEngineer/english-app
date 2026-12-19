@@ -28,3 +28,8 @@
   background: var(--accent-soft);
   color: var(--accent);
 }
+.ss-save-failed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}

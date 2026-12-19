@@ -1,10 +1,11 @@
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { useCallback, useState, type ReactNode } from 'react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Exercise, Word } from '../../content/schema'
 import { db } from '../../db/db'
-import { saveProfile, type Profile } from '../../db/kv'
+import { getProfile, saveProfile, type Profile } from '../../db/kv'
 import { ProfileContext } from '../../profile'
 import type { Block } from '../../session/buildDailySession'
 import { getSession, sessionKey, type DailySession } from '../../session/sessionStore'
@@ -15,6 +16,22 @@ vi.mock('../../speech/tts', () => ({
   listEnglishVoices: async () => [],
   pickVoice: () => undefined,
 }))
+
+// сбой записи зачёта ошибки m1 (остальные вызовы — настоящие)
+const mistakeFail = vi.hoisted(() => ({ n: 0 }))
+vi.mock('../../practice/mistakes', async () => {
+  const actual = await vi.importActual<typeof import('../../practice/mistakes')>('../../practice/mistakes')
+  return {
+    ...actual,
+    recordMistakeSuccess: async (...a: Parameters<typeof actual.recordMistakeSuccess>) => {
+      if (a[1] === 'm1' && mistakeFail.n > 0) {
+        mistakeFail.n--
+        throw new Error('quota')
+      }
+      return actual.recordMistakeSuccess(...a)
+    },
+  }
+})
 
 const content = vi.hoisted(() => ({ words: [] as unknown[] }))
 vi.mock('../../content/loader', async () => {
@@ -81,16 +98,26 @@ async function seed(blocks: Block[], over: Partial<DailySession> = {}) {
   await db.kv.put({ key: sessionKey(TODAY), value: s })
 }
 
+/** Как в App: reload перечитывает профиль из базы. */
+function LiveProfile({ initial, children }: { initial: Profile; children: ReactNode }) {
+  const [p, setP] = useState(initial)
+  const reload = useCallback(async () => {
+    const fresh = await getProfile(db)
+    if (fresh) setP(fresh)
+  }, [])
+  return <ProfileContext.Provider value={{ profile: p, reload }}>{children}</ProfileContext.Provider>
+}
+
 function renderApp(path = '/session', p: Profile = profile) {
   return render(
-    <ProfileContext.Provider value={{ profile: p, reload: async () => {} }}>
+    <LiveProfile initial={p}>
       <MemoryRouter initialEntries={[path]}>
         <Routes>
           <Route path="/" element={<HomeScreen />} />
           <Route path="/session" element={<SessionRunner />} />
         </Routes>
       </MemoryRouter>
-    </ProfileContext.Provider>,
+    </LiveProfile>,
   )
 }
 
@@ -153,16 +180,51 @@ describe('SessionRunner', () => {
     await waitFor(async () => expect((await db.mistakes.get('m1'))?.successDays).toEqual([TODAY]))
   })
 
-  it('a wrong substitute leaves the mistake as is and queues the exercise itself', async () => {
+  it('a wrong substitute resets the mistake: right, wrong, right keeps it pending; a second right day resolves it', async () => {
     await db.mistakes.put({ id: 'm1', ruleKey: 'other-rule', addedAt: 1, lastWrongAt: 1, successDays: [] })
+    const user = userEvent.setup()
+    const playDay = async (day: number, option: 'right' | 'wrong') => {
+      vi.setSystemTime(new Date(2026, 11, day, 9))
+      const date = `2026-12-${day}`
+      await db.kv.put({
+        key: sessionKey(date),
+        value: {
+          date, minutes: 15, exercises: [choice('e1')], position: { block: 0, item: 0 }, done: false,
+          blocks: [{ kind: 'grammar', exerciseIds: ['e1'], mistakeIds: ['m1'] }, { kind: 'input', textId: 't1', mode: 'read' }],
+        } satisfies DailySession,
+      })
+      const view = renderApp()
+      await screen.findByText('q-e1')
+      await answer(user, option)
+      await screen.findByText('The Wrong Train')
+      view.unmount()
+    }
+    await playDay(12, 'right')
+    expect((await db.mistakes.get('m1'))?.successDays).toEqual(['2026-12-12'])
+    await playDay(13, 'wrong')
+    expect(await db.mistakes.get('m1')).toMatchObject({ successDays: [], addedAt: 1, ruleKey: 'other-rule' })
+    expect((await db.mistakes.get('m1'))?.lastWrongAt).toBe(new Date(2026, 11, 13, 9).getTime())
+    await playDay(14, 'right')
+    expect((await db.mistakes.get('m1'))?.successDays).toEqual(['2026-12-14'])
+    await playDay(15, 'right')
+    expect(await db.mistakes.get('m1')).toBeUndefined()
+  })
+
+  it('a failed mistake credit is shown and can be retried before moving on', async () => {
+    await db.mistakes.put({ id: 'm1', ruleKey: 'other-rule', addedAt: 1, lastWrongAt: 1, successDays: [] })
+    mistakeFail.n = 1
     await seed(grammarAndText)
     const user = userEvent.setup()
     renderApp()
     await screen.findByText('q-e1')
-    await answer(user, 'wrong')
-    await screen.findByText('q-e2')
-    expect((await db.mistakes.get('m1'))?.successDays).toEqual([])
-    expect(await db.mistakes.get('e1')).toBeDefined()
+    await user.click(screen.getByRole('button', { name: 'right' }))
+    await user.click(screen.getByRole('button', { name: 'Проверить' }))
+    await user.click(await screen.findByRole('button', { name: 'Дальше' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Не удалось сохранить ответ')
+    expect((await getSession(db, TODAY))?.position).toEqual({ block: 0, item: 0 })
+    await user.click(screen.getByRole('button', { name: 'Повторить' }))
+    expect(await screen.findByText('q-e2')).toBeInTheDocument()
+    expect((await db.mistakes.get('m1'))?.successDays).toEqual([TODAY])
   })
 
   it('a fresh exercise after the substitutes does not credit any mistake', async () => {
@@ -197,6 +259,22 @@ describe('SessionRunner', () => {
     expect(await screen.findByText(/1 день подряд/)).toBeInTheDocument()
     await waitFor(async () => expect((await db.days.get(TODAY))?.sessionDone).toBe(true))
     expect((await getSession(db, TODAY))?.done).toBe(true)
+  })
+
+  it('finishing reloads the profile: home shows a level raised by updateLevels', async () => {
+    for (const skill of ['grammar', 'vocabRecognition', 'vocabProduction', 'collocations', 'reading', 'listening'] as const) {
+      for (let i = 0; i < 20; i++) {
+        await db.answers.add({ exerciseId: `${skill}-${i}`, skill, level: 'A2', ruleKey: 'r', correct: true, at: 100 + i })
+      }
+    }
+    await seed([{ kind: 'input', textId: 't1', mode: 'read' }])
+    const user = userEvent.setup()
+    renderApp()
+    await user.click(await screen.findByRole('button', { name: 'Готово' }))
+    await user.click(await screen.findByRole('link', { name: 'На главную' }))
+    await screen.findByText('Общий уровень')
+    expect(screen.getByText('B1')).toBeInTheDocument()
+    expect(screen.queryByText('A2')).not.toBeInTheDocument()
   })
 
   it('the speaking stub (retell) is marked done with «Готово»', async () => {

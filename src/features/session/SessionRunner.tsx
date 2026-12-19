@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useProfile } from '../../profile'
 import { db } from '../../db/db'
 import type { Block } from '../../session/buildDailySession'
 import {
@@ -29,6 +30,7 @@ import './session.css'
  */
 export function SessionRunner() {
   const navigate = useNavigate()
+  const { reload } = useProfile()
   const [session, setSession] = useState<DailySession>()
   const [error, setError] = useState<unknown>()
   const current = useRef<DailySession>(undefined)
@@ -75,12 +77,15 @@ export function SessionRunner() {
       }
       const finished: DailySession = { ...s, done: true, position: { block: s.blocks.length, item: 0 } }
       current.current = finished
-      queue(() => completeSession(db, s.date)).then(
-        () => setSession(finished),
-        (e: unknown) => setError(e),
-      )
+      // updateLevels мог сменить уровни: главная и следующее занятие должны видеть новый профиль
+      queue(() => completeSession(db, s.date))
+        .then(reload)
+        .then(
+          () => setSession(finished),
+          (e: unknown) => setError(e),
+        )
     },
-    [apply, queue],
+    [apply, queue, reload],
   )
 
   const exit = () => {
