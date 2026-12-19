@@ -1,3 +1,4 @@
+import Dexie from 'dexie'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
@@ -294,7 +295,9 @@ describe('UnitScreen', () => {
   })
 
   it('a double tap on «Готово» finishes the step once', async () => {
-    const put = vi.spyOn(db.progress, 'put')
+    const real = db.progress.put.bind(db.progress)
+    // медленная запись: шаг ещё «завершается», когда приходит второе нажатие
+    const put = vi.spyOn(db.progress, 'put').mockImplementation((row) => new Dexie.Promise<string>((res, rej) => setTimeout(() => real(row).then(res, rej), 50)))
     const user = userEvent.setup()
     renderAt('/topics/home-A1')
     await user.click(await screen.findByRole('button', { name: /Фразы/ }))
