@@ -5,8 +5,6 @@ const stub = (title: string) => () => (
   </section>
 )
 
-export const Home = stub('Главная')
-export const Session = stub('Занятие')
 export const Topics = stub('Темы')
 export const Unit = stub('Тема')
 export const Grammar = stub('Грамматика')

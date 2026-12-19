@@ -1,8 +1,10 @@
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { ReviewScreen } from './features/cards/ReviewScreen'
+import { HomeScreen } from './features/home/HomeScreen'
 import { LevelTest } from './features/onboarding/LevelTest'
 import { Onboarding } from './features/onboarding/Onboarding'
 import * as P from './features/placeholders'
+import { SessionRunner } from './features/session/SessionRunner'
 import { WordsScreen } from './features/words/WordsScreen'
 import { useProfile } from './profile'
 import { Layout } from './ui/Layout'
@@ -29,8 +31,8 @@ export function AppRoutes() {
         }
       />
       <Route element={<RequireProfile />}>
-        <Route index element={<P.Home />} />
-        <Route path="session" element={<P.Session />} />
+        <Route index element={<HomeScreen />} />
+        <Route path="session" element={<SessionRunner />} />
         <Route path="review" element={<ReviewScreen />} />
         <Route path="words" element={<WordsScreen />} />
         <Route path="topics" element={<P.Topics />} />

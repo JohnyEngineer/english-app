@@ -1,0 +1,157 @@
+/* Главная. Раскладка по макету 1 (docs/design/mockups). Только токены из src/ui/theme.css. */
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+.home-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--s-3);
+  padding: var(--s-3) 0 var(--s-1);
+}
+.home-streak {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.home-week {
+  display: flex;
+  gap: var(--s-1);
+  margin: var(--s-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.home-week li {
+  min-width: var(--s-6);
+  text-align: center;
+  font-size: var(--t-cap);
+  line-height: var(--lh-cap);
+  color: var(--ink-2);
+}
+.home-week li i {
+  display: block;
+  width: var(--s-3);
+  height: var(--s-3);
+  margin: 0 auto var(--s-1);
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+}
+.home-week li.is-done i {
+  background: var(--accent);
+}
+.home-week li.is-today {
+  color: var(--ink);
+  font-weight: 600;
+}
+.home-week li.is-today:not(.is-done) i {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.home-level {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.home-level-val {
+  font-size: var(--t-h1);
+  line-height: var(--lh-h1);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Блок «Занятие на сегодня» */
+.home-today {
+  display: block;
+  padding: var(--s-5) var(--s-5) var(--s-4);
+  border-radius: var(--r-lg);
+  background: var(--hero);
+  color: var(--on-hero);
+  text-decoration: none;
+}
+.home-today-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+.home-today-title {
+  font-size: var(--t-h3);
+  line-height: var(--lh-h3);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.home-today-go {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+.home-today-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-lg);
+  height: var(--tap-lg);
+  border-radius: var(--r-pill);
+  background: var(--on-hero);
+  color: var(--hero);
+}
+.home-today-meta {
+  display: block;
+  margin-top: var(--s-1);
+  font-size: var(--t-sm);
+  line-height: var(--lh-sm);
+}
+.home-today-steps {
+  margin: var(--s-4) 0 0;
+  padding: var(--s-3) 0 0;
+  list-style: none;
+  border-top: 1px solid color-mix(in srgb, var(--on-hero) 22%, transparent);
+  counter-reset: st;
+}
+.home-today-steps li {
+  counter-increment: st;
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  padding: var(--s-1) 0;
+  font-size: var(--t-sm);
+  line-height: var(--lh-sm);
+}
+.home-today-steps li::before {
+  content: counter(st);
+  flex: none;
+  min-width: var(--s-4);
+  font-size: var(--t-cap);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.home-today-steps b {
+  flex: 1;
+  font-weight: 500;
+}
+.home-today-steps em {
+  font-style: normal;
+  font-size: var(--t-cap);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-banners {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.home-banner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.home-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-3);
+}

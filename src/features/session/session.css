@@ -1,0 +1,30 @@
+/* Занятие: блоки, заглушки, итог. Только токены из src/ui/theme.css. */
+.ss {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.ss-stub,
+.ss-finish {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding-top: var(--s-4);
+}
+.ss-stub .reading-text p + p {
+  margin-top: var(--s-3);
+}
+.ss-finish {
+  align-items: flex-start;
+  padding-top: var(--s-10);
+}
+.ss-finish-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-lg);
+  height: var(--tap-lg);
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+}

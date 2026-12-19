@@ -58,4 +58,10 @@ describe('Layout bottom navigation', () => {
     renderAt('/words')
     expect(screen.getByRole('button', { name: 'Ещё' })).not.toHaveClass('active')
   })
+
+  it('hides the bottom navigation during the session', () => {
+    renderAt('/session')
+    expect(screen.queryByRole('navigation', { name: 'Основная навигация' })).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Экран' })).toBeInTheDocument()
+  })
 })

@@ -16,6 +16,9 @@ const MORE_LINKS = [
   { to: '/settings', label: 'Настройки' },
 ] as const
 
+/** Экраны без нижней навигации (занятие): панели результата и оценки прижимаются к низу экрана. */
+const BARE_PATHS = ['/session']
+
 const inMore = (pathname: string) => MORE_LINKS.some((l) => pathname === l.to || pathname.startsWith(`${l.to}/`))
 
 export function Layout() {
@@ -23,6 +26,8 @@ export function Layout() {
   const [moreOpen, setMoreOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
   const moreRef = useRef<HTMLButtonElement>(null)
+
+  const bare = BARE_PATHS.includes(pathname)
 
   useEffect(() => setMoreOpen(false), [pathname])
 
@@ -47,44 +52,48 @@ export function Layout() {
   }, [moreOpen])
 
   return (
-    <div className="layout">
+    <div className={bare ? 'layout layout-bare' : 'layout'}>
       <main className="page layout-main">
         {/* key: после перехода на другой маршрут ошибка сбрасывается */}
         <ErrorBoundary key={pathname}>
           <Outlet />
         </ErrorBoundary>
       </main>
-      <div className="more-menu" id="more-menu" ref={menuRef} hidden={!moreOpen}>
-        <ul>
-          {MORE_LINKS.map((l) => (
-            <li key={l.to}>
-              <NavLink to={l.to}>
-                <span>{l.label}</span>
-                <ChevronIcon size={18} />
+      {!bare && (
+        <>
+          <div className="more-menu" id="more-menu" ref={menuRef} hidden={!moreOpen}>
+            <ul>
+              {MORE_LINKS.map((l) => (
+                <li key={l.to}>
+                  <NavLink to={l.to}>
+                    <span>{l.label}</span>
+                    <ChevronIcon size={18} />
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <nav className="bottom-nav" aria-label="Основная навигация">
+            {MAIN_LINKS.map(({ to, label, end, Icon }) => (
+              <NavLink key={to} to={to} end={end}>
+                <Icon />
+                <span>{label}</span>
               </NavLink>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <nav className="bottom-nav" aria-label="Основная навигация">
-        {MAIN_LINKS.map(({ to, label, end, Icon }) => (
-          <NavLink key={to} to={to} end={end}>
-            <Icon />
-            <span>{label}</span>
-          </NavLink>
-        ))}
-        <button
-          ref={moreRef}
-          type="button"
-          className={inMore(pathname) ? 'active' : undefined}
-          aria-expanded={moreOpen}
-          aria-controls="more-menu"
-          onClick={() => setMoreOpen((v) => !v)}
-        >
-          <MoreIcon />
-          <span>Ещё</span>
-        </button>
-      </nav>
+            ))}
+            <button
+              ref={moreRef}
+              type="button"
+              className={inMore(pathname) ? 'active' : undefined}
+              aria-expanded={moreOpen}
+              aria-controls="more-menu"
+              onClick={() => setMoreOpen((v) => !v)}
+            >
+              <MoreIcon />
+              <span>Ещё</span>
+            </button>
+          </nav>
+        </>
+      )}
     </div>
   )
 }

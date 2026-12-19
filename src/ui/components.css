@@ -13,6 +13,10 @@
 .layout-main {
   padding-bottom: calc(env(safe-area-inset-bottom) + var(--nav-h) + var(--s-8));
 }
+/* Без нижней навигации (занятие): всё, что отступало от неё (липкие панели), прижимается к низу */
+.layout-bare {
+  --nav-h: 0px;
+}
 
 .bottom-nav {
   position: fixed;

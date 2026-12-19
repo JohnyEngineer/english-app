@@ -46,7 +46,8 @@ export function collocationGap(item: Item, seed: number): { text: string; answer
   return matches.length > 0 ? matches[seed % matches.length] : undefined
 }
 
-function plural(n: number, one: string, few: string, many: string): string {
+/** Русская форма слова для числа: 1 день, 2 дня, 5 дней. */
+export function plural(n: number, one: string, few: string, many: string): string {
   const m100 = n % 100
   const m10 = n % 10
   if (m100 >= 11 && m100 <= 14) return many

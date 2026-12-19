@@ -3,11 +3,11 @@ import { ContentError } from './content/loader'
 import { db } from './db/db'
 import { saveProfile } from './db/kv'
 
-vi.mock('./features/placeholders', async (orig) => {
-  const actual = await orig<typeof import('./features/placeholders')>()
+vi.mock('./features/home/HomeScreen', async (orig) => {
+  const actual = await orig<typeof import('./features/home/HomeScreen')>()
   return {
     ...actual,
-    Home: () => {
+    HomeScreen: () => {
       throw new ContentError('boom', 'Не удалось загрузить материал. Проверь интернет.')
     },
   }

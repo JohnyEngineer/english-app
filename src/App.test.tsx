@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from './App'
 import { db } from './db/db'
@@ -47,7 +47,9 @@ describe('App shell', () => {
     const user = userEvent.setup()
     render(<App />)
     await screen.findByRole('heading', { name: 'Главная' })
-    await user.click(screen.getByRole('link', { name: 'Грамматика' }))
+    // на главной есть и плитка «Грамматика»: переход — по нижней навигации
+    const nav = screen.getByRole('navigation', { name: 'Основная навигация' })
+    await user.click(within(nav).getByRole('link', { name: 'Грамматика' }))
     expect(await screen.findByRole('heading', { name: 'Грамматика' })).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Ещё' }))
     await user.click(screen.getByRole('link', { name: 'Прогресс' }))

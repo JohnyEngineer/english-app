@@ -563,8 +563,12 @@ describe('WordsScreen', () => {
     const sheet = screen.getByRole('dialog')
     expect(within(sheet).getByText('decides, decided, deciding')).toBeInTheDocument()
     await user.click(within(sheet).getByRole('button', { name: 'Добавить в карточки' }))
-    await waitFor(async () => expect(await db.cards.where('itemId').equals('decide').count()).toBe(3))
-    expect(within(sheet).queryByRole('button', { name: 'Добавить в карточки' })).not.toBeInTheDocument()
+    // Ждём экран, а не базу: карточки пишутся раньше, чем reloadCards обновит состояние, — между этим
+    // кнопка ещё видна (из-за этого тест падал под нагрузкой).
+    await waitFor(() =>
+      expect(within(sheet).queryByRole('button', { name: 'Добавить в карточки' })).not.toBeInTheDocument(),
+    )
+    expect(await db.cards.where('itemId').equals('decide').count()).toBe(3)
     await user.click(within(sheet).getByRole('button', { name: 'Знаю отлично' }))
     await waitFor(async () =>
       expect((await db.cards.where('itemId').equals('decide').toArray()).every((c) => c.known)).toBe(true),
