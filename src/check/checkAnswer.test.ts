@@ -16,6 +16,35 @@ describe('normalize', () => {
   })
 })
 
+describe('apostrophe-less contractions (iOS with autocorrect off)', () => {
+  it('reads them as their apostrophe forms', () => {
+    expect(normalize('I dont know')).toBe(normalize("I don't know"))
+    expect(normalize('im sure youre right theyre late')).toBe('i am sure you are right they are late')
+    expect(normalize('thats what weve said lets go')).toBe('that is what we have said let us go')
+    expect(normalize('hes here shes not')).toBe(normalize("he's here she's not"))
+    for (const w of ['doesnt', 'didnt', 'cant', 'wont', 'isnt', 'arent', 'wasnt', 'werent', 'havent', 'hasnt',
+      'hadnt', 'wouldnt', 'couldnt', 'shouldnt', 'ive', 'youve', 'theyve', 'whats', 'theres']) {
+      expect(normalize(w)).not.toBe(w)
+    }
+  })
+  it('leaves real words alone', () => {
+    for (const w of ['its', 'were', 'well', 'ill', 'id', 'hell', 'shell', 'wed', 'shed']) {
+      expect(normalize(w)).toBe(w)
+    }
+    expect(normalize('its tail')).toBe('its tail')
+  })
+  it('grades "I dont know" like "I don\'t know"; "its" stays different from "it\'s"', () => {
+    expect(checkAnswer('I dont know', ["I don't know"]).outcome).toBe('correct')
+    expect(checkAnswer("I don't know", ['I dont know']).outcome).toBe('correct')
+    expect(checkAnswer('The dog wagged its tail', ['The dog wagged its tail.']).outcome).toBe('correct')
+    expect(checkAnswer('its raining', ["It's raining."]).outcome).not.toBe('correct')
+  })
+  it('the verb "lets" still has to agree: "She let me go" is not "She lets me go"', () => {
+    expect(checkAnswer('She lets me go', ['She lets me go.']).outcome).toBe('correct')
+    expect(checkAnswer('She let me go', ['She lets me go.']).outcome).not.toBe('correct')
+  })
+})
+
 describe('normalize edge cases', () => {
   it('does not trip over Object.prototype keys', () => {
     expect(normalize('a constructor valueOf toString')).toBe('a constructor valueof tostring')
