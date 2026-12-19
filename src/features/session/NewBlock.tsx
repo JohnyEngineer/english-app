@@ -6,6 +6,7 @@ import { useProfile } from '../../profile'
 import type { Block } from '../../session/buildDailySession'
 import { introduceItem } from '../../srs/cards'
 import { Button } from '../../ui/Button'
+import { useScrollTop } from '../../ui/useScrollTop'
 import type { Item } from '../cards/cardText'
 import { QuickSort } from '../cards/QuickSort'
 import { WordDetails } from '../cards/WordDetails'
@@ -80,6 +81,7 @@ export function NewBlock({ items, item, onStep }: StepProps & { items: NewItem[]
 }
 
 function Introduce(p: { word: Item; caption: string; save: () => Promise<unknown>; onNext: () => void }) {
+  useScrollTop(p.word.id)
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
   const latch = useRef(false)

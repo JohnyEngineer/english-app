@@ -1,4 +1,5 @@
 import type { Exercise } from '../../content/schema'
+import { useScrollTop } from '../../ui/useScrollTop'
 import type { FrameShared } from './ExerciseFrame'
 import { Choice } from './types/Choice'
 import { Dictation } from './types/Dictation'
@@ -24,6 +25,7 @@ type Props = FrameShared & { exercise: Exercise }
 export function ExerciseView({ exercise, ...shared }: Props) {
   // key: при смене задания состояние предыдущего не переносится
   const k = exercise.id
+  useScrollTop(k)
   switch (exercise.type) {
     case 'gapFill': return <GapFill key={k} exercise={exercise} {...shared} />
     case 'choice': return <Choice key={k} exercise={exercise} {...shared} />

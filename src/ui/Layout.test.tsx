@@ -65,3 +65,13 @@ describe('Layout bottom navigation', () => {
     expect(screen.getByRole('heading', { name: 'Экран' })).toBeInTheDocument()
   })
 })
+
+describe('Layout scroll', () => {
+  it('a new screen starts at the top', async () => {
+    const user = userEvent.setup()
+    renderAt('/')
+    vi.mocked(window.scrollTo).mockClear()
+    await user.click(screen.getByRole('link', { name: 'Темы' }))
+    expect(window.scrollTo).toHaveBeenCalledWith(0, 0)
+  })
+})

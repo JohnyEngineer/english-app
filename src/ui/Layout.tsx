@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { ErrorBoundary } from './ErrorBoundary'
 import { ChevronIcon, GrammarIcon, HomeIcon, MoreIcon, TopicsIcon, WordsIcon } from './icons'
+import { useScrollTop } from './useScrollTop'
 
 const MAIN_LINKS = [
   { to: '/', label: 'Главная', end: true, Icon: HomeIcon },
@@ -28,6 +29,7 @@ export function Layout() {
   const moreRef = useRef<HTMLButtonElement>(null)
 
   const bare = BARE_PATHS.includes(pathname)
+  useScrollTop(pathname)
 
   useEffect(() => setMoreOpen(false), [pathname])
 

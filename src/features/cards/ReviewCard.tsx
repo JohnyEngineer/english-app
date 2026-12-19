@@ -8,6 +8,7 @@ import type { Rating } from '../../srs/scheduler'
 import { Button } from '../../ui/Button'
 import { RatingButtons } from '../../ui/RatingButtons'
 import { ResultPanel } from '../../ui/ResultPanel'
+import { useScrollTop } from '../../ui/useScrollTop'
 import { checkVerdict, type Verdict } from '../exercises/verdict'
 import { SpeechAnswer } from '../exercises/types/SpeechAnswer'
 import { TextAnswer } from '../exercises/types/TextAnswer'
@@ -92,6 +93,7 @@ function SaveFailed({ fin }: { fin: Finish }) {
 }
 
 function CardBody(props: Props) {
+  useScrollTop(props.card.id)
   return props.card.kind === 'recognize' ? <Recognize {...props} /> : <Production {...props} />
 }
 

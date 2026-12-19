@@ -14,6 +14,7 @@ import { Analysis } from './Analysis'
 import { GlossPopup } from './GlossPopup'
 import { buildLexicon, lookupGloss, type Lexicon } from './lookup'
 import { TextBody, type Tap } from './TextBody'
+import { useScrollTop } from '../../ui/useScrollTop'
 import { useAddCard } from './useAddCard'
 import { usePlayback, type Rate } from './usePlayback'
 import './reading.css'
@@ -80,6 +81,7 @@ function Reader({ text, lex, grammarTitles, mode, onDone }: Loaded & Pick<Props,
   const stages = useMemo(() => stagesFor(mode, text), [mode, text])
   const [stage, setStage] = useState(0)
   const name = stages[stage]
+  useScrollTop(stage)
   const next = () => setStage((s) => Math.min(s + 1, stages.length - 1))
   const { states, add } = useAddCard()
   const [saveFailed, setSaveFailed] = useState(false)

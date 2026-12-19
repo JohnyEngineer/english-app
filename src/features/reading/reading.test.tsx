@@ -165,8 +165,11 @@ describe('ReadingView (read)', () => {
   it('goes text → analysis → questions → written retell and marks the text read', async () => {
     const user = userEvent.setup()
     const onDone = renderView('read')
-    await user.click(await screen.findByRole('button', { name: 'Дальше' }))
+    const next = await screen.findByRole('button', { name: 'Дальше' })
+    vi.mocked(window.scrollTo).mockClear()
+    await user.click(next)
     expect(await screen.findByText('сесть не на тот поезд')).toBeInTheDocument()
+    expect(window.scrollTo).toHaveBeenCalledWith(0, 0) // разбор начинается сверху, а не с середины
     expect(screen.getByRole('link', { name: /Past Simple/ })).toHaveAttribute('href', '/grammar/past-simple')
     await user.click(screen.getByRole('button', { name: 'В карточки' }))
     await waitFor(async () => expect(await db.cards.where('itemId').equals('p-wrong-train').count()).toBeGreaterThan(0))
