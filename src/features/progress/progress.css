@@ -1,5 +1,5 @@
 /* Прогресс. Только токены из src/ui/theme.css. */
-.progress {
+.progress-screen {
   display: flex;
   flex-direction: column;
   gap: var(--s-4);

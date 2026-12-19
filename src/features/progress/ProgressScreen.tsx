@@ -76,7 +76,7 @@ export function ProgressScreen() {
   const days = streak(data.doneDays, dayKey(now))
 
   return (
-    <div className="progress">
+    <div className="progress-screen">
       <h1>Прогресс</h1>
 
       <Card as="section" className="progress-card" aria-labelledby="progress-levels">
