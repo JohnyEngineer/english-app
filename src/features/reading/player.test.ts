@@ -1,9 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-const spoken = vi.hoisted(() => ({ calls: [] as { text: string; voice?: unknown; rate: number }[] }))
+const spoken = vi.hoisted(() => ({ calls: [] as { text: string; voice?: unknown; rate: number }[], failAt: -1 }))
 vi.mock('../../speech/tts', () => ({
   speak: async (text: string, o: { voice?: unknown; rate: number }) => {
     spoken.calls.push({ text, voice: o.voice, rate: o.rate })
+    return spoken.calls.length - 1 !== spoken.failAt
   },
 }))
 
@@ -19,6 +20,7 @@ const sentences = [
 describe('createPlayer', () => {
   beforeEach(() => {
     spoken.calls = []
+    spoken.failAt = -1
   })
 
   it('reports sentences 0, 1, 2 and speaks each with the voice of its speaker', async () => {
@@ -51,5 +53,15 @@ describe('createPlayer', () => {
     await p.play()
     expect(seen).toEqual([0, 1])
     expect(spoken.calls).toHaveLength(1) // sentence 1 was reported but never spoken
+  })
+
+  it('a synthesis failure rejects play() and stops before the next sentence', async () => {
+    spoken.failAt = 0
+    const p = createPlayer(sentences, new Map(), 1)
+    const seen: number[] = []
+    p.onSentence((i) => seen.push(i))
+    await expect(p.play()).rejects.toThrow()
+    expect(seen).toEqual([0])
+    expect(spoken.calls).toHaveLength(1)
   })
 })

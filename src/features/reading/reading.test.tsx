@@ -10,8 +10,8 @@ import { ProfileContext } from '../../profile'
 const spoken = vi.hoisted(() => ({ calls: [] as { text: string; voice?: unknown }[], fail: false }))
 vi.mock('../../speech/tts', () => ({
   speak: async (text: string, o: { voice?: unknown }) => {
-    if (spoken.fail) throw new Error('no speech')
     spoken.calls.push({ text, voice: o.voice })
+    return !spoken.fail
   },
   listEnglishVoices: async () => [],
   pickVoice: () => undefined,
@@ -148,6 +148,8 @@ describe('ReadingView (read)', () => {
     renderView('read')
     await user.click(await screen.findByRole('button', { name: 'Слушать' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('Озвучка не сработала')
+    expect(spoken.calls).toHaveLength(1) // the player stopped after the failed sentence
+    expect(screen.getByRole('button', { name: 'Слушать' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'decided' })).toBeInTheDocument()
   })
 

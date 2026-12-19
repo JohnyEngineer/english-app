@@ -7,7 +7,10 @@ type Voices = Map<string, SpeechSynthesisVoice | undefined>
 export const NARRATOR = ''
 
 export type Player = {
-  /** Озвучивает предложения по очереди с `from`; завершается в конце текста или после `stop()`. */
+  /**
+   * Озвучивает предложения по очереди с `from`; завершается в конце текста или после `stop()`.
+   * Отклоняется, если синтез речи не сработал (дальше не идёт).
+   */
   play(from?: number): Promise<void>
   /** Останавливает озвучку (идущую фразу обрывает, только если она звучит). */
   stop(): void
@@ -41,7 +44,8 @@ export function createPlayer(sentences: ReadingText['sentences'], voices: Voices
         cb(i)
         if (mine !== run) return // обработчик мог остановить плеер
         const voice = (s.speaker !== undefined ? voices.get(s.speaker) : undefined) ?? voices.get(NARRATOR)
-        await speak(s.en, { voice, rate })
+        const ok = await speak(s.en, { voice, rate })
+        if (!ok && mine === run) throw new Error('speech synthesis failed')
       }
     },
   }

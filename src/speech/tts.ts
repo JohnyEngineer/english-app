@@ -97,11 +97,15 @@ export function listEnglishVoices(): Promise<SpeechSynthesisVoice[]> {
   })
 }
 
-export function speak(text: string, o: { voice?: SpeechSynthesisVoice; rate: number }): Promise<void> {
+/**
+ * Озвучивает фразу. Никогда не отклоняется: `true` — фраза прозвучала или её прервали мы сами
+ * (`cancel()` даёт ошибку 'interrupted'/'canceled'); `false` — озвучка недоступна или синтез сломался.
+ */
+export function speak(text: string, o: { voice?: SpeechSynthesisVoice; rate: number }): Promise<boolean> {
   const s = synth()
   const Utter = (globalThis as { SpeechSynthesisUtterance?: typeof SpeechSynthesisUtterance })
     .SpeechSynthesisUtterance
-  if (!s || !Utter) return Promise.resolve()
+  if (!s || !Utter) return Promise.resolve(false)
   return new Promise((resolve) => {
     if (s.speaking || s.pending) s.cancel()
     const u = new Utter(text)
@@ -110,8 +114,8 @@ export function speak(text: string, o: { voice?: SpeechSynthesisVoice; rate: num
       u.lang = o.voice.lang
     }
     u.rate = o.rate
-    u.onend = () => resolve()
-    u.onerror = () => resolve()
+    u.onend = () => resolve(true)
+    u.onerror = (e) => resolve(e.error === 'interrupted' || e.error === 'canceled')
     s.speak(u)
   })
 }

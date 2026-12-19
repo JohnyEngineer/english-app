@@ -113,14 +113,14 @@ class FakeUtterance {
   rate = 1
   lang = ''
   onend: (() => void) | null = null
-  onerror: (() => void) | null = null
+  onerror: ((e: { error: string }) => void) | null = null
   constructor(text: string) {
     this.text = text
   }
 }
 
 describe('speak / cancelSpeech', () => {
-  it('resolves on end and applies voice and rate', async () => {
+  it('resolves true on end and applies voice and rate', async () => {
     const spoken: FakeUtterance[] = []
     const synth = { speaking: false, pending: false, cancel: vi.fn(), speak: (u: FakeUtterance) => spoken.push(u) }
     vi.stubGlobal('speechSynthesis', synth)
@@ -130,7 +130,7 @@ describe('speak / cancelSpeech', () => {
     expect(spoken[0].rate).toBe(0.8)
     expect(synth.cancel).not.toHaveBeenCalled()
     spoken[0].onend!()
-    await expect(p).resolves.toBeUndefined()
+    await expect(p).resolves.toBe(true)
   })
   it('cancels a current utterance only if speaking or pending', async () => {
     const synth = { speaking: true, pending: false, cancel: vi.fn(), speak: (u: FakeUtterance) => u.onend?.() }
@@ -139,14 +139,23 @@ describe('speak / cancelSpeech', () => {
     await speak('x', { rate: 1 })
     expect(synth.cancel).toHaveBeenCalledTimes(1)
   })
-  it('resolves (does not throw) on error', async () => {
-    const synth = { speaking: false, pending: false, cancel: vi.fn(), speak: (u: FakeUtterance) => u.onerror?.() }
+  it('resolves false (does not throw) on a real synthesis error', async () => {
+    const synth = {
+      speaking: false, pending: false, cancel: vi.fn(),
+      speak: (u: FakeUtterance) => u.onerror?.({ error: 'synthesis-failed' }),
+    }
     vi.stubGlobal('speechSynthesis', synth)
     vi.stubGlobal('SpeechSynthesisUtterance', FakeUtterance)
-    await expect(speak('x', { rate: 1 })).resolves.toBeUndefined()
+    await expect(speak('x', { rate: 1 })).resolves.toBe(false)
   })
-  it('resolves when speech is unsupported', async () => {
-    await expect(speak('x', { rate: 1 })).resolves.toBeUndefined()
+  it.each(['interrupted', 'canceled'])('resolves true when our own cancel ends it (%s)', async (error) => {
+    const synth = { speaking: false, pending: false, cancel: vi.fn(), speak: (u: FakeUtterance) => u.onerror?.({ error }) }
+    vi.stubGlobal('speechSynthesis', synth)
+    vi.stubGlobal('SpeechSynthesisUtterance', FakeUtterance)
+    await expect(speak('x', { rate: 1 })).resolves.toBe(true)
+  })
+  it('resolves false when speech is unsupported', async () => {
+    await expect(speak('x', { rate: 1 })).resolves.toBe(false)
   })
   it('cancelSpeech is safe without support and cancels with it', () => {
     expect(() => cancelSpeech()).not.toThrow()

@@ -281,7 +281,7 @@ describe('SessionRunner', () => {
     await user.click(await screen.findByRole('button', { name: 'Пропустить пересказ' }))
     await user.click(await screen.findByRole('link', { name: 'На главную' }))
     await screen.findByText('Общий уровень')
-    expect(screen.getByText('B1')).toBeInTheDocument()
+    expect(await screen.findByText('B1')).toBeInTheDocument()
     expect(screen.queryByText('A2')).not.toBeInTheDocument()
   })
 
