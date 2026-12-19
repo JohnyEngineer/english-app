@@ -89,6 +89,15 @@ describe('Timer', () => {
     act(() => vi.advanceTimersByTime(1000))
     expect(screen.getByRole('timer')).toHaveTextContent('2')
   })
+
+  it('a minute or longer reads as minutes and seconds', () => {
+    render(<Timer seconds={240} onEnd={() => {}} />)
+    expect(screen.getByRole('timer')).toHaveTextContent('4:00')
+    expect(screen.getByRole('timer')).toHaveAccessibleName('Осталось 4 мин 0 с')
+    act(() => vi.advanceTimersByTime(4000))
+    expect(screen.getByRole('timer')).toHaveTextContent('3:56')
+    expect(screen.getByRole('timer')).toHaveAccessibleName('Осталось 3 мин 56 с')
+  })
 })
 
 describe('AudioButton', () => {

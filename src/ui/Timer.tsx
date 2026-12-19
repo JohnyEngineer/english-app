@@ -6,7 +6,18 @@ type Props = {
   onEnd: () => void
 }
 
-/** Обратный отсчёт для заданий «на скорость»: убывающая полоска и число секунд. */
+/** Остаток для глаз: «3:56» от минуты и дольше, иначе просто секунды. */
+function shown(left: number, total: number): string {
+  if (total < 60) return String(left)
+  return `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`
+}
+
+/** Остаток для диктора: «Осталось 3 мин 56 с» или «Осталось 5 с». */
+function spoken(left: number, total: number): string {
+  return total < 60 ? `Осталось ${left} с` : `Осталось ${Math.floor(left / 60)} мин ${left % 60} с`
+}
+
+/** Обратный отсчёт: убывающая полоска и остаток (секунды; от минуты — минуты:секунды). */
 export function Timer({ seconds, onEnd }: Props) {
   const [left, setLeft] = useState(seconds)
   const onEndRef = useRef(onEnd)
@@ -32,12 +43,12 @@ export function Timer({ seconds, onEnd }: Props) {
   }, [seconds])
 
   return (
-    <div className="timer" role="timer" aria-label={`Осталось ${left} с`}>
+    <div className="timer" role="timer" aria-label={spoken(left, seconds)}>
       <span className="timer-track" aria-hidden="true">
         <span className="timer-fill" style={{ '--timer-s': `${seconds}s` } as CSSProperties} />
       </span>
       <span className="timer-num" aria-hidden="true">
-        {left}
+        {shown(left, seconds)}
       </span>
     </div>
   )
