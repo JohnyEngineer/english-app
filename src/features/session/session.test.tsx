@@ -297,7 +297,7 @@ describe('SessionRunner', () => {
     expect((await db.days.get(TODAY))?.sessionDone).toBe(true)
   })
 
-  it('the speaking stub (retell) is marked done with «Готово»', async () => {
+  it('the retell block records (or continues without the microphone) and finishes with «Готово»', async () => {
     await seed([
       { kind: 'fluency', activity: 'retell', refIds: ['t1'] },
       { kind: 'input', textId: 't1', mode: 'listen' },
@@ -305,6 +305,9 @@ describe('SessionRunner', () => {
     const user = userEvent.setup()
     renderApp()
     expect(await screen.findByRole('heading', { name: 'Пересказ' })).toBeInTheDocument()
+    // в jsdom нет MediaRecorder: приложение предлагает продолжить без записи
+    await user.click(await screen.findByRole('button', { name: 'Начать запись' }))
+    await user.click(await screen.findByRole('button', { name: 'Продолжить без записи' }))
     await user.click(screen.getByRole('button', { name: 'Готово' }))
     expect(await screen.findByRole('heading', { name: 'Аудирование' })).toBeInTheDocument()
   })

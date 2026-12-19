@@ -9,10 +9,10 @@ import { PauseIcon, PlayIcon } from '../../ui/icons'
 import { SegmentedControl } from '../../ui/SegmentedControl'
 import { SilentModeHint } from '../../ui/SilentModeHint'
 import { ExerciseView } from '../exercises/ExerciseView'
+import { Retell as SpokenRetell } from '../speaking/Retell'
 import { Analysis } from './Analysis'
 import { GlossPopup } from './GlossPopup'
 import { buildLexicon, lookupGloss, type Lexicon } from './lookup'
-import { SpokenRetell } from './SpokenRetell'
 import { TextBody, type Tap } from './TextBody'
 import { useAddCard } from './useAddCard'
 import { usePlayback, type Rate } from './usePlayback'
@@ -246,7 +246,7 @@ function Retell({ text, mode, onFinish }: { text: ReadingText; mode: 'read' | 'l
         value={how}
         onChange={setHow}
       />
-      {how === 'spoken' ? <SpokenRetell text={text} onDone={onFinish} /> : <ExerciseView exercise={exercise} persist={false} onDone={onFinish} />}
+      {how === 'spoken' ? <SpokenRetell keywords={text.retell.keywords} model={text.retell.model} refId={text.id} onDone={onFinish} /> : <ExerciseView exercise={exercise} persist={false} onDone={onFinish} />}
       <Button variant="ghost" block onClick={onFinish}>Пропустить пересказ</Button>
     </div>
   )

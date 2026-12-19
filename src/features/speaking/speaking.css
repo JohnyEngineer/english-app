@@ -1,0 +1,55 @@
+/* Говорение: 4/3/2, пересказ, обсуждение. Только токены из src/ui/theme.css. */
+.sp,
+.sp-sec,
+.sp-rec,
+.sp-take,
+.sp-round {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.sp-sec h2 {
+  margin: 0;
+}
+.sp-q {
+  font-size: var(--t-h3);
+  line-height: var(--lh-h3);
+}
+.sp-round-title {
+  font-weight: 650;
+}
+.sp-live {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--ink-2);
+}
+.sp-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--r-pill);
+  background: var(--wrong);
+}
+.sp-audio {
+  width: 100%;
+  min-height: var(--tap);
+}
+.sp-phrases {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: 0;
+  list-style: none;
+}
+.sp-phrase {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+.sp-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding-top: var(--s-4);
+}

@@ -1,18 +1,14 @@
-/* Занятие: блоки, заглушки, итог. Только токены из src/ui/theme.css. */
+/* Занятие: блоки, итог. Только токены из src/ui/theme.css. */
 .ss {
   display: flex;
   flex-direction: column;
   gap: var(--s-3);
 }
-.ss-stub,
 .ss-finish {
   display: flex;
   flex-direction: column;
   gap: var(--s-4);
   padding-top: var(--s-4);
-}
-.ss-stub .reading-text p + p {
-  margin-top: var(--s-3);
 }
 .ss-finish {
   align-items: flex-start;

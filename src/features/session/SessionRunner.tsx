@@ -11,6 +11,7 @@ import {
   type SessionPosition,
 } from '../../session/sessionStore'
 import { ReadingView } from '../reading/ReadingView'
+import { SessionFourThreeTwo, SessionRetell } from '../speaking/SessionSpeaking'
 import { ButtonLink } from '../../ui/Button'
 import { StepsProgress } from '../../ui/StepsProgress'
 import { TopBar } from '../../ui/TopBar'
@@ -19,7 +20,6 @@ import { ExerciseBlock } from './ExerciseBlock'
 import { NewBlock } from './NewBlock'
 import { ReviewBlock } from './ReviewBlock'
 import { SessionFinish } from './SessionFinish'
-import { SpeakingStub } from './SpeakingStub'
 import '../cards/cards.css'
 import './session.css'
 
@@ -175,6 +175,10 @@ function BlockView({ index, block: b, item, session, step }: BlockViewProps) {
           />
         )
       }
-      return <SpeakingStub activity={b.activity} onDone={done} />
+      return b.activity === 'retell' ? (
+        <SessionRetell textId={b.refIds[0]} onDone={done} />
+      ) : (
+        <SessionFourThreeTwo unitId={b.refIds[0]} onDone={done} />
+      )
   }
 }
