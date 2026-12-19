@@ -9,6 +9,8 @@ import { LevelTest } from './features/onboarding/LevelTest'
 import { Onboarding } from './features/onboarding/Onboarding'
 import * as P from './features/placeholders'
 import { SessionRunner } from './features/session/SessionRunner'
+import { TopicsScreen } from './features/topics/TopicsScreen'
+import { UnitScreen } from './features/topics/UnitScreen'
 import { WordsScreen } from './features/words/WordsScreen'
 import { useProfile } from './profile'
 import { Layout } from './ui/Layout'
@@ -39,8 +41,8 @@ export function AppRoutes() {
         <Route path="session" element={<SessionRunner />} />
         <Route path="review" element={<ReviewScreen />} />
         <Route path="words" element={<WordsScreen />} />
-        <Route path="topics" element={<P.Topics />} />
-        <Route path="topics/:unitId" element={<P.Unit />} />
+        <Route path="topics" element={<TopicsScreen />} />
+        <Route path="topics/:unitId" element={<UnitScreen />} />
         <Route path="grammar" element={<GrammarList />} />
         <Route path="grammar/:id" element={<GrammarTopicScreen />} />
         <Route path="reading" element={<ReadingLibrary />} />
