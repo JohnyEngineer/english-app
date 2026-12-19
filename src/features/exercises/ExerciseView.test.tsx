@@ -13,6 +13,21 @@ vi.mock('../../speech/tts', () => ({
   pickVoice: () => undefined,
 }))
 
+const apply = vi.hoisted(() => ({ fail: 0 }))
+vi.mock('../../practice/applyResult', async () => {
+  const actual = await vi.importActual<typeof import('../../practice/applyResult')>('../../practice/applyResult')
+  return {
+    ...actual,
+    applyExerciseResult: async (...a: Parameters<typeof actual.applyExerciseResult>) => {
+      if (apply.fail > 0) {
+        apply.fail--
+        throw new Error('quota')
+      }
+      return actual.applyExerciseResult(...a)
+    },
+  }
+})
+
 const asr = vi.hoisted(() => ({ supported: false, recognize: vi.fn() }))
 vi.mock('../../speech/asr', async () => {
   const actual = await vi.importActual<typeof import('../../speech/asr')>('../../speech/asr')
@@ -77,6 +92,7 @@ function setup(exercise: Exercise, props: { timed?: boolean; persist?: boolean; 
 }
 
 beforeEach(async () => {
+  apply.fail = 0
   asr.supported = false
   asr.recognize.mockReset()
   speakMock.mockClear()
@@ -597,9 +613,8 @@ describe('persistence and double tap', () => {
 })
 
 describe('timed speech', () => {
-  const rateSelf = async (user: ReturnType<typeof userEvent.setup>, now: ReturnType<typeof vi.spyOn>, showAt: number, rateAt: number) => {
+  const rateSelf = async (user: ReturnType<typeof userEvent.setup>, now: ReturnType<typeof vi.spyOn>, rateAt: number) => {
     await user.click(await screen.findByRole('button', { name: 'Показать ответ' }))
-    void showAt
     now.mockReturnValue(rateAt)
     await user.click(screen.getByRole('button', { name: 'Получилось так же' }))
   }
@@ -624,7 +639,7 @@ describe('timed speech', () => {
     const { onDone, user } = setup(speakPhrase, { timed: true })
     await screen.findByRole('button', { name: 'Показать ответ' })
     now.mockReturnValue(6_000)
-    await rateSelf(user, now, 6_000, 6_500)
+    await rateSelf(user, now, 6_500)
     await user.click(screen.getByRole('button', { name: 'Дальше' }))
     expect(onDone).toHaveBeenCalledWith(expect.objectContaining({ slow: true }))
     now.mockRestore()
@@ -684,5 +699,32 @@ describe('recognition lifecycle', () => {
     await user.click(await screen.findByRole('button', { name: 'Говорить' }))
     await user.click(await screen.findByRole('button', { name: 'Напечатать вместо этого' }))
     expect(screen.getByLabelText('Твой ответ')).toHaveFocus()
+  })
+})
+
+describe('save failure', () => {
+  async function failFirst() {
+    apply.fail = 1
+    const r = setup(choice, { persist: true })
+    await r.user.click(screen.getByRole('button', { name: 'The' }))
+    await r.user.click(screen.getByRole('button', { name: 'Проверить' }))
+    await r.user.click(screen.getByRole('button', { name: 'Дальше' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Не удалось сохранить ответ')
+    expect(r.onDone).not.toHaveBeenCalled()
+    return r
+  }
+
+  it('retry saves and calls onDone once', async () => {
+    const { onDone, user } = await failFirst()
+    await user.click(screen.getByRole('button', { name: 'Повторить' }))
+    await waitFor(() => expect(onDone).toHaveBeenCalledTimes(1))
+    expect(await db.answers.count()).toBe(1)
+  })
+
+  it('continue without saving calls onDone once and writes nothing', async () => {
+    const { onDone, user } = await failFirst()
+    await user.click(screen.getByRole('button', { name: 'Дальше без сохранения' }))
+    await waitFor(() => expect(onDone).toHaveBeenCalledTimes(1))
+    expect(await db.answers.count()).toBe(0)
   })
 })

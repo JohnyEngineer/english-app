@@ -72,14 +72,27 @@ export function ExerciseFrame({
     setVerdict(v)
   }
 
-  const finish = async (outcome: ExerciseResult['outcome']) => {
+  // результат, который не удалось записать: можно повторить или продолжить без записи
+  const [failed, setFailed] = useState<ExerciseResult['outcome']>()
+
+  const finish = async (outcome: ExerciseResult['outcome'], save = persist) => {
     // защёлка: двойной тап или «Дальше» + «Мой ответ тоже верный» не дублируют запись
     if (!verdict || doneRef.current) return
     doneRef.current = true
     setFinished(true)
+    setFailed(undefined)
     const elapsed = elapsedMs.current ?? 0
     const result: ExerciseResult = { exerciseId: exercise.id, outcome, elapsedMs: elapsed, answer: verdict.answer }
-    if (persist) await applyExerciseResult(db, exercise, result, Date.now())
+    if (save) {
+      try {
+        await applyExerciseResult(db, exercise, result, Date.now())
+      } catch {
+        doneRef.current = false
+        setFinished(false)
+        setFailed(outcome)
+        return
+      }
+    }
     onDone({ ...result, ...(timed ? { slow: elapsed > TIMED_MS } : {}) })
   }
 
@@ -130,13 +143,29 @@ export function ExerciseFrame({
             <span id={verdictId} className="vh">
               {OUTCOME_TEXT[verdict.outcome]}. {verdict.note}
             </span>
-            <Button block autoFocus disabled={finished} aria-describedby={verdictId} onClick={() => void finish(verdict.outcome)}>
-              Дальше
-            </Button>
-            {offerOverride && (
-              <Button block variant="secondary" disabled={finished} onClick={() => void finish('override')}>
-                Мой ответ тоже верный
-              </Button>
+            {failed ? (
+              <>
+                <p role="alert" className="ex-error">
+                  Не удалось сохранить ответ — нажми «Повторить» или продолжи без сохранения.
+                </p>
+                <Button block autoFocus disabled={finished} onClick={() => void finish(failed)}>
+                  Повторить
+                </Button>
+                <Button block variant="secondary" disabled={finished} onClick={() => void finish(failed, false)}>
+                  Дальше без сохранения
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button block autoFocus disabled={finished} aria-describedby={verdictId} onClick={() => void finish(verdict.outcome)}>
+                  Дальше
+                </Button>
+                {offerOverride && (
+                  <Button block variant="secondary" disabled={finished} onClick={() => void finish('override')}>
+                    Мой ответ тоже верный
+                  </Button>
+                )}
+              </>
             )}
             {reportButton}
           </ResultPanel>
