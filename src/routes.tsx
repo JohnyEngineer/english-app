@@ -7,7 +7,8 @@ import { ReadingLibrary } from './features/reading/ReadingLibrary'
 import { ReadingPage } from './features/reading/ReadingPage'
 import { LevelTest } from './features/onboarding/LevelTest'
 import { Onboarding } from './features/onboarding/Onboarding'
-import * as P from './features/placeholders'
+import { ProgressScreen } from './features/progress/ProgressScreen'
+import { SettingsScreen } from './features/settings/SettingsScreen'
 import { SessionRunner } from './features/session/SessionRunner'
 import { TopicsScreen } from './features/topics/TopicsScreen'
 import { UnitScreen } from './features/topics/UnitScreen'
@@ -47,8 +48,8 @@ export function AppRoutes() {
         <Route path="grammar/:id" element={<GrammarTopicScreen />} />
         <Route path="reading" element={<ReadingLibrary />} />
         <Route path="reading/:id" element={<ReadingPage />} />
-        <Route path="progress" element={<P.Progress />} />
-        <Route path="settings" element={<P.Settings />} />
+        <Route path="progress" element={<ProgressScreen />} />
+        <Route path="settings" element={<SettingsScreen />} />
         <Route path="test" element={<LevelTest />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

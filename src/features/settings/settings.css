@@ -1,0 +1,50 @@
+/* Настройки. Только токены из src/ui/theme.css. */
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+.settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.settings-group h2,
+.settings-group p {
+  margin: 0;
+}
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+.settings-input {
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--s-2) var(--s-4);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+}
+.settings-check {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: var(--tap);
+}
+.settings-check input {
+  width: var(--s-6);
+  height: var(--s-6);
+  accent-color: var(--accent);
+}
+.settings-file {
+  cursor: pointer;
+}
+.settings-file:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.settings-error {
+  color: var(--wrong);
+}

@@ -97,6 +97,12 @@ function decodeRecording(r: Record<string, unknown>): Record<string, unknown> {
   }
 }
 
+/** Validates a backup file without touching the DB: lets the UI confirm before the destructive import. */
+export function validateBackup(db: AppDb, data: unknown): { hasRecordings: boolean } {
+  const parsed = parse(db, data)
+  return { hasRecordings: parsed.has('recordings') }
+}
+
 /**
  * Replaces ALL tables with the file's content in one transaction.
  * A table absent from the file (e.g. recordings exported without audio) is cleared:

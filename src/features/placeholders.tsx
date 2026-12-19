@@ -1,9 +1,0 @@
-// Заглушки экранов: каждая следующая задача заменяет свою заглушку настоящим экраном.
-const stub = (title: string) => () => (
-  <section>
-    <h1>{title}</h1>
-  </section>
-)
-
-export const Progress = stub('Прогресс')
-export const Settings = stub('Настройки')
