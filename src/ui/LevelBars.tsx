@@ -15,10 +15,13 @@ export function LevelBars({ levels }: { levels: Record<Skill, Level> }) {
     <ul className="level-bars">
       {SKILLS.map((skill) => (
         <li key={skill}>
-          <span>
-            {SKILL_NAMES[skill]}: {levels[skill]}
-          </span>
-          <ProgressBar value={levelIndex(levels[skill]) + 1} max={LEVELS.length} label={`${SKILL_NAMES[skill]}, уровень ${levels[skill]}`} />
+          <span className="level-bars-name">{SKILL_NAMES[skill]}</span>
+          <span className="level-bars-level">{levels[skill]}</span>
+          <ProgressBar
+            value={levelIndex(levels[skill]) + 1}
+            max={LEVELS.length}
+            label={`${SKILL_NAMES[skill]}, уровень ${levels[skill]}`}
+          />
         </li>
       ))}
     </ul>

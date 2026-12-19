@@ -1,12 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { ErrorBoundary } from './ErrorBoundary'
+import { ChevronIcon, GrammarIcon, HomeIcon, MoreIcon, TopicsIcon, WordsIcon } from './icons'
 
 const MAIN_LINKS = [
-  { to: '/', label: 'Главная', end: true },
-  { to: '/topics', label: 'Темы', end: false },
-  { to: '/grammar', label: 'Грамматика', end: false },
-  { to: '/words', label: 'Слова', end: false },
+  { to: '/', label: 'Главная', end: true, Icon: HomeIcon },
+  { to: '/topics', label: 'Темы', end: false, Icon: TopicsIcon },
+  { to: '/grammar', label: 'Грамматика', end: false, Icon: GrammarIcon },
+  { to: '/words', label: 'Слова', end: false, Icon: WordsIcon },
 ] as const
 
 const MORE_LINKS = [
@@ -15,36 +16,73 @@ const MORE_LINKS = [
   { to: '/settings', label: 'Настройки' },
 ] as const
 
+const inMore = (pathname: string) => MORE_LINKS.some((l) => pathname === l.to || pathname.startsWith(`${l.to}/`))
+
 export function Layout() {
   const { pathname } = useLocation()
   const [moreOpen, setMoreOpen] = useState(false)
+  const menuRef = useRef<HTMLDivElement>(null)
+  const moreRef = useRef<HTMLButtonElement>(null)
+
   useEffect(() => setMoreOpen(false), [pathname])
+
+  useEffect(() => {
+    if (!moreOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setMoreOpen(false)
+      moreRef.current?.focus()
+    }
+    const onPointer = (e: PointerEvent) => {
+      const t = e.target as Node
+      if (menuRef.current?.contains(t) || moreRef.current?.contains(t)) return
+      setMoreOpen(false)
+    }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onPointer)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onPointer)
+    }
+  }, [moreOpen])
 
   return (
     <div className="layout">
-      <main className="layout-main">
+      <main className="page layout-main">
         {/* key: после перехода на другой маршрут ошибка сбрасывается */}
         <ErrorBoundary key={pathname}>
           <Outlet />
         </ErrorBoundary>
       </main>
-      {moreOpen && (
-        <ul className="more-menu" id="more-menu">
+      <div className="more-menu" id="more-menu" ref={menuRef} hidden={!moreOpen}>
+        <ul>
           {MORE_LINKS.map((l) => (
             <li key={l.to}>
-              <NavLink to={l.to}>{l.label}</NavLink>
+              <NavLink to={l.to}>
+                <span>{l.label}</span>
+                <ChevronIcon size={18} />
+              </NavLink>
             </li>
           ))}
         </ul>
-      )}
+      </div>
       <nav className="bottom-nav" aria-label="Основная навигация">
-        {MAIN_LINKS.map((l) => (
-          <NavLink key={l.to} to={l.to} end={l.end}>
-            {l.label}
+        {MAIN_LINKS.map(({ to, label, end, Icon }) => (
+          <NavLink key={to} to={to} end={end}>
+            <Icon />
+            <span>{label}</span>
           </NavLink>
         ))}
-        <button type="button" aria-expanded={moreOpen} aria-controls="more-menu" onClick={() => setMoreOpen((v) => !v)}>
-          Ещё
+        <button
+          ref={moreRef}
+          type="button"
+          className={inMore(pathname) ? 'active' : undefined}
+          aria-expanded={moreOpen}
+          aria-controls="more-menu"
+          onClick={() => setMoreOpen((v) => !v)}
+        >
+          <MoreIcon />
+          <span>Ещё</span>
         </button>
       </nav>
     </div>

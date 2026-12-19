@@ -18,7 +18,7 @@ export function AppRoutes() {
         path="/onboarding"
         element={
           <ErrorBoundary>
-            <main>
+            <main className="page">
               <P.Onboarding />
             </main>
           </ErrorBoundary>

@@ -1,0 +1,117 @@
+/*
+ * Токены визуальной системы «тетрадь и чернила».
+ * Утверждены по макетам docs/design/mockups/index.html; описание — docs/design/ui-system.md.
+ * Экраны используют только эти переменные: никаких «сырых» цветов и размеров.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Цвет: светлая тема */
+  --bg: #f1f2ee; /* бумага */
+  --surface: #ffffff; /* карточки, панели */
+  --surface-2: #e7e9e3; /* дорожки, сегменты, кнопки оценки */
+  --line: #d6d9d1; /* линии */
+  --ink: #1b2230; /* основной текст */
+  --ink-2: #525b69; /* вторичный текст */
+  --accent: #2f44a6; /* чернила: действия, выбор, ссылки */
+  --on-accent: #ffffff;
+  --accent-soft: #e3e7f8; /* подсветка текущего предложения, выбранное */
+  --hero: #2f44a6; /* блок «Занятие на сегодня» */
+  --on-hero: #ffffff;
+  --on-danger: #ffffff;
+  --scrim: rgb(27 34 48 / 0.38);
+  --shadow-sheet: 0 -10px 34px rgb(27 34 48 / 0.16);
+  --shadow-pop: 0 8px 28px rgb(27 34 48 / 0.18);
+
+  /* Состояния ответа: цвет текста/знака и мягкий фон */
+  --ok: #1d6a3a;
+  --ok-soft: #e2f1e5;
+  --typo: #0d5e6e;
+  --typo-soft: #ddeff2;
+  --almost: #8a4a00;
+  --almost-soft: #faebd3;
+  --wrong: #a4262c;
+  --wrong-soft: #f9e2e1;
+
+  /* Шрифты: русский интерфейс — гротеск, английский материал — антиква */
+  --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-en: ui-serif, 'New York', 'Iowan Old Style', Charter, Georgia, 'Times New Roman', serif;
+
+  /* Шкала (база 18, шаг ≈1,25): размер / межстрочный */
+  --t-cap: 14px;
+  --lh-cap: 1.35;
+  --t-sm: 16px;
+  --lh-sm: 1.4;
+  --t-body: 18px;
+  --lh-body: 1.45;
+  --t-read: 20px; /* чтение текстов, антиква */
+  --lh-read: 1.6;
+  --t-h3: 22px;
+  --lh-h3: 1.25;
+  --t-h2: 28px;
+  --lh-h2: 1.18;
+  --t-h1: 35px;
+  --lh-h1: 1.1;
+  --t-word: 44px; /* слово на карточке, антиква */
+  --lh-word: 1;
+
+  /* Отступы, шаг 4 */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --pad-screen: 20px;
+
+  /* Радиусы по иерархии */
+  --r-xs: 6px; /* бейджи, пометки в тексте */
+  --r-sm: 10px; /* поля ввода, сегменты */
+  --r-md: 14px; /* кнопки */
+  --r-lg: 18px; /* карточки, группы, плитки */
+  --r-sheet: 24px; /* верх нижней панели */
+  --r-pill: 999px;
+
+  /* Зоны нажатия */
+  --tap: 44px;
+  --tap-lg: 54px;
+  --nav-h: 56px;
+
+  /* Движение */
+  --d-fast: 120ms; /* нажатие */
+  --d-base: 200ms; /* смена состояния */
+  --d-sheet: 280ms; /* нижняя панель */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15191f;
+    --surface: #1e232b;
+    --surface-2: #2a303a;
+    --line: #353c48;
+    --ink: #e7e9ee;
+    --ink-2: #a3aab6;
+    --accent: #a9b5ff;
+    --on-accent: #121a45;
+    --accent-soft: #262d4e;
+    --hero: #283377;
+    --on-hero: #eef0ff;
+    --on-danger: #2a0e0f;
+    --scrim: rgb(0 0 0 / 0.55);
+    --shadow-sheet: 0 -10px 34px rgb(0 0 0 / 0.5);
+    --shadow-pop: 0 8px 28px rgb(0 0 0 / 0.5);
+
+    --ok: #86d9a0;
+    --ok-soft: #16301f;
+    --typo: #7fd3e0;
+    --typo-soft: #12303a;
+    --almost: #f2bd6b;
+    --almost-soft: #372612;
+    --wrong: #ff9e98;
+    --wrong-soft: #3d1c1d;
+  }
+}

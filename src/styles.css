@@ -1,84 +1,111 @@
-:root {
-  color-scheme: light dark;
-  font-size: 18px;
-  font-family: -apple-system, system-ui, 'Helvetica Neue', sans-serif;
-}
-body {
-  margin: 0;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-}
-button {
-  min-height: 44px;
-  min-width: 44px;
+/* Основа: токены, сброс, типографика. Компоненты — src/ui/components.css. */
+@import './ui/theme.css';
+@import './ui/components.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-/* Каркас (минимальные функциональные стили; визуальная система — Task 16b) */
-.layout {
-  display: flex;
-  flex-direction: column;
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
   min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
 }
-.layout-main {
-  flex: 1;
-  padding: 1rem;
-  padding-bottom: 5rem;
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
 }
-.bottom-nav {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  justify-content: space-around;
-  padding-bottom: env(safe-area-inset-bottom);
-  background: Canvas;
-  border-top: 1px solid GrayText;
+h1 {
+  font-size: var(--t-h2);
+  line-height: var(--lh-h2);
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
-.bottom-nav a,
-.bottom-nav button {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
+h2 {
+  font-size: var(--t-h3);
+  line-height: var(--lh-h3);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: var(--t-body);
+  font-weight: 650;
+}
+
+a {
+  color: var(--accent);
+}
+
+button,
+input,
+textarea,
+select {
   font: inherit;
   color: inherit;
-  background: none;
-  border: 0;
-  text-decoration: none;
 }
-.bottom-nav a.active {
-  font-weight: 700;
+
+input,
+textarea {
+  font-size: var(--t-body); /* ≥16px — iOS не увеличивает страницу при вводе */
 }
-.more-menu {
-  position: fixed;
-  right: 0;
-  bottom: calc(48px + env(safe-area-inset-bottom));
-  margin: 0;
-  padding: 0.5rem 1rem;
-  list-style: none;
-  background: Canvas;
-  border: 1px solid GrayText;
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
 }
-.more-menu a {
-  display: block;
-  padding: 0.75rem 0;
-  color: inherit;
+
+/* Английский учебный материал всегда набирается антиквой: <span className="en" lang="en"> */
+.en {
+  font-family: var(--font-en);
 }
-.progress {
-  height: 0.5rem;
-  background: color-mix(in srgb, GrayText 30%, transparent);
-  border-radius: 0.25rem;
+.reading-text {
+  font-family: var(--font-en);
+  font-size: var(--t-read);
+  line-height: var(--lh-read);
+}
+
+.muted {
+  color: var(--ink-2);
+}
+.caption {
+  font-size: var(--t-cap);
+  line-height: var(--lh-cap);
+  color: var(--ink-2);
+}
+
+/* Только для диктора */
+.vh,
+.vh-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-.progress-fill {
-  height: 100%;
-  background: currentColor;
-}
-.level-bars {
-  list-style: none;
-  padding: 0;
-}
-.error-box {
-  padding: 1rem;
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
