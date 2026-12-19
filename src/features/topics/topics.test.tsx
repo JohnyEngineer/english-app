@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import type { ContentIndex, Phrase, TopicUnit, Word } from '../../content/schema'
+import type { ContentIndex, Exercise, Phrase, TopicUnit, Word } from '../../content/schema'
 import { db } from '../../db/db'
 import type { Profile } from '../../db/kv'
 import { ProfileContext } from '../../profile'
@@ -12,6 +12,21 @@ vi.mock('../../speech/tts', () => ({
   speak: async () => {},
   listEnglishVoices: async () => [],
   pickVoice: () => undefined,
+}))
+
+vi.mock('../exercises/ExerciseView', () => ({
+  ExerciseView: ({ exercise, onDone }: { exercise: { id: string }; onDone: (r: unknown) => void }) => (
+    <button onClick={() => onDone({ outcome: 'correct' })}>{`Выполнить ${exercise.id}`}</button>
+  ),
+}))
+vi.mock('../reading/ReadingView', () => ({
+  ReadingView: ({ textId, onDone }: { textId: string; onDone: () => void }) => (
+    <button onClick={onDone}>{`Прочитать ${textId}`}</button>
+  ),
+}))
+vi.mock('../speaking/SessionSpeaking', () => ({
+  SessionFourThreeTwo: ({ onDone }: { onDone: () => void }) => <button onClick={onDone}>Рассказ готов</button>,
+  SessionRetell: ({ onDone }: { onDone: () => void }) => <button onClick={onDone}>Пересказ готов</button>,
 }))
 
 const failing = vi.hoisted(() => ({ units: new Set<string>() }))
@@ -55,6 +70,8 @@ const index: ContentIndex = {
   ],
 }
 
+const ex = (id: string) => ({ id }) as Exercise
+
 const units: Record<string, TopicUnit> = {
   'home-A1': unit('home-A1', 'home', 'A1', {
     conversationPhraseIds: ['p1', 'p2'],
@@ -63,6 +80,11 @@ const units: Record<string, TopicUnit> = {
   }),
   'home-B1': unit('home-B1', 'home', 'B1', { wordIds: ['w-hard'] }),
   'family-A1': unit('family-A1', 'family', 'A1'),
+  'steps-A1': unit('steps-A1', 'family', 'A1', {
+    textIds: ['t1', 't2'],
+    writing: [ex('wr1'), ex('wr2')],
+    speaking: { phrases: [ex('sp1')], fourThreeTwo: { question: 'Q?', model: 'M.', usefulPhrases: [] } },
+  }),
 }
 
 vi.mock('../../content/loader', async () => {
@@ -221,6 +243,66 @@ describe('UnitScreen', () => {
     expect(screen.getByText(/пока нет/)).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Готово' }))
     expect(await db.progress.get('unit:family-A1:discussion')).toBeTruthy()
+  })
+
+  it('writing finishes after the last exercise and saves the step', async () => {
+    const user = userEvent.setup()
+    renderAt('/topics/steps-A1')
+    await user.click(await screen.findByRole('button', { name: /Письмо/ }))
+    expect(screen.getByText('Задание 1 из 2')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Выполнить wr1' }))
+    expect(await screen.findByText('Задание 2 из 2')).toBeInTheDocument()
+    expect(await db.progress.get('unit:steps-A1:writing')).toBeUndefined()
+    await user.click(screen.getByRole('button', { name: 'Выполнить wr2' }))
+    await screen.findByRole('list', { name: 'Шаги темы' })
+    expect(await db.progress.get('unit:steps-A1:writing')).toBeTruthy()
+  })
+
+  it('speaking runs phrases, retell and 4/3/2 in order and finishes once', async () => {
+    const user = userEvent.setup()
+    renderAt('/topics/steps-A1')
+    await user.click(await screen.findByRole('button', { name: /Говорение/ }))
+    await user.click(screen.getByRole('button', { name: 'Выполнить sp1' }))
+    await user.click(await screen.findByRole('button', { name: 'Пересказ готов' }))
+    await user.click(await screen.findByRole('button', { name: 'Рассказ готов' }))
+    await screen.findByRole('list', { name: 'Шаги темы' })
+    expect(await db.progress.get('unit:steps-A1:speaking')).toBeTruthy()
+    expect(await db.progress.count()).toBe(1)
+  })
+
+  it('speaking without phrases and texts goes straight to 4/3/2', async () => {
+    const user = userEvent.setup()
+    renderAt('/topics/family-A1')
+    await user.click(await screen.findByRole('button', { name: /Говорение/ }))
+    expect(screen.queryByRole('button', { name: 'Пересказ готов' })).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Рассказ готов' }))
+    await screen.findByRole('list', { name: 'Шаги темы' })
+    expect(await db.progress.get('unit:family-A1:speaking')).toBeTruthy()
+    expect(await db.progress.count()).toBe(1)
+  })
+
+  it('texts advance through every text and then finish', async () => {
+    const user = userEvent.setup()
+    renderAt('/topics/steps-A1')
+    await user.click(await screen.findByRole('button', { name: /Текст/ }))
+    expect(screen.getByText('Текст 1 из 2')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Прочитать t1' }))
+    expect(await screen.findByText('Текст 2 из 2')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Прочитать t2' }))
+    await screen.findByRole('list', { name: 'Шаги темы' })
+    expect(await db.progress.get('unit:steps-A1:texts')).toBeTruthy()
+  })
+
+  it('a double tap on «Готово» finishes the step once', async () => {
+    const put = vi.spyOn(db.progress, 'put')
+    const user = userEvent.setup()
+    renderAt('/topics/home-A1')
+    await user.click(await screen.findByRole('button', { name: /Фразы/ }))
+    await user.dblClick(await screen.findByRole('button', { name: 'Готово' }))
+    await screen.findByRole('list', { name: 'Шаги темы' })
+    expect(put).toHaveBeenCalledTimes(1)
+    expect(await db.progress.count()).toBe(1)
+    put.mockRestore()
   })
 
   it('shows the content error message when the unit file is missing', async () => {

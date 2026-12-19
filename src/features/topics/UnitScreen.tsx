@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type ComponentType } from 'react'
+import { useCallback, useEffect, useRef, useState, type ComponentType } from 'react'
 import { useParams } from 'react-router-dom'
 import { loadIndex, loadUnit } from '../../content/loader'
 import type { TopicUnit } from '../../content/schema'
@@ -40,6 +40,7 @@ export function UnitScreen() {
   const [active, setActive] = useState<UnitStep | null>(null)
   const [saveFailed, setSaveFailed] = useState(false)
   const [error, setError] = useState<unknown>()
+  const finishing = useRef(false)
 
   useEffect(() => {
     let alive = true
@@ -66,6 +67,8 @@ export function UnitScreen() {
 
   const finish = useCallback(
     async (step: UnitStep) => {
+      if (finishing.current) return // двойное нажатие «Готово»
+      finishing.current = true
       try {
         await markStep(unitId, step)
         setSaveFailed(false)
@@ -74,6 +77,7 @@ export function UnitScreen() {
         setSaveFailed(true)
       }
       setActive(null)
+      finishing.current = false
     },
     [unitId],
   )
@@ -86,7 +90,7 @@ export function UnitScreen() {
     return (
       <div className="unit">
         <TopBar title={STEP_TITLES[active]} onClose={() => setActive(null)} closeLabel="Закрыть шаг" />
-        <ErrorBoundary>
+        <ErrorBoundary onClose={() => setActive(null)} closeLabel="Закрыть шаг">
           <Step key={active} unit={unit} onDone={() => void finish(active)} />
         </ErrorBoundary>
       </div>

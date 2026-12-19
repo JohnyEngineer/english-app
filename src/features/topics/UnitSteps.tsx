@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { levelIndex } from '../../content/levels'
 import { loadAllPhrases, loadAllWords } from '../../content/loader'
 import type { Exercise, Phrase, TopicUnit } from '../../content/schema'
@@ -36,6 +36,12 @@ export function WordsStep({ unit, onDone }: StepProps) {
   const [items, setItems] = useState<NewItems>()
   const [item, setItem] = useState(0)
   const [error, setError] = useState<unknown>()
+  // NewBlock вызывает onStep из эффекта: функция должна быть стабильной, иначе 'done' придёт повторно
+  const doneRef = useRef(onDone)
+  useEffect(() => {
+    doneRef.current = onDone
+  })
+  const onStep = useCallback((n: number | 'done') => (n === 'done' ? doneRef.current() : setItem(n)), [])
 
   useEffect(() => {
     let alive = true
@@ -77,11 +83,7 @@ export function WordsStep({ unit, onDone }: StepProps) {
     )
   }
   return (
-    <NewBlock
-      items={items}
-      item={item}
-      onStep={(n) => (n === 'done' ? onDone() : setItem(n))}
-    />
+    <NewBlock items={items} item={item} onStep={onStep} />
   )
 }
 

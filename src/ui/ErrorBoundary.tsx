@@ -4,7 +4,7 @@ import { Button } from './Button'
 
 export const GENERIC_ERROR = 'Что-то пошло не так. Твой прогресс сохранён.'
 
-type Props = { children: ReactNode }
+type Props = { children: ReactNode; /** Выход из упавшего места без перезагрузки (например, к списку шагов). */ onClose?: () => void; closeLabel?: string }
 type State = { error: Error | null }
 
 export class ErrorBoundary extends Component<Props, State> {
@@ -28,6 +28,11 @@ export class ErrorBoundary extends Component<Props, State> {
         <Button block onClick={() => window.location.reload()}>
           Перезагрузить
         </Button>
+        {this.props.onClose && (
+          <Button block variant="secondary" onClick={this.props.onClose}>
+            {this.props.closeLabel ?? 'Закрыть'}
+          </Button>
+        )}
       </div>
     )
   }
