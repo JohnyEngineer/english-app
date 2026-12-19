@@ -1,0 +1,179 @@
+/* Чтение и аудирование. Только токены из src/ui/theme.css. */
+.rd {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+.rd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+.rd-tools {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.rd-player {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+.rd-player .segmented {
+  flex: 1;
+}
+.rd-count {
+  flex: none;
+  min-width: 46px;
+  text-align: right;
+  padding-right: var(--s-2);
+  font-variant-numeric: tabular-nums;
+}
+.rd-tr {
+  padding: var(--s-3);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+.rd .reading-text p {
+  margin-bottom: var(--s-4);
+}
+.rd-word {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.rd-word:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.rd-word-on {
+  box-shadow: inset 0 -2px 0 var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.rd-now {
+  padding: 1px 2px;
+  margin: 0 -2px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.rd-speaker {
+  font-family: var(--font-ui);
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+}
+.rd-q,
+.rd-retell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.retell-stub {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+/* GlossPopup */
+.gloss {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding-bottom: var(--s-3);
+}
+.gloss-tr {
+  font-size: var(--t-h3);
+  line-height: var(--lh-h3);
+}
+.gloss-ctx {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+.gloss-coll {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  padding: 0;
+  list-style: none;
+}
+.gloss-coll li {
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-xs);
+  background: var(--surface-2);
+}
+.gloss-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+/* Разбор */
+.analysis,
+.analysis-sec {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.analysis-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: 0;
+  list-style: none;
+}
+.analysis-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-2);
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+.analysis-en {
+  font-size: var(--t-h3);
+  line-height: var(--lh-h3);
+}
+
+/* Библиотека */
+.rl {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+.rl-filters {
+  display: flex;
+  gap: var(--s-3);
+}
+.rl-filter {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+.rl-filter select {
+  min-height: var(--tap);
+  padding: 0 var(--s-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--t-sm);
+}
+.rl-badges {
+  display: inline-flex;
+  gap: var(--s-2);
+}

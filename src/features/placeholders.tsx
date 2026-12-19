@@ -7,7 +7,5 @@ const stub = (title: string) => () => (
 
 export const Topics = stub('Темы')
 export const Unit = stub('Тема')
-export const Reading = stub('Чтение')
-export const ReadingText = stub('Текст')
 export const Progress = stub('Прогресс')
 export const Settings = stub('Настройки')

@@ -10,13 +10,13 @@ import {
   type DailySession,
   type SessionPosition,
 } from '../../session/sessionStore'
+import { ReadingView } from '../reading/ReadingView'
 import { ButtonLink } from '../../ui/Button'
 import { StepsProgress } from '../../ui/StepsProgress'
 import { TopBar } from '../../ui/TopBar'
 import { blockSeconds, blockSteps } from './blockInfo'
 import { ExerciseBlock } from './ExerciseBlock'
 import { NewBlock } from './NewBlock'
-import { ReadingStub } from './ReadingStub'
 import { ReviewBlock } from './ReviewBlock'
 import { SessionFinish } from './SessionFinish'
 import { SpeakingStub } from './SpeakingStub'
@@ -161,7 +161,7 @@ function BlockView({ index, block: b, item, session, step }: BlockViewProps) {
         />
       )
     case 'input':
-      return <ReadingStub textId={b.textId} mode={b.mode} onDone={done} />
+      return <ReadingView textId={b.textId} mode={b.mode} onDone={done} />
     case 'fluency':
       if (b.activity === 'speakPhrases') {
         return (

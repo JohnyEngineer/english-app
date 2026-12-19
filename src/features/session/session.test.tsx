@@ -15,6 +15,7 @@ vi.mock('../../speech/tts', () => ({
   speak: async () => {},
   listEnglishVoices: async () => [],
   pickVoice: () => undefined,
+  assignVoices: () => new Map(),
 }))
 
 // сбой записи зачёта ошибки m1 (остальные вызовы — настоящие)
@@ -47,7 +48,7 @@ vi.mock('../../content/loader', async () => {
     loadText: async (id: string) => ({
       id, title: 'The Wrong Train', level: 'A2', topics: [], genre: 'story',
       sentences: [{ en: 'I took the wrong train.', para: 0 }], glossary: [], allowList: [],
-      analysis: { expressions: [], grammar: [] }, questions: [], retell: { keyPoints: [], model: '' }, status: 'reviewed',
+      analysis: { expressions: [], grammar: [] }, questions: [], retell: { keywords: [], model: '' }, status: 'reviewed',
     }),
   }
 })
@@ -252,17 +253,19 @@ describe('SessionRunner', () => {
     expect((await getSession(db, TODAY))?.position).toEqual({ block: 0, item: 1 })
   })
 
-  it('the reading stub is marked done with «Готово» and the last block finishes the session', async () => {
+  it('the reading step is marked done after the text and the retell, and the last block finishes the session', async () => {
     await seed([{ kind: 'input', textId: 't1', mode: 'read' }])
     const user = userEvent.setup()
     renderApp()
     expect(await screen.findByText('The Wrong Train')).toBeInTheDocument()
-    expect(screen.getByText('I took the wrong train.')).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Готово' }))
+    expect(screen.getByRole('button', { name: 'train' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Дальше' }))
+    await user.click(await screen.findByRole('button', { name: 'Пропустить пересказ' }))
     expect(await screen.findByRole('heading', { name: 'Занятие готово' })).toBeInTheDocument()
     expect(await screen.findByText(/1 день подряд/)).toBeInTheDocument()
     await waitFor(async () => expect((await db.days.get(TODAY))?.sessionDone).toBe(true))
     expect((await getSession(db, TODAY))?.done).toBe(true)
+    expect((await db.progress.get('text:t1'))?.value).toBe(true)
   })
 
   it('finishing reloads the profile: home shows a level raised by updateLevels', async () => {
@@ -274,7 +277,8 @@ describe('SessionRunner', () => {
     await seed([{ kind: 'input', textId: 't1', mode: 'read' }])
     const user = userEvent.setup()
     renderApp()
-    await user.click(await screen.findByRole('button', { name: 'Готово' }))
+    await user.click(await screen.findByRole('button', { name: 'Дальше' }))
+    await user.click(await screen.findByRole('button', { name: 'Пропустить пересказ' }))
     await user.click(await screen.findByRole('link', { name: 'На главную' }))
     await screen.findByText('Общий уровень')
     expect(screen.getByText('B1')).toBeInTheDocument()
@@ -286,7 +290,8 @@ describe('SessionRunner', () => {
     await seed([{ kind: 'input', textId: 't1', mode: 'read' }])
     const user = userEvent.setup()
     renderApp()
-    await user.click(await screen.findByRole('button', { name: 'Готово' }))
+    await user.click(await screen.findByRole('button', { name: 'Дальше' }))
+    await user.click(await screen.findByRole('button', { name: 'Пропустить пересказ' }))
     expect(await screen.findByRole('heading', { name: 'Занятие готово' })).toBeInTheDocument()
     expect((await getSession(db, TODAY))?.done).toBe(true)
     expect((await db.days.get(TODAY))?.sessionDone).toBe(true)
