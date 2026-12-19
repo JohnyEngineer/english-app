@@ -9,7 +9,7 @@ import { getProfile, saveProfile, type Profile } from '../../db/kv'
 import { ProfileContext } from '../../profile'
 import type { Block } from '../../session/buildDailySession'
 import { getSession, sessionKey, type DailySession } from '../../session/sessionStore'
-import { introduceItem } from '../../srs/cards'
+import { applyCardReview, introduceItem } from '../../srs/cards'
 
 vi.mock('../../speech/tts', () => ({
   speak: async () => {},
@@ -338,6 +338,45 @@ describe('SessionRunner', () => {
     await user.click(await screen.findByRole('button', { name: 'Дальше' }))
     // decide:speak пропущена — сразу следующий блок
     expect(await screen.findByText('The Wrong Train')).toBeInTheDocument()
+  })
+
+  it('a card already reviewed via «Повторить» is skipped in the review block and gets no second log', async () => {
+    const past = new Date(NOW.getTime() - 60_000)
+    await introduceItem(db, decide, 'word', 'B1', past)
+    await introduceItem(db, table, 'word', 'B1', past)
+    await seed([
+      { kind: 'review', cardIds: ['decide:recall', 'table:recall'] },
+      { kind: 'input', textId: 't1', mode: 'read' },
+    ])
+    // карточку уже повторили на /review после того, как план занятия был составлен
+    await applyCardReview(db, 'decide:recall', 3, NOW)
+    expect(await db.reviewLogs.where('cardId').equals('decide:recall').count()).toBe(1)
+    const user = userEvent.setup()
+    renderApp()
+    expect(await screen.findByText('стол')).toBeInTheDocument()
+    expect(screen.getByText('Повторение, карточка 2 из 2')).toBeInTheDocument()
+    await user.type(screen.getByLabelText('Твой ответ'), 'table')
+    await user.click(screen.getByRole('button', { name: 'Проверить' }))
+    await user.click(await screen.findByRole('button', { name: 'Дальше' }))
+    expect(await screen.findByText('The Wrong Train')).toBeInTheDocument()
+    expect(await db.reviewLogs.where('cardId').equals('decide:recall').count()).toBe(1)
+  })
+
+  it('a reviewed card before the saved position keeps later indices aligned on resume', async () => {
+    const past = new Date(NOW.getTime() - 60_000)
+    await introduceItem(db, decide, 'word', 'B1', past)
+    await introduceItem(db, table, 'word', 'B1', past)
+    await seed(
+      [
+        { kind: 'review', cardIds: ['decide:recall', 'table:recall'] },
+        { kind: 'input', textId: 't1', mode: 'read' },
+      ],
+      { position: { block: 0, item: 1 } },
+    )
+    await applyCardReview(db, 'decide:recall', 3, NOW)
+    renderApp()
+    expect(await screen.findByText('стол')).toBeInTheDocument()
+    expect(screen.getByText('Повторение, карточка 2 из 2')).toBeInTheDocument()
   })
 
   it('the new block introduces a word (cards created) and then runs the quick sort', async () => {

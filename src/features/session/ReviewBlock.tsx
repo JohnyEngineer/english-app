@@ -9,7 +9,9 @@ type Entry = { card: CardRow; item: Item }
 
 /**
  * Повторение карточек блока. Пропускаются карточки, которых нет, приостановленные (в том числе
- * после «Знаю отлично» до перерыва в занятии) и карточки элемента, отмеченного «Знаю отлично» сейчас.
+ * после «Знаю отлично» до перерыва в занятии), уже не просроченные (повторены через «Повторить»
+ * после того, как план занятия был составлен) и карточки элемента, отмеченного «Знаю отлично» сейчас.
+ * Пропущенные остаются в списке как `null`, чтобы сохранённая позиция указывала на ту же карточку.
  */
 export function ReviewBlock({ cardIds, item, onStep }: StepProps & { cardIds: string[] }) {
   const [entries, setEntries] = useState<(Entry | null)[]>()
@@ -21,8 +23,9 @@ export function ReviewBlock({ cardIds, item, onStep }: StepProps & { cardIds: st
     void (async () => {
       const [rows, words, phrases] = await Promise.all([db.cards.bulkGet(cardIds), loadAllWords(), loadAllPhrases()])
       const byId = new Map<string, Item>([...words, ...phrases].map((i) => [i.id, i]))
+      const now = Date.now()
       const list = rows.map((card) => {
-        const it = card && !card.suspended ? byId.get(card.itemId) : undefined
+        const it = card && !card.suspended && card.due <= now ? byId.get(card.itemId) : undefined
         return card && it ? { card, item: it } : null
       })
       if (alive) setEntries(list)
