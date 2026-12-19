@@ -29,6 +29,7 @@ function ctx(over: Partial<SessionContext> = {}): SessionContext {
     texts: [],
     speakPool: [],
     unitId: null,
+    newUnitId: null,
     unitTextIds: [],
     dayIndex: 0,
     ...over,

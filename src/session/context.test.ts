@@ -216,6 +216,36 @@ describe('loadSessionContext', () => {
     expect(c.unitId).toBe('work-A2')
   })
 
+  it('after the current unit\'s words all have cards, the new block offers the next unit\'s words', async () => {
+    vi.mocked(loader.loadUnit).mockImplementation(async (id: string) => ({
+      id, topicId: id === 'cafe-A2' ? 'cafe' : 'work', level: 'A2',
+      wordIds: id === 'cafe-A2' ? ['w1', 'w2'] : ['w3'], phraseIds: id === 'cafe-A2' ? ['p1'] : [],
+      conversationPhraseIds: [], textIds: ['t1'], writing: [],
+      speaking: { phrases: [ex(`${id}-s1`, 'speakPhrase')], fourThreeTwo: { question: '', model: '', usefulPhrases: [] } },
+      discussion: [], status: 'reviewed',
+    }) as never)
+    vi.mocked(loader.loadAllWords).mockResolvedValue([
+      { id: 'w1', level: 'A1' }, { id: 'w2', level: 'B2' }, { id: 'w3', level: 'A2' },
+    ] as never)
+    const card = (itemId: string) => ({
+      id: `${itemId}:recall`, itemId, itemType: 'word' as const, kind: 'recall' as const, fsrs: {} as never,
+      due: Date.now() + 1e9, suspended: false, known: false,
+    })
+    await db.cards.bulkPut([card('w1'), card('w2'), card('p1')])
+    const c = await loadSessionContext(db, new Date(2026, 11, 12))
+    expect(c.unitId).toBe('cafe-A2')
+    expect(c.newCandidates).toEqual([{ itemId: 'w3', itemType: 'word', level: 'A2' }])
+    expect(c.newUnitId).toBe('work-A2')
+    const block = buildDailySession(c, 15).find((b) => b.kind === 'new')
+    expect(block).toEqual({ kind: 'new', unitId: 'work-A2', items: [{ itemId: 'w3', itemType: 'word', mode: 'quickSort' }] })
+  })
+
+  it('the new block names the current unit while it still has new items', async () => {
+    const c = await loadSessionContext(db, new Date(2026, 11, 12))
+    expect(c.newUnitId).toBe('cafe-A2')
+    expect(buildDailySession(c, 15).find((b) => b.kind === 'new')).toMatchObject({ unitId: 'cafe-A2' })
+  })
+
   it('throws a clear error without a profile', async () => {
     await db.kv.delete('profile')
     await expect(loadSessionContext(db, new Date())).rejects.toThrow('Профиль')

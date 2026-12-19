@@ -34,13 +34,18 @@ vi.mock('../../practice/mistakes', async () => {
   }
 })
 
-const content = vi.hoisted(() => ({ words: [] as unknown[] }))
+const content = vi.hoisted(() => ({ words: [] as unknown[], unitWords: [] as string[] }))
 vi.mock('../../content/loader', async () => {
   const actual = await vi.importActual<typeof import('../../content/loader')>('../../content/loader')
   return {
     ...actual,
     loadAllWords: async () => content.words,
     loadAllPhrases: async () => [],
+    loadUnit: async (id: string) => ({
+      id, topicId: 'cafe', level: 'A2', wordIds: content.unitWords, phraseIds: [], conversationPhraseIds: [],
+      textIds: [], writing: [], speaking: { phrases: [], fourThreeTwo: { question: '', model: '', usefulPhrases: [] } },
+      discussion: [], status: 'reviewed',
+    }),
     loadIndex: async () => ({
       version: 1, topics: [], units: [], grammar: [],
       texts: [{ id: 't1', title: 'The Wrong Train', level: 'A2', topics: [], genre: 'story' }],
@@ -145,6 +150,7 @@ beforeEach(async () => {
   await saveProfile(db, profile)
   profileReload.fails = false
   content.words = [decide, decision, table]
+  content.unitWords = []
 })
 afterEach(() => {
   vi.useRealTimers()
@@ -398,6 +404,39 @@ describe('SessionRunner', () => {
     await waitFor(async () => expect(await db.cards.where('itemId').equals('decision').count()).toBeGreaterThan(0))
     expect(await screen.findByText('Слово 1 из 2')).toBeInTheDocument()
     await waitFor(async () => expect((await getSession(db, TODAY))?.position).toEqual({ block: 0, item: 1 }))
+  })
+
+  it('finishing the new block marks the unit\'s words step once all its words have cards', async () => {
+    content.unitWords = ['table', 'decide']
+    await introduceItem(db, decide, 'word', 'A2', NOW)
+    await seed([
+      { kind: 'new', unitId: 'u1', items: [{ itemId: 'table', itemType: 'word', mode: 'quickSort' }] },
+      { kind: 'input', textId: 't1', mode: 'read' },
+    ])
+    const user = userEvent.setup()
+    renderApp()
+    await user.type(await screen.findByLabelText('Твой ответ'), 'table')
+    await user.click(screen.getByRole('button', { name: 'Проверить' }))
+    await user.click(await screen.findByRole('button', { name: 'Дальше' }))
+    expect(await screen.findByText('The Wrong Train')).toBeInTheDocument()
+    await waitFor(async () => expect(await db.progress.get('unit:u1:words')).toBeDefined())
+    expect(await db.progress.get('unit:u1:phrases')).toBeDefined()
+  })
+
+  it('the words step stays open while some of the unit\'s words have no cards', async () => {
+    content.unitWords = ['table', 'decide']
+    await seed([
+      { kind: 'new', unitId: 'u1', items: [{ itemId: 'table', itemType: 'word', mode: 'quickSort' }] },
+      { kind: 'input', textId: 't1', mode: 'read' },
+    ])
+    const user = userEvent.setup()
+    renderApp()
+    await user.type(await screen.findByLabelText('Твой ответ'), 'table')
+    await user.click(screen.getByRole('button', { name: 'Проверить' }))
+    await user.click(await screen.findByRole('button', { name: 'Дальше' }))
+    expect(await screen.findByText('The Wrong Train')).toBeInTheDocument()
+    await waitFor(async () => expect((await getSession(db, TODAY))?.position).toEqual({ block: 1, item: 0 }))
+    expect(await db.progress.get('unit:u1:words')).toBeUndefined()
   })
 
   it('a quick sort resumed after reopening skips words that already got cards', async () => {

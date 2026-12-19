@@ -5,7 +5,8 @@ import { levelFor } from '../level/material'
 
 export type Block =
   | { kind: 'review'; cardIds: string[] }
-  | { kind: 'new'; items: { itemId: string; itemType: 'word' | 'phrase'; mode: 'introduce' | 'quickSort' }[] }
+  /** `unitId` — юнит, из которого взяты элементы (в планах до этого поля его нет). */
+  | { kind: 'new'; unitId?: string; items: { itemId: string; itemType: 'word' | 'phrase'; mode: 'introduce' | 'quickSort' }[] }
   /** `exerciseIds[i]` is the exercise that re-asks `mistakeIds[i]` for i < mistakeIds.length; fresh exercises follow. */
   | { kind: 'grammar'; exerciseIds: string[]; mistakeIds: string[] }
   | { kind: 'input'; textId: string; mode: 'read' | 'listen' }
@@ -16,8 +17,10 @@ export type SessionText = { id: string; level: Level; words: number; read: boole
 export type SessionContext = {
   profile: Profile
   dueCardIds: string[]
-  /** Элементы текущего юнита без карточек. */
+  /** Элементы без карточек: из текущего юнита, а если там всё в карточках — из следующего по порядку. */
   newCandidates: { itemId: string; itemType: 'word' | 'phrase'; level: Level }[]
+  /** Юнит, из которого взяты `newCandidates`. */
+  newUnitId: string | null
   /** Ошибки, для которых найдено упражнение (старые первыми); без пары ошибка в контекст не попадает. */
   mistakeExercises: { mistakeId: string; exerciseId: string }[]
   /** Упражнения темы на уровне grammar (слабая тема первой), без selfCheck. */
@@ -53,7 +56,8 @@ function newBlock(ctx: SessionContext, norm: number): Block | null {
     }
   }
   const items = [...introduce, ...quick]
-  return items.length ? { kind: 'new', items } : null
+  if (!items.length) return null
+  return ctx.newUnitId ? { kind: 'new', unitId: ctx.newUnitId, items } : { kind: 'new', items }
 }
 
 function grammarBlock(ctx: SessionContext, norm: number): Block | null {

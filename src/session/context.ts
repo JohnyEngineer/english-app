@@ -1,5 +1,5 @@
 import { levelIndex, type Level } from '../content/levels'
-import type { ContentIndex, Exercise } from '../content/schema'
+import type { ContentIndex, Exercise, TopicUnit as Unit } from '../content/schema'
 import type { AnswerRow, AppDb, MistakeRow } from '../db/db'
 import { dayKey, daysBetween } from '../db/dayKey'
 import { getProfile, type Profile } from '../db/kv'
@@ -24,22 +24,28 @@ export type UnitStep = (typeof UNIT_STEPS)[number]
 export const unitStepKey = (unitId: string, step: UnitStep) => `unit:${unitId}:${step}`
 
 /**
- * Первый юнит по порядку тем (темы под цель профиля первыми), с уровнем ≤ speaking
- * и незавершёнными шагами. `done` — множество progress-ключей.
+ * Незавершённые юниты по порядку тем (темы под цель профиля первыми), с уровнем ≤ speaking.
+ * `done` — множество progress-ключей.
  */
-export function currentUnit(index: ContentIndex, profile: Profile, done: Set<string>): string | null {
+export function openUnits(index: ContentIndex, profile: Profile, done: Set<string>): string[] {
   const cap = levelIndex(levelFor('speaking', profile))
   const topics = [
     ...index.topics.filter((t) => t.goals.includes(profile.goal)),
     ...index.topics.filter((t) => !t.goals.includes(profile.goal)),
   ]
+  const out: string[] = []
   for (const t of topics) {
     for (const u of index.units) {
       if (u.topicId !== t.id || levelIndex(u.level) > cap) continue
-      if (!UNIT_STEPS.every((s) => done.has(unitStepKey(u.id, s)))) return u.id
+      if (!UNIT_STEPS.every((s) => done.has(unitStepKey(u.id, s)))) out.push(u.id)
     }
   }
-  return null
+  return out
+}
+
+/** Первый незавершённый юнит (см. `openUnits`). */
+export function currentUnit(index: ContentIndex, profile: Profile, done: Set<string>): string | null {
+  return openUnits(index, profile, done)[0] ?? null
 }
 
 /**
@@ -133,6 +139,25 @@ async function resolveMistakes(
   return out
 }
 
+/** Слова, сочетания и разговорные фразы юнита, у которых ещё нет карточек (элементы без контента пропускаются). */
+async function unitCandidates(db: AppDb, unit: Unit, levels: Map<string, Level>): Promise<SessionContext['newCandidates']> {
+  const candidates = [
+    ...unit.wordIds.map((id) => ({ id, itemType: 'word' as const })),
+    ...[...unit.phraseIds, ...unit.conversationPhraseIds].map((id) => ({ id, itemType: 'phrase' as const })),
+  ]
+  const out: SessionContext['newCandidates'] = []
+  const seen = new Set<string>()
+  for (const c of candidates) {
+    const level = levels.get(c.id)
+    if (!level || seen.has(c.id)) continue
+    seen.add(c.id)
+    if ((await db.cards.where('itemId').equals(c.id).count()) === 0) {
+      out.push({ itemId: c.id, itemType: c.itemType, level })
+    }
+  }
+  return out
+}
+
 async function loadTexts(index: ContentIndex, progress: Map<string, number>): Promise<SessionText[]> {
   const out: SessionText[] = []
   for (const meta of index.texts) {
@@ -158,25 +183,25 @@ export async function loadSessionContext(db: AppDb, now: Date): Promise<SessionC
   const unitId = currentUnit(index, profile, new Set(progress.keys()))
   const unit = unitId ? await loadUnit(unitId) : null
 
-  const newCandidates: SessionContext['newCandidates'] = []
+  // Новое берётся из текущего юнита; когда у него всё уже в карточках — из следующего по порядку,
+  // поэтому занятие продвигается, даже если юнит не проходят целиком в «Темах».
+  let newCandidates: SessionContext['newCandidates'] = []
+  let newUnitId: string | null = null
+  const order = openUnits(index, profile, new Set(progress.keys()))
   if (unit) {
     const [words, phrases] = await Promise.all([loadAllWords(), loadAllPhrases()])
-    const wordById = new Map(words.map((w) => [w.id, w]))
-    const phraseById = new Map(phrases.map((p) => [p.id, p]))
-    const candidates = [
-      ...unit.wordIds.map((id) => ({ id, itemType: 'word' as const, level: wordById.get(id)?.level })),
-      ...[...unit.phraseIds, ...unit.conversationPhraseIds].map((id) => ({
-        id,
-        itemType: 'phrase' as const,
-        level: phraseById.get(id)?.level,
-      })),
-    ]
-    const seen = new Set<string>()
-    for (const c of candidates) {
-      if (!c.level || seen.has(c.id)) continue
-      seen.add(c.id)
-      if ((await db.cards.where('itemId').equals(c.id).count()) === 0) {
-        newCandidates.push({ itemId: c.id, itemType: c.itemType, level: c.level })
+    const levels = new Map<string, Level>([...words, ...phrases].map((x) => [x.id, x.level]))
+    for (const id of order) {
+      let u: Unit
+      try {
+        u = id === unit.id ? unit : await loadUnit(id)
+      } catch {
+        continue // недоступный юнит пропускаем
+      }
+      newCandidates = await unitCandidates(db, u, levels)
+      if (newCandidates.length) {
+        newUnitId = id
+        break
       }
     }
   }
@@ -206,6 +231,7 @@ export async function loadSessionContext(db: AppDb, now: Date): Promise<SessionC
     texts,
     speakPool: unit?.speaking.phrases ?? [],
     unitId,
+    newUnitId,
     unitTextIds: unit?.textIds ?? [],
     dayIndex: Math.max(0, daysBetween(dayKey(new Date(profile.onboardedAt)), dayKey(now))),
   }

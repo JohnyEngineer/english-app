@@ -10,6 +10,7 @@ import {
   type DailySession,
   type SessionPosition,
 } from '../../session/sessionStore'
+import { markUnitItemsDone } from '../../session/unitItems'
 import { ReadingView } from '../reading/ReadingView'
 import { SessionFourThreeTwo, SessionRetell } from '../speaking/SessionSpeaking'
 import { ButtonLink } from '../../ui/Button'
@@ -68,6 +69,12 @@ export function SessionRunner() {
     (block: number, next: number | 'done') => {
       const s = current.current
       if (!s || s.done || s.position.block !== block) return
+      const b = s.blocks[block]
+      if (next === 'done' && b.kind === 'new' && b.unitId) {
+        // шаги юнита в «Темах»; сбой записи не мешает занятию (новое возьмётся из следующего юнита и так)
+        const unitId = b.unitId
+        void queue(() => markUnitItemsDone(db, unitId, new Date())).catch(() => {})
+      }
       if (next !== 'done' || block + 1 < s.blocks.length) {
         const position: SessionPosition = next === 'done' ? { block: block + 1, item: 0 } : { block, item: next }
         apply({ ...s, position })
