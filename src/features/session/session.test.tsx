@@ -99,9 +99,12 @@ async function seed(blocks: Block[], over: Partial<DailySession> = {}) {
 }
 
 /** Как в App: reload перечитывает профиль из базы. */
+const profileReload = { fails: false }
+
 function LiveProfile({ initial, children }: { initial: Profile; children: ReactNode }) {
   const [p, setP] = useState(initial)
   const reload = useCallback(async () => {
+    if (profileReload.fails) throw new Error('db read failed')
     const fresh = await getProfile(db)
     if (fresh) setP(fresh)
   }, [])
@@ -139,6 +142,7 @@ beforeEach(async () => {
   vi.setSystemTime(NOW)
   await Promise.all(db.tables.map((t) => t.clear()))
   await saveProfile(db, profile)
+  profileReload.fails = false
   content.words = [decide, decision, table]
 })
 afterEach(() => {
@@ -275,6 +279,17 @@ describe('SessionRunner', () => {
     await screen.findByText('Общий уровень')
     expect(screen.getByText('B1')).toBeInTheDocument()
     expect(screen.queryByText('A2')).not.toBeInTheDocument()
+  })
+
+  it('a failed profile reload after finishing still shows the finish screen', async () => {
+    profileReload.fails = true
+    await seed([{ kind: 'input', textId: 't1', mode: 'read' }])
+    const user = userEvent.setup()
+    renderApp()
+    await user.click(await screen.findByRole('button', { name: 'Готово' }))
+    expect(await screen.findByRole('heading', { name: 'Занятие готово' })).toBeInTheDocument()
+    expect((await getSession(db, TODAY))?.done).toBe(true)
+    expect((await db.days.get(TODAY))?.sessionDone).toBe(true)
   })
 
   it('the speaking stub (retell) is marked done with «Готово»', async () => {

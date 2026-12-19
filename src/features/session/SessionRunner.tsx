@@ -77,13 +77,15 @@ export function SessionRunner() {
       }
       const finished: DailySession = { ...s, done: true, position: { block: s.blocks.length, item: 0 } }
       current.current = finished
-      // updateLevels мог сменить уровни: главная и следующее занятие должны видеть новый профиль
-      queue(() => completeSession(db, s.date))
-        .then(reload)
-        .then(
-          () => setSession(finished),
-          (e: unknown) => setError(e),
-        )
+      queue(() => completeSession(db, s.date)).then(
+        () => {
+          setSession(finished)
+          // updateLevels мог сменить уровни: главная и следующее занятие должны видеть новый профиль.
+          // Занятие уже сохранено, поэтому сбой перечитывания не прячет экран итога (профиль обновится при запуске).
+          void reload().catch(() => {})
+        },
+        (e: unknown) => setError(e),
+      )
     },
     [apply, queue, reload],
   )

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Exercise } from '../../content/schema'
 import { db } from '../../db/db'
 import { dayKey } from '../../db/dayKey'
@@ -24,6 +24,7 @@ export function ExerciseBlock({ ids, mistakeIds = [], exercises, caption, timed,
   // запись по ошибке, которая не удалась: «Повторить» или дальше без неё
   const [failed, setFailed] = useState<() => Promise<void>>()
   const [busy, setBusy] = useState(false)
+  const saving = useRef(false)
   const byId = new Map(exercises.map((e) => [e.id, e]))
   const nextFrom = (from: number) => {
     let n = from
@@ -47,14 +48,19 @@ export function ExerciseBlock({ ids, mistakeIds = [], exercises, caption, timed,
   }
 
   const saveThenNext = async (write: () => Promise<void>) => {
+    // защёлка: повторный вызов, пока идёт запись, не пишет дважды и не переходит дважды
+    if (saving.current) return
+    saving.current = true
     setBusy(true)
     try {
       await write()
     } catch {
+      saving.current = false
       setBusy(false)
       setFailed(() => write)
       return
     }
+    saving.current = false
     setBusy(false)
     goNext()
   }
