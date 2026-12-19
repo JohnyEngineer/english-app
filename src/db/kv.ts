@@ -29,14 +29,26 @@ export type Profile = {
 
 export type TestResult = { at: number; levels: Record<Skill, Level> }
 
+let snapshot: Settings = DEFAULT_SETTINGS
+
+/**
+ * Настройки, прочитанные или сохранённые последними (до первого чтения — по умолчанию). Нужны там,
+ * где ждать базу нельзя: озвучка должна стартовать синхронно в обработчике нажатия.
+ */
+export function settingsSnapshot(): Settings {
+  return snapshot
+}
+
 export async function getSettings(db: AppDb): Promise<Settings> {
   const row = await db.kv.get('settings')
-  return { ...DEFAULT_SETTINGS, ...((row?.value as Partial<Settings> | undefined) ?? {}) }
+  snapshot = { ...DEFAULT_SETTINGS, ...((row?.value as Partial<Settings> | undefined) ?? {}) }
+  return snapshot
 }
 
 export async function saveSettings(db: AppDb, patch: Partial<Settings>): Promise<Settings> {
   const next = { ...(await getSettings(db)), ...patch }
   await db.kv.put({ key: 'settings', value: next })
+  snapshot = next
   return next
 }
 

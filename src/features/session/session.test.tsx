@@ -14,6 +14,8 @@ import { applyCardReview, introduceItem } from '../../srs/cards'
 vi.mock('../../speech/tts', () => ({
   speak: async () => {},
   listEnglishVoices: async () => [],
+  currentVoices: () => [],
+  cancelSpeech: () => {},
   pickVoice: () => undefined,
   assignVoices: () => new Map(),
 }))

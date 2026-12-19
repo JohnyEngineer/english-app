@@ -87,10 +87,27 @@ function englishOnly(all: SpeechSynthesisVoice[]): SpeechSynthesisVoice[] {
   return all.filter((v) => /^en[-_]/i.test(v.lang))
 }
 
+let lastVoices: SpeechSynthesisVoice[] = []
+
+/**
+ * Английские голоса без ожидания: `getVoices()` синхронный, а если список ещё пуст — последний
+ * непустой. Нужен в обработчике нажатия: `speak` должен вызываться синхронно, без await.
+ */
+export function currentVoices(): SpeechSynthesisVoice[] {
+  const now = englishOnly(synth()?.getVoices?.() ?? [])
+  if (now.length) lastVoices = now
+  return lastVoices
+}
+
 export function listEnglishVoices(): Promise<SpeechSynthesisVoice[]> {
   const s = synth()
   if (!s) return Promise.resolve([])
-  const now = englishOnly(s.getVoices() ?? [])
+  const live = () => {
+    const list = englishOnly(s.getVoices() ?? [])
+    if (list.length) lastVoices = list
+    return list
+  }
+  const now = live()
   if (now.length) return Promise.resolve(now)
   return new Promise((resolve) => {
     let done = false
@@ -99,7 +116,7 @@ export function listEnglishVoices(): Promise<SpeechSynthesisVoice[]> {
       done = true
       clearTimeout(timer)
       s.removeEventListener?.('voiceschanged', onChange)
-      resolve(englishOnly(s.getVoices() ?? []))
+      resolve(live())
     }
     const onChange = () => {
       if (englishOnly(s.getVoices() ?? []).length) finish()
@@ -109,29 +126,74 @@ export function listEnglishVoices(): Promise<SpeechSynthesisVoice[]> {
   })
 }
 
+/** После `cancel()` iPhone теряет фразу, сказанную сразу же: следующая ждёт столько (спайк). */
+const AFTER_CANCEL_MS = 150
+let lastCancelAt = -Infinity
+/** Фраза, ждущая конца паузы после `cancel()`: новая фраза её заменяет. */
+let waiting: { timer: ReturnType<typeof setTimeout>; resolve: (ok: boolean) => void } | undefined
+
+/** Прерывает озвучку, только если синтезатор что-то говорит или собирается (спайк). */
+export function cancelSpeech(): void {
+  const s = synth()
+  if (waiting) {
+    clearTimeout(waiting.timer)
+    waiting.resolve(true)
+    waiting = undefined
+  }
+  if (s && (s.speaking || s.pending)) {
+    s.cancel()
+    lastCancelAt = Date.now()
+  }
+}
+
+/** Страховка: если ни `end`, ни `error` не пришли, фраза считается несостоявшейся. */
+function safetyMs(text: string, rate: number): number {
+  return Math.max(4000, ((text.length / 8) * 1000) / rate)
+}
+
 /**
  * Озвучивает фразу. Никогда не отклоняется: `true` — фраза прозвучала или её прервали мы сами
- * (`cancel()` даёт ошибку 'interrupted'/'canceled'); `false` — озвучка недоступна или синтез сломался.
+ * (`cancel()` даёт ошибку 'interrupted'/'canceled', новая фраза заменила ждущую); `false` — озвучка
+ * недоступна, синтез сломался или не ответил за отведённое время.
+ *
+ * Если ничего не звучит, `speechSynthesis.speak` вызывается синхронно — в том же нажатии, иначе iPhone
+ * может её не пропустить. Если пришлось прервать звучащую фразу, новая начинается через 150 мс.
  */
 export function speak(text: string, o: { voice?: SpeechSynthesisVoice; rate: number }): Promise<boolean> {
   const s = synth()
   const Utter = (globalThis as { SpeechSynthesisUtterance?: typeof SpeechSynthesisUtterance })
     .SpeechSynthesisUtterance
   if (!s || !Utter) return Promise.resolve(false)
+  cancelSpeech()
   return new Promise((resolve) => {
-    if (s.speaking || s.pending) s.cancel()
+    let settled = false
+    const settle = (ok: boolean) => {
+      if (settled) return
+      settled = true
+      clearTimeout(safety)
+      resolve(ok)
+    }
     const u = new Utter(text)
     if (o.voice) {
       u.voice = o.voice
       u.lang = o.voice.lang
     }
     u.rate = o.rate
-    u.onend = () => resolve(true)
-    u.onerror = (e) => resolve(e.error === 'interrupted' || e.error === 'canceled')
-    s.speak(u)
+    u.onend = () => settle(true)
+    u.onerror = (e) => settle(e.error === 'interrupted' || e.error === 'canceled')
+    const wait = lastCancelAt + AFTER_CANCEL_MS - Date.now()
+    const safety = setTimeout(() => settle(false), safetyMs(text, o.rate))
+    if (wait <= 0) {
+      s.speak(u)
+      return
+    }
+    const w = {
+      timer: setTimeout(() => {
+        if (waiting === w) waiting = undefined
+        s.speak(u)
+      }, wait),
+      resolve: settle,
+    }
+    waiting = w
   })
-}
-
-export function cancelSpeech(): void {
-  synth()?.cancel()
 }

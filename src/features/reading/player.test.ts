@@ -6,6 +6,7 @@ vi.mock('../../speech/tts', () => ({
     spoken.calls.push({ text, voice: o.voice, rate: o.rate })
     return spoken.calls.length - 1 !== spoken.failAt
   },
+  cancelSpeech: () => {},
 }))
 
 import { createPlayer } from './player'

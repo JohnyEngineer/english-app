@@ -14,6 +14,8 @@ vi.mock('../../speech/tts', () => ({
     return !spoken.fail
   },
   listEnglishVoices: async () => [],
+  currentVoices: () => [],
+  cancelSpeech: () => {},
   pickVoice: () => undefined,
   assignVoices: (speakers: string[]) => new Map(speakers.map((s) => [s, { name: `v-${s}` } as unknown as SpeechSynthesisVoice])),
 }))

@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { HashRouter } from 'react-router-dom'
 import { db } from './db/db'
-import { getProfile, type Profile } from './db/kv'
+import { getProfile, getSettings, type Profile } from './db/kv'
 import { requestPersistence } from './pwa/install'
+import { listEnglishVoices } from './speech/tts'
 import { ProfileContext } from './profile'
 import { AppRoutes } from './routes'
 
@@ -11,12 +12,16 @@ export default function App() {
   const [profile, setProfile] = useState<Profile | null | undefined>(undefined)
 
   const reload = useCallback(async () => {
+    // настройки в памяти для озвучки (после сброса или восстановления копии — тоже свежие)
+    void getSettings(db).catch(() => {})
     setProfile((await getProfile(db)) ?? null)
   }, [])
 
   useEffect(() => {
     void reload()
     void requestPersistence()
+    // голоса загружаются заранее: озвучка по нажатию не ждёт списка
+    void listEnglishVoices()
   }, [reload])
 
   const value = useMemo(() => ({ profile: profile ?? undefined, reload }), [profile, reload])

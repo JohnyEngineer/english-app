@@ -12,6 +12,8 @@ import { ErrorBoundary } from '../../ui/ErrorBoundary'
 vi.mock('../../speech/tts', () => ({
   speak: async () => {},
   listEnglishVoices: async () => [],
+  currentVoices: () => [],
+  cancelSpeech: () => {},
   pickVoice: () => undefined,
 }))
 

@@ -11,6 +11,8 @@ import { ProfileContext } from '../../profile'
 vi.mock('../../speech/tts', () => ({
   speak: async () => {},
   listEnglishVoices: async () => [],
+  currentVoices: () => [],
+  cancelSpeech: () => {},
   pickVoice: () => undefined,
 }))
 

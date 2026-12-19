@@ -10,6 +10,8 @@ const speakMock = vi.fn(async (..._args: unknown[]) => {})
 vi.mock('../../speech/tts', () => ({
   speak: (...a: unknown[]) => speakMock(...a),
   listEnglishVoices: async () => [],
+  currentVoices: () => [],
+  cancelSpeech: () => {},
   pickVoice: () => undefined,
 }))
 

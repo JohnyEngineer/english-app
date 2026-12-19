@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { ACCENT_ORDER, assignVoices, cancelSpeech, listEnglishVoices, pickableVoices, pickVoice, speak } from './tts'
+import { ACCENT_ORDER, assignVoices, cancelSpeech, currentVoices, listEnglishVoices, pickableVoices, pickVoice, speak } from './tts'
 
 function v(name: string, lang: string, voiceURI = name, localService = true): SpeechSynthesisVoice {
   return { name, lang, voiceURI, localService, default: false } as SpeechSynthesisVoice
@@ -157,12 +157,92 @@ describe('speak / cancelSpeech', () => {
   it('resolves false when speech is unsupported', async () => {
     await expect(speak('x', { rate: 1 })).resolves.toBe(false)
   })
-  it('cancelSpeech is safe without support and cancels with it', () => {
+  it('cancelSpeech is safe without support and cancels only while speaking or pending (spike)', () => {
     expect(() => cancelSpeech()).not.toThrow()
-    const synth = { cancel: vi.fn() }
+    const synth = { speaking: false, pending: false, cancel: vi.fn() }
     vi.stubGlobal('speechSynthesis', synth)
     cancelSpeech()
-    expect(synth.cancel).toHaveBeenCalled()
+    expect(synth.cancel).not.toHaveBeenCalled()
+    synth.pending = true
+    cancelSpeech()
+    expect(synth.cancel).toHaveBeenCalledTimes(1)
+  })
+  it('resolves false after a safety timeout when neither end nor error fires', async () => {
+    vi.useFakeTimers()
+    const synth = { speaking: false, pending: false, cancel: vi.fn(), speak: vi.fn() }
+    vi.stubGlobal('speechSynthesis', synth)
+    vi.stubGlobal('SpeechSynthesisUtterance', FakeUtterance)
+    let result: boolean | undefined
+    void speak('hi', { rate: 1 }).then((r) => (result = r))
+    await vi.advanceTimersByTimeAsync(3999)
+    expect(result).toBeUndefined()
+    await vi.advanceTimersByTimeAsync(1)
+    expect(result).toBe(false)
+  })
+  it('the safety timeout grows with the text and a slower rate (1 s per 8 chars / rate)', async () => {
+    vi.useFakeTimers()
+    const synth = { speaking: false, pending: false, cancel: vi.fn(), speak: vi.fn() }
+    vi.stubGlobal('speechSynthesis', synth)
+    vi.stubGlobal('SpeechSynthesisUtterance', FakeUtterance)
+    let result: boolean | undefined
+    void speak('x'.repeat(80), { rate: 0.5 }).then((r) => (result = r))
+    await vi.advanceTimersByTimeAsync(19_999)
+    expect(result).toBeUndefined()
+    await vi.advanceTimersByTimeAsync(1)
+    expect(result).toBe(false)
+  })
+  it('after cancelling a playing utterance waits 150 ms before speaking (spike)', async () => {
+    vi.useFakeTimers()
+    const spoken: FakeUtterance[] = []
+    const synth = { speaking: true, pending: false, cancel: vi.fn(), speak: (u: FakeUtterance) => spoken.push(u) }
+    vi.stubGlobal('speechSynthesis', synth)
+    vi.stubGlobal('SpeechSynthesisUtterance', FakeUtterance)
+    const p = speak('next', { rate: 1 })
+    expect(synth.cancel).toHaveBeenCalledTimes(1)
+    expect(spoken).toHaveLength(0)
+    await vi.advanceTimersByTimeAsync(149)
+    expect(spoken).toHaveLength(0)
+    await vi.advanceTimersByTimeAsync(1)
+    expect(spoken.map((u) => u.text)).toEqual(['next'])
+    spoken[0].onend!()
+    await expect(p).resolves.toBe(true)
+  })
+  it('speaking right after cancelSpeech also waits out the 150 ms', async () => {
+    vi.useFakeTimers()
+    const spoken: FakeUtterance[] = []
+    const synth = { speaking: true, pending: false, cancel: vi.fn(() => (synth.speaking = false)), speak: (u: FakeUtterance) => spoken.push(u) }
+    vi.stubGlobal('speechSynthesis', synth)
+    vi.stubGlobal('SpeechSynthesisUtterance', FakeUtterance)
+    cancelSpeech()
+    await vi.advanceTimersByTimeAsync(50)
+    void speak('again', { rate: 1 })
+    expect(spoken).toHaveLength(0)
+    await vi.advanceTimersByTimeAsync(100)
+    expect(spoken.map((u) => u.text)).toEqual(['again'])
+  })
+  it('a newer phrase during the wait replaces the waiting one', async () => {
+    vi.useFakeTimers()
+    const spoken: FakeUtterance[] = []
+    const synth = { speaking: true, pending: false, cancel: vi.fn(() => (synth.speaking = false)), speak: (u: FakeUtterance) => spoken.push(u) }
+    vi.stubGlobal('speechSynthesis', synth)
+    vi.stubGlobal('SpeechSynthesisUtterance', FakeUtterance)
+    const first = speak('one', { rate: 1 })
+    const second = speak('two', { rate: 1 })
+    await expect(first).resolves.toBe(true)
+    await vi.advanceTimersByTimeAsync(150)
+    expect(spoken.map((u) => u.text)).toEqual(['two'])
+    spoken[0].onend!()
+    await expect(second).resolves.toBe(true)
+  })
+})
+
+describe('currentVoices', () => {
+  it('reads English voices synchronously and keeps the last non-empty list', () => {
+    const synth = { getVoices: vi.fn(() => [US, v('Milena', 'ru-RU')]) }
+    vi.stubGlobal('speechSynthesis', synth)
+    expect(currentVoices()).toEqual([US])
+    synth.getVoices.mockReturnValue([])
+    expect(currentVoices()).toEqual([US])
   })
 })
 

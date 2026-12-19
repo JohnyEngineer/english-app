@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ReadingText } from '../../content/schema'
-import { db } from '../../db/db'
-import { getSettings } from '../../db/kv'
-import { assignVoices, listEnglishVoices, pickVoice } from '../../speech/tts'
-import { useExerciseSettings } from '../exercises/exerciseHooks'
+import { settingsSnapshot } from '../../db/kv'
+import { assignVoices, currentVoices } from '../../speech/tts'
+import { narratorVoice, useExerciseSettings } from '../exercises/exerciseHooks'
 import { createPlayer, NARRATOR, type Player } from './player'
 
 export type Rate = 0.75 | 1 | 1.25
@@ -37,6 +36,7 @@ export function usePlayback(sentences: ReadingText['sentences']) {
     [],
   )
 
+  // Первая фраза озвучивается синхронно в нажатии (iPhone): голоса и настройки — из памяти, без await.
   const start = useCallback(
     async (from: number, r: Rate) => {
       const mine = ++token.current
@@ -44,11 +44,9 @@ export function usePlayback(sentences: ReadingText['sentences']) {
       setFailed(false)
       setPlaying(true)
       try {
-        const [s, all] = [await getSettings(db), await listEnglishVoices()]
         const speakers = [...new Set(sentences.flatMap((x) => (x.speaker ? [x.speaker] : [])))]
-        const voices = assignVoices(speakers, all)
-        voices.set(NARRATOR, all.find((v) => v.voiceURI === s.voiceURI) ?? pickVoice(all, 'en-US'))
-        if (mine !== token.current) return
+        const voices = assignVoices(speakers, currentVoices())
+        voices.set(NARRATOR, narratorVoice(settingsSnapshot().voiceURI))
         const p = createPlayer(sentences, voices, r)
         p.onSentence((i) => {
           if (mine === token.current) setCurrent(i)

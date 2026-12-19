@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { db } from '../../db/db'
-import { getSettings, type Settings } from '../../db/kv'
-import { listEnglishVoices, pickVoice, speak } from '../../speech/tts'
+import { getSettings, settingsSnapshot, type Settings } from '../../db/kv'
+import { currentVoices, pickVoice, speak } from '../../speech/tts'
 
 /** Настройки приложения; `undefined`, пока не прочитаны из базы. */
 export function useExerciseSettings(): Settings | undefined {
@@ -18,12 +18,20 @@ export function useExerciseSettings(): Settings | undefined {
   return settings
 }
 
-/** Озвучка английского текста со скоростью и голосом из настроек (читаются в момент нажатия). */
+/** Голос рассказчика из настроек (или en-US), без ожидания: из уже загруженных настроек и голосов. */
+export function narratorVoice(voiceURI: string | undefined): SpeechSynthesisVoice | undefined {
+  const voices = currentVoices()
+  return voices.find((v) => v.voiceURI === voiceURI) ?? pickVoice(voices, 'en-US')
+}
+
+/**
+ * Озвучка английского текста со скоростью и голосом из настроек. `speechSynthesis.speak` вызывается
+ * синхронно, в том же нажатии (иначе iPhone может не пропустить звук): настройки и голоса берутся из
+ * памяти, а не из базы.
+ */
 export function useSpeaker(): (text: string) => Promise<void> {
-  return useCallback(async (text: string) => {
-    const s = await getSettings(db)
-    const voices = await listEnglishVoices()
-    const voice = voices.find((v) => v.voiceURI === s.voiceURI) ?? pickVoice(voices, 'en-US')
-    await speak(text, { voice, rate: s.ttsRate })
+  return useCallback((text: string) => {
+    const s = settingsSnapshot()
+    return speak(text, { voice: narratorVoice(s.voiceURI), rate: s.ttsRate }).then(() => {})
   }, [])
 }
