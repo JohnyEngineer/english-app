@@ -40,7 +40,6 @@ export function WordHead({ item, compact, silentHint = true }: HeadProps) {
         <h2 className="wd-word en" lang="en">{item.en}</h2>
         <AudioButton label={`Послушать ${item.en}`} onPlay={() => speak(item.en)} />
       </div>
-      {silentHint && <SilentModeHint />}
       {isWord && (
         <div className="wd-meta">
           <span className="wd-ipa en">{item.ipa}</span>
@@ -60,6 +59,8 @@ export function WordHead({ item, compact, silentHint = true }: HeadProps) {
           <Badge>{PHRASE_KIND_LABEL[item.kind]}</Badge>
         </div>
       )}
+      {/* под пометками, чтобы не разрывать слово и транскрипцию */}
+      {silentHint && <SilentModeHint />}
     </div>
   )
 }

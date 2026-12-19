@@ -64,6 +64,9 @@
   flex-direction: column;
   gap: var(--s-2);
 }
+.unit-head .badge {
+  align-self: flex-start; /* пометка уровня — по ширине текста, а не всей колонки */
+}
 .unit-done {
   display: flex;
   flex-direction: column;

@@ -3,7 +3,7 @@ import type { Kept } from './RecordStep'
 
 /** Блок «Твоя запись»: плеер или пояснение, почему записи нет. */
 export function MyTake({ take, label }: { take: Kept | null; label: string }) {
-  if (!take) return <p className="muted">Записи нет: сравни образец со своим рассказом на слух.</p>
+  if (!take) return <p className="muted">Записи нет: сравни образец со своим рассказом по памяти.</p>
   return (
     <div className="sp-take">
       <Playback blob={take.blob} label={label} />

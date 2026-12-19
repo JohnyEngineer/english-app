@@ -230,7 +230,7 @@ describe('Onboarding', () => {
     await user.click(screen.getByRole('button', { name: '25 минут' }))
     await user.click(screen.getByRole('button', { name: 'Дальше' }))
     await user.click(screen.getByRole('button', { name: 'Нет, совсем с нуля' }))
-    expect(await screen.findByText(/На экран Домой/)).toBeTruthy()
+    expect(await screen.findByText(/На экран „Домой“/)).toBeTruthy()
     const p = (await getProfile(db))!
     expect(p.goal).toBe('zero')
     expect(p.levels).toEqual(allLevels('A1'))
@@ -248,7 +248,7 @@ describe('Onboarding', () => {
     await user.click(await screen.findByRole('button', { name: 'Начать' }))
     await user.click(screen.getByRole('button', { name: 'С нуля' }))
     await user.click(screen.getByRole('button', { name: 'Дальше' }))
-    expect(await screen.findByText(/На экран Домой/)).toBeTruthy()
+    expect(await screen.findByText(/На экран „Домой“/)).toBeTruthy()
     expect((await getProfile(db))!.goal).toBe('zero')
   })
 
@@ -269,7 +269,7 @@ describe('Onboarding', () => {
     expect(reload).toHaveBeenCalled()
     expect(await db.kv.get('onboarding:draft')).toBeUndefined()
     await user.click(screen.getByRole('button', { name: 'Дальше' }))
-    expect(await screen.findByText(/На экран Домой/)).toBeTruthy()
+    expect(await screen.findByText(/На экран „Домой“/)).toBeTruthy()
   })
 
   it('after closing mid-test it returns to the test and offers to continue', async () => {

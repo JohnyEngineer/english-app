@@ -106,7 +106,7 @@ export function TestRunner({ mode, start, onFinish, rnd }: Props) {
     return (
       <section className="ob-step">
         <h1>Тест уровня</h1>
-        <p>Ты не закончил тест. Можно продолжить с того же места или начать заново.</p>
+        <p>Тест не закончен. Можно продолжить с того же места или начать заново.</p>
         <Button block onClick={() => void advance(saved.run, saved.pending)}>
           Продолжить тест
         </Button>

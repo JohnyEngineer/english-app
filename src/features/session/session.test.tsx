@@ -430,7 +430,7 @@ describe('HomeScreen', () => {
     renderApp('/', old)
     expect(await screen.findByRole('link', { name: 'Пройти тест' })).toHaveAttribute('href', '/test')
     expect(screen.getByRole('link', { name: 'Сохранить копию' })).toHaveAttribute('href', '/settings')
-    expect(screen.getByText(/На экран «Домой»/)).toBeInTheDocument()
+    expect(screen.getByText(/На экран „Домой“/)).toBeInTheDocument()
   })
 
   it('hides the test and backup banners when they are not due', async () => {

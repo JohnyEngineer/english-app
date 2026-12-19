@@ -82,7 +82,7 @@ export function displayDiff(diff: readonly DiffToken[], answer: string, matched:
 export function MineDiff({ result, answer }: { result: CheckResult; answer: string }) {
   return (
     <>
-      <span className="caption">Твой ответ</span>
+      <span className="caption">Правка твоего ответа</span>
       <DiffText tokens={displayDiff(result.diff, answer, result.matched)} outcome={result.outcome} />
     </>
   )

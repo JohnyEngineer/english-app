@@ -52,7 +52,7 @@ export function Discussion({ items, refId, onDone }: Props) {
           </section>
           {item.highlights.length > 0 && (
             <section className="sp-sec">
-              <h2>Полезные выражения</h2>
+              <h2>Полезные фразы</h2>
               <CardPhrases phrases={item.highlights} />
             </section>
           )}

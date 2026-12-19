@@ -112,16 +112,22 @@ export function HomeScreen() {
       <Banners profile={profile} now={now.getTime()} />
 
       <div className="home-tiles">
-        <Tile to="/topics" title="Темы" />
+        <Tile to="/topics" title="Темы">
+          Слова, текст и разговор
+        </Tile>
         <Tile to="/grammar" title="Грамматика">
-          {profile.weakGrammar.length > 0 && (
+          {profile.weakGrammar.length > 0 ? (
             <Badge tone="weak">{`Слабо: ${profile.weakGrammar.length} ${plural(profile.weakGrammar.length, 'тема', 'темы', 'тем')}`}</Badge>
+          ) : (
+            'Правила и упражнения'
           )}
         </Tile>
         <Tile to="/words" title="Слова">
-          {data.cardItems > 0 ? `${data.cardItems} в карточках` : undefined}
+          {data.cardItems > 0 ? `${data.cardItems} в карточках` : 'Твои карточки'}
         </Tile>
-        <Tile to="/reading" title="Чтение" />
+        <Tile to="/reading" title="Чтение">
+          Тексты с переводом слов
+        </Tile>
         <Tile to="/progress" title="Прогресс" wide>
           Уровни по навыкам
         </Tile>
@@ -236,7 +242,7 @@ function Banners({ profile, now }: { profile: Profile; now: number }) {
       )}
       {install && (
         <Card className="home-banner">
-          <p>Добавь приложение на главный экран: Поделиться → На экран «Домой». Так данные не сотрутся.</p>
+          <p>Добавь приложение на главный экран: в Safari нажми «Поделиться» и выбери «На экран „Домой“». Так данные не сотрутся.</p>
         </Card>
       )}
     </div>
