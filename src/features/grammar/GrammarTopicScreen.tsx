@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { loadGrammar, loadIndex } from '../../content/loader'
 import type { ContentIndex, GrammarTopic } from '../../content/schema'
@@ -32,11 +32,22 @@ export function GrammarTopicScreen() {
   const [drill, setDrill] = useState<number | 'summary' | null>(null)
   const [right, setRight] = useState(0)
 
-  const refresh = useCallback(async () => setProgress(await readGrammarProgress()), [])
+  const alive = useRef(true)
+  useEffect(() => {
+    alive.current = true
+    return () => {
+      alive.current = false
+    }
+  }, [])
+  const refresh = useCallback(async () => {
+    const p = await readGrammarProgress()
+    if (alive.current) setProgress(p)
+  }, [])
 
   useEffect(() => {
     let alive = true
     setTopic(undefined)
+    setError(undefined)
     setDrill(null)
     void Promise.all([loadGrammar(id), loadIndex(), readGrammarProgress()])
       .then(([t, i, p]) => {

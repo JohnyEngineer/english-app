@@ -22,13 +22,15 @@ export function GrammarList() {
   useEffect(() => {
     let alive = true
     void (async () => {
-      const index = await loadIndex()
-      const [topics, progress] = await Promise.all([
-        Promise.all(index.grammar.map((g) => loadGrammar(g.id))),
-        readGrammarProgress(),
-      ])
-      const pitfallIds = new Set(topics.filter((t) => t.russianSpeakerPitfall).map((t) => t.id))
-      if (alive) setData({ entries: index.grammar, pitfallIds, progress })
+      const [index, progress] = await Promise.all([loadIndex(), readGrammarProgress()])
+      if (!alive) return
+      setData({ entries: index.grammar, pitfallIds: new Set(), progress })
+      // файлы тем — только для модуля «Типичные ошибки»; сбой одной темы список не ломает
+      const loaded = await Promise.allSettled(index.grammar.map((g) => loadGrammar(g.id)))
+      if (!alive) return
+      const pitfallIds = new Set<string>()
+      for (const r of loaded) if (r.status === 'fulfilled' && r.value.russianSpeakerPitfall) pitfallIds.add(r.value.id)
+      setData((d) => d && { ...d, pitfallIds })
     })().catch((e: unknown) => {
       if (alive) setError(e)
     })

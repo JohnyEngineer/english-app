@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Exercise, GrammarTopic } from '../../content/schema'
 import { db } from '../../db/db'
 import type { Profile } from '../../db/kv'
+import { ErrorBoundary } from '../../ui/ErrorBoundary'
 import { ProfileContext } from '../../profile'
 
 vi.mock('../../speech/tts', () => ({
@@ -25,6 +26,7 @@ const topic = (id: string, level: GrammarTopic['level'], order: number, over: Pa
   exercises: [choice(`${id}-1`, id), choice(`${id}-2`, id)], status: 'reviewed', ...over,
 })
 
+const failing = vi.hoisted(() => ({ ids: new Set<string>(), index: false }))
 const topics: Record<string, GrammarTopic> = {
   t1: topic('t1', 'A1', 2, {
     russianSpeakerPitfall: true,
@@ -40,11 +42,17 @@ vi.mock('../../content/loader', async () => {
   const actual = await vi.importActual<typeof import('../../content/loader')>('../../content/loader')
   return {
     ...actual,
-    loadIndex: async () => ({
+    loadIndex: async () => {
+      if (failing.index) throw new actual.ContentError('x')
+      return {
       version: 1, topics: [], units: [], texts: [],
       grammar: Object.values(topics).map(({ id, title, level, order }) => ({ id, title, level, order })),
-    }),
-    loadGrammar: async (id: string) => topics[id],
+      }
+    },
+    loadGrammar: async (id: string) => {
+      if (failing.ids.has(id)) throw new actual.ContentError('x')
+      return topics[id]
+    },
   }
 })
 
@@ -73,6 +81,8 @@ function renderAt(path: string, p: Profile = profile()) {
 
 beforeEach(async () => {
   await Promise.all(db.tables.map((t) => t.clear()))
+  failing.ids.clear()
+  failing.index = false
 })
 
 describe('GrammarList', () => {
@@ -116,6 +126,33 @@ describe('GrammarList', () => {
     const group = await screen.findByRole('list', { name: 'Типичные ошибки русскоговорящих' })
     expect(within(group).getAllByRole('listitem')).toHaveLength(1)
     expect(within(group).getByRole('link', { name: /Тема t1/ })).toHaveAttribute('href', '/grammar/t1')
+  })
+})
+
+describe('GrammarList resilience', () => {
+  it('renders every index topic when one topic file fails; the module omits it', async () => {
+    failing.ids.add('t1')
+    topics.t3 = { ...topics.t3, russianSpeakerPitfall: true }
+    renderAt('/grammar')
+    const a1 = await screen.findByRole('list', { name: 'A1' })
+    expect(within(a1).getAllByRole('listitem')).toHaveLength(2)
+    expect(within(screen.getByRole('list', { name: 'B1' })).getByText('Тема t3')).toBeInTheDocument()
+    const group = await screen.findByRole('list', { name: 'Типичные ошибки русскоговорящих' })
+    expect(within(group).getAllByRole('listitem')).toHaveLength(1)
+    expect(within(group).queryByText('Тема t1')).not.toBeInTheDocument()
+    topics.t3 = { ...topics.t3, russianSpeakerPitfall: false }
+  })
+
+  it('shows the ContentError message when the index fails', async () => {
+    failing.index = true
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    render(
+      <ErrorBoundary>
+        <MemoryRouter><GrammarList /></MemoryRouter>
+      </ErrorBoundary>,
+    )
+    expect(await screen.findByText(/Не удалось загрузить материал/)).toBeInTheDocument()
+    vi.restoreAllMocks()
   })
 })
 
