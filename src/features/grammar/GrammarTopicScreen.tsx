@@ -67,7 +67,7 @@ export function GrammarTopicScreen() {
   if (error) throw error
   if (!topic || !index) return <p role="status">Загрузка…</p>
 
-  const status = grammarStatus(topic.id, progress.answers, progress.mistakes, profile?.weakGrammar ?? [])
+  const status = grammarStatus(topic.id, progress.answers, progress.mistakes, profile?.weakGrammar ?? [], profile?.lastTestAt ?? 0)
   const total = topic.exercises.length
 
   if (drill !== null) {

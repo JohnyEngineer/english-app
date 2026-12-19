@@ -108,6 +108,11 @@ describe('profile from test result', () => {
     expect(next.onboardedAt).toBe(100)
     expect(next.weakGrammar).toEqual(['past-perfect'])
   })
+
+  it('monthly re-test without grammar answers keeps the old weak grammar list', () => {
+    const o = { ...outcome(allLevels('A2'), { grammar: 0 }), weakGrammar: [] }
+    expect(profileAfterMonthly(profile(), o, 9000).weakGrammar).toEqual(['old-rule'])
+  })
 })
 
 describe('TestRunner', () => {

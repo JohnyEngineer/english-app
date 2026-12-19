@@ -33,7 +33,10 @@ export function zeroProfile(now: number): Profile {
   return profileFromPlacement('zero', { levels, weakGrammar: [] }, now)
 }
 
-/** Контрольный тест: навыки без отвеченных заданий сохраняют уровень, `levelChangedAt` — только у изменившихся. */
+/**
+ * Контрольный тест: навыки без отвеченных заданий сохраняют уровень, `levelChangedAt` — только у изменившихся.
+ * Без ответов по грамматике список слабых тем тоже сохраняется.
+ */
 export function profileAfterMonthly(profile: Profile, outcome: TestOutcome, now: number): Profile {
   const levels = { ...profile.levels }
   const levelChangedAt = { ...profile.levelChangedAt }
@@ -42,5 +45,6 @@ export function profileAfterMonthly(profile: Profile, outcome: TestOutcome, now:
     if (outcome.levels[s] !== profile.levels[s]) levelChangedAt[s] = now
     levels[s] = outcome.levels[s]
   }
-  return { ...profile, levels, levelChangedAt, weakGrammar: outcome.weakGrammar, lastTestAt: now }
+  const weakGrammar = outcome.answered.grammar === 0 ? profile.weakGrammar : outcome.weakGrammar
+  return { ...profile, levels, levelChangedAt, weakGrammar, lastTestAt: now }
 }

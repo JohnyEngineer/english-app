@@ -55,7 +55,7 @@ export function currentUnit(index: ContentIndex, profile: Profile, done: Set<str
 function pickGrammarTopic(index: ContentIndex, profile: Profile, answers: AnswerRow[], mistakes: MistakeRow[]): string | null {
   const target = levelIndex(levelFor('grammar', profile))
   const open = index.grammar
-    .filter((g) => grammarStatus(g.id, answers, mistakes, profile.weakGrammar) !== 'done')
+    .filter((g) => grammarStatus(g.id, answers, mistakes, profile.weakGrammar, profile.lastTestAt) !== 'done')
     .sort((a, b) => a.order - b.order)
   const weak = open.find((g) => profile.weakGrammar.includes(g.id) && levelIndex(g.level) <= target)
   const pick =

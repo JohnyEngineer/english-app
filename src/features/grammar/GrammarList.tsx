@@ -40,9 +40,11 @@ export function GrammarList() {
   }, [])
 
   const weakGrammar = profile?.weakGrammar ?? []
+  const lastTestAt = profile?.lastTestAt ?? 0
   const statusOf = useMemo(
-    () => (id: string) => grammarStatus(id, data?.progress.answers ?? [], data?.progress.mistakes ?? [], weakGrammar),
-    [data, weakGrammar],
+    () => (id: string) =>
+      grammarStatus(id, data?.progress.answers ?? [], data?.progress.mistakes ?? [], weakGrammar, lastTestAt),
+    [data, weakGrammar, lastTestAt],
   )
 
   if (error) throw error

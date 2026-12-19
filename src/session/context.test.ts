@@ -210,6 +210,15 @@ describe('loadSessionContext', () => {
     expect(c.grammarPool.map((e) => e.id)).toEqual(['g-low-1'])
   })
 
+  it('a weak topic answered well after the last test is no longer picked every day', async () => {
+    await saveProfile(db, profile({ weakGrammar: ['g-weak'], lastTestAt: 1000 }))
+    for (let i = 0; i < 20; i++) {
+      await db.answers.add({ exerciseId: `w${i}`, skill: 'grammar', level: 'A2', ruleKey: 'g-weak', correct: true, at: 2000 + i })
+    }
+    const c = await loadSessionContext(db, new Date(2026, 11, 12))
+    expect(c.grammarPool.map((e) => e.id)).toEqual(['g-a-1'])
+  })
+
   it('a completed unit advances to the next one via progress keys', async () => {
     for (const s of UNIT_STEPS) await db.progress.put({ key: `unit:cafe-A2:${s}`, value: true, at: 1 })
     const c = await loadSessionContext(db, new Date(2026, 11, 12))
